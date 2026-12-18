@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JA_ServerForge.App/JA_ServerForge.App.csproj" />
+    <Project Path="src/JA_ServerForge.Core/JA_ServerForge.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JA_ServerForge.Tests/JA_ServerForge.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/JA_ServerForge.LiveCheck/JA_ServerForge.LiveCheck.csproj" />
+    <Project Path="tools/JA_ServerForge.ManifestGen/JA_ServerForge.ManifestGen.csproj" />
+    <Project Path="tools/JA_ServerForge.Screenshots/JA_ServerForge.Screenshots.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:meta="using:JA_ServerForge.Metadata"
+             xmlns:c="using:JA_ServerForge.App.Controls"
+             x:Class="JA_ServerForge.App.Views.AdvancedView"
+             x:DataType="vm:AdvancedViewModel">
+    <TabControl Margin="12,8">
+        <TabItem Header="All settings">
+            <ScrollViewer>
+                <StackPanel Margin="8" Spacing="10">
+                    <WrapPanel>
+                        <TextBlock Text="Area" VerticalAlignment="Center" Margin="0,0,8,6" />
+                        <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" MinWidth="200" Margin="0,0,12,6" />
+                        <CheckBox Content="Include debug and cheat settings" IsChecked="{Binding IncludeDebug}" Margin="0,0,12,6" />
+                        <CheckBox Content="Include client-side cvars" IsChecked="{Binding IncludeClient}" Margin="0,0,12,6" />
+                        <CheckBox Content="Only options not from source metadata" IsChecked="{Binding OnlyUnverified}" Margin="0,0,12,6" />
+                        <Button Content="Add a custom setting..." Command="{Binding AddCustomCommand}" Margin="0,0,6,6" />
+                        <Button Content="Import settings from a cfg..." Command="{Binding ImportCfgCommand}" Margin="0,0,6,6" />
+                        <Button Content="Compare with a cfg..." Command="{Binding CompareCommand}" Margin="0,0,6,6" />
+                        <Button Content="Export cfg..." Command="{Binding ExportCfgCommand}" Margin="0,0,6,6" />
+                    </WrapPanel>
+                    <c:CvarGroupsView />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Raw cfg (expert)">
+            <DockPanel Margin="8">
+                <TextBlock DockPanel.Dock="Top" Text="{Binding RawStatus}" Classes="muted" TextWrapping="Wrap" Margin="0,0,0,8" />
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Apply settings from the text" Command="{Binding ApplyRawCommand}" Classes="primary" />
+                    <Button Content="Revert to the current settings" Command="{Binding ReloadRawCommand}" />
+                </StackPanel>
+                <TextBox Text="{Binding RawText}" AcceptsReturn="True" Classes="mono" TextWrapping="NoWrap" />
+            </DockPanel>
+        </TabItem>
+        <TabItem Header="Commands">
+            <DockPanel Margin="8">
+                <TextBox DockPanel.Dock="Top" Text="{Binding CommandFilter}" PlaceholderText="Search commands" Margin="0,0,0,8" />
+                <TextBlock DockPanel.Dock="Top" Classes="muted" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" Text="Console commands this build has (from source, or from its own cmdlist after discovery). Send them from Server Console." />
+                <ListBox ItemsSource="{Binding Commands}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="meta:CommandInfo">
+                            <StackPanel>
+                                <TextBlock><Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text="   " /><Run Text="{Binding Module}" Foreground="{DynamicResource SfMuted}" /></TextBlock>
+                                <TextBlock Text="{Binding Description}" Classes="muted" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding Description, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </TabItem>
+    </TabControl>
+</UserControl>

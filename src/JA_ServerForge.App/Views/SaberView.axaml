@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:c="using:JA_ServerForge.App.Controls"
+             x:Class="JA_ServerForge.App.Views.SaberView"
+             x:DataType="vm:SaberViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <Border Classes="card">
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="h2"><Run Text="Saber system: " /><Run Text="{Binding Current}" Foreground="{DynamicResource SfAccent}" /></TextBlock>
+                    <TextBlock Classes="muted" TextWrapping="Wrap" Text="Only the systems this build has are listed, from NicJK's source. Using one sets exactly the switches shown and switches the others off; every other setting is left as it is." />
+                    <ItemsControl ItemsSource="{Binding Systems}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SaberSystemItem">
+                                <Border Classes="card" Width="380" Margin="0,0,12,12" Padding="14">
+                                    <StackPanel Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <Border Grid.Column="1" Classes="badge accent" IsVisible="{Binding IsCurrent}"><TextBlock Text="in use" /></Border>
+                                        </Grid>
+                                        <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="12" />
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <Button Content="Use this system" Command="{Binding UseCommand}" Classes="small primary" IsVisible="{Binding !IsCurrent}" />
+                                            <Button Content="Details" Command="{Binding ShowCommand}" Classes="small" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" IsVisible="{Binding Detail, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Detail.Name}" Classes="h2" />
+                    <ItemsControl ItemsSource="{Binding Detail.Notes}">
+                        <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding StringFormat='• {0}'}" TextWrapping="Wrap" /></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Selecting it writes" FontWeight="SemiBold" Margin="0,6,0,0" />
+                    <Border Background="{DynamicResource SfCode}" Padding="10" CornerRadius="6">
+                        <SelectableTextBlock Text="{Binding Detail.ActivationText}" Classes="mono" FontSize="12" />
+                    </Border>
+                    <StackPanel IsVisible="{Binding Detail.HasProfile}" Spacing="6">
+                        <TextBlock Text="While it is on, the game uses these values instead of the cvars' own (read from the source's profile table)" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <Border Background="{DynamicResource SfCode}" Padding="10" CornerRadius="6" MaxHeight="320">
+                            <ScrollViewer><SelectableTextBlock Text="{Binding Detail.ProfileText}" Classes="mono" FontSize="12" /></ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap"><Run Text="Source: " /><Run Text="{Binding Detail.Sources}" /></TextBlock>
+                </StackPanel>
+            </Border>
+            <c:CvarGroupsView />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

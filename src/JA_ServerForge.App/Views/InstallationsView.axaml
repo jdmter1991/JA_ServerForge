@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:ga="using:JA_ServerForge.GameAdapters"
+             x:Class="JA_ServerForge.App.Views.InstallationsView"
+             x:DataType="vm:InstallationsViewModel">
+    <Grid ColumnDefinitions="320,*" Margin="20">
+        <DockPanel Margin="0,0,16,0">
+            <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,8">
+                <Button Content="Find installations automatically" Command="{Binding AutoDetectCommand}" Classes="primary" HorizontalAlignment="Stretch" />
+                <Button Content="Add a game folder..." Command="{Binding AddFolderCommand}" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <Button DockPanel.Dock="Bottom" Content="Remove from list" Command="{Binding RemoveCommand}" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+            <ListBox ItemsSource="{Binding Installations}" SelectedItem="{Binding Selected}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="ga:GameInstallation">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding RootPath}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+        <ScrollViewer Grid.Column="1" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <StackPanel Spacing="14">
+                <Border Classes="card">
+                    <Grid ColumnDefinitions="200,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                        <Grid.Styles><Style Selector="Grid > :is(Control)"><Setter Property="Margin" Value="0,5" /></Style></Grid.Styles>
+                        <TextBlock Text="Name" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Name}" />
+                        <TextBlock Grid.Row="1" Text="Game folder" VerticalAlignment="Center" />
+                        <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Selected.RootPath}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <Button Grid.Row="1" Grid.Column="2" Content="Open" Command="{Binding OpenFolderCommand}" Classes="small" Margin="8,0,0,0" />
+                        <TextBlock Grid.Row="2" Text="Dedicated server" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Executables}" SelectedItem="{Binding Exe}" HorizontalAlignment="Stretch" />
+                        <Button Grid.Row="2" Grid.Column="2" Content="Browse..." Command="{Binding BrowseExeCommand}" Classes="small" Margin="8,0,0,0" />
+                        <TextBlock Grid.Row="3" Text="Mod folder (fs_game)" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding ModFolders}" SelectedItem="{Binding ModDir}" HorizontalAlignment="Stretch" />
+                        <TextBlock Grid.Row="4" Text="Game support" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding AdapterChoices}" SelectedItem="{Binding Adapter}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:AdapterChoice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </Grid>
+                </Border>
+                <Border Classes="card">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Recognition" FontWeight="SemiBold" />
+                        <TextBlock><Run Text="Detected: " /><Run Text="{Binding Detected}" FontWeight="SemiBold" /></TextBlock>
+                        <ItemsControl ItemsSource="{Binding Evidence}">
+                            <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding StringFormat='• {0}'}" Classes="muted" TextWrapping="Wrap" FontSize="12" /></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl ItemsSource="{Binding Problems}">
+                            <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding StringFormat='⚠ {0}'}" Foreground="{DynamicResource SfBad}" TextWrapping="Wrap" /></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Classes="card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Options this build has" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding CatalogSummary}" TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding CatalogNotes}">
+                            <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding StringFormat='• {0}'}" Classes="muted" TextWrapping="Wrap" FontSize="12" /></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <WrapPanel>
+                            <Button Content="Discover options (runs the server briefly, LAN only)" Command="{Binding DiscoverCommand}" Classes="primary" Margin="0,0,8,8" IsEnabled="{Binding !Busy}" />
+                            <Button Content="Import a cvar list..." Command="{Binding ImportCvarListCommand}" Margin="0,0,8,8" />
+                            <Button Content="Forget the captured list" Command="{Binding ForgetCvarListCommand}" Margin="0,0,8,8" />
+                        </WrapPanel>
+                        <ProgressBar IsIndeterminate="True" IsVisible="{Binding Busy}" />
+                        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="Discovery asks the build itself which cvars it has, so options it lacks are hidden and options JA_ServerForge didn't know about appear. A cvar list can also be imported from the server's console output (type cvarlist in the server console and save the log)." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

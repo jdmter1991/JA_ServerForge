@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             x:Class="JA_ServerForge.App.Views.ProfilesView"
+             x:DataType="vm:ProfilesViewModel">
+    <DockPanel Margin="20">
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button Content="Save the selected server as a profile..." Command="{Binding SaveCurrentCommand}" Classes="primary" Margin="0,0,6,6" />
+            <Button Content="Create a server from the profile" Command="{Binding CreateServerCommand}" Margin="0,0,6,6" />
+            <Button Content="Rename..." Command="{Binding RenameCommand}" Margin="0,0,6,6" />
+            <Button Content="Duplicate" Command="{Binding DuplicateCommand}" Margin="0,0,6,6" />
+            <Button Content="Delete" Command="{Binding DeleteCommand}" Margin="0,0,16,6" />
+            <Button Content="Import..." Command="{Binding ImportCommand}" Margin="0,0,6,6" />
+            <Button Content="Export..." Command="{Binding ExportCommand}" Margin="0,0,6,6" />
+        </WrapPanel>
+        <TextBlock DockPanel.Dock="Top" Classes="muted" TextWrapping="Wrap" Margin="0,0,0,10" Text="A profile is a whole server set-up (game, network, settings, saber system, blocking, rules, rotation, bot list) saved as a portable JSON file. Passwords stay out of profiles unless you choose to include them when exporting." />
+        <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding Selected}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:ProfileItem">
+                    <StackPanel Margin="0,4">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Details}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

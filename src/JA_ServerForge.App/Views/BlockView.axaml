@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             x:Class="JA_ServerForge.App.Views.BlockView"
+             x:DataType="vm:BlockViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="muted" TextWrapping="Wrap" Text="Blocking is set separately from the saber system. Only the blocking options this build has are shown, with the rules from NicJK's source and docs." VerticalAlignment="Center" />
+                <Button Grid.Column="1" Content="Preview and save cfg" Command="{Binding PreviewSaveCommand}" Classes="primary" Margin="12,0,0,0" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Modes}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BlockModeItem">
+                        <Border Classes="card" Margin="0,0,0,14">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="{Binding Title}" Classes="h2" />
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+                                <ItemsControl ItemsSource="{Binding Notes}">
+                                    <ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding StringFormat='• {0}'}" TextWrapping="Wrap" Classes="muted" FontSize="12" /></DataTemplate></ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <ItemsControl ItemsSource="{Binding Editors}" ItemTemplate="{StaticResource CvarEditorTemplate}" />
+                                <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap"><Run Text="Source: " /><Run Text="{Binding Sources}" /></TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

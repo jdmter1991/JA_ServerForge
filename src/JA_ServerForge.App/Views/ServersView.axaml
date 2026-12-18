@@ -1,0 +1,132 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:sm="using:JA_ServerForge.ServerManager"
+             xmlns:ga="using:JA_ServerForge.GameAdapters"
+             xmlns:meta="using:JA_ServerForge.Metadata"
+             x:Class="JA_ServerForge.App.Views.ServersView"
+             x:DataType="vm:ServersViewModel">
+    <Panel>
+        <Grid ColumnDefinitions="300,*" Margin="20">
+            <DockPanel Margin="0,0,16,0">
+                <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,8">
+                    <Button Content="New server (wizard)" Command="{Binding OpenWizardCommand}" Classes="primary" HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <Button DockPanel.Dock="Bottom" Content="Remove server" Command="{Binding DeleteCommand}" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+                <ListBox ItemsSource="{Binding Servers}" SelectedItem="{Binding Selected}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="sm:ServerInstance">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Classes="muted" FontSize="12"><Run Text="{Binding Mode}" /><Run Text=", port " /><Run Text="{Binding Port}" /></TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+            <ScrollViewer Grid.Column="1" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="14">
+                    <Border Classes="card">
+                        <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" >
+                            <Grid.Styles>
+                                <Style Selector="TextBlock.lbl"><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Margin" Value="0,6" /></Style>
+                                <Style Selector="Grid > :is(Control)"><Setter Property="Margin" Value="0,4" /></Style>
+                            </Grid.Styles>
+                            <TextBlock Classes="lbl" Text="Name" />
+                            <TextBox Grid.Column="1" Text="{Binding Name}" />
+                            <TextBlock Grid.Row="1" Classes="lbl" Text="Game installation" />
+                            <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Installations}" SelectedItem="{Binding SelectedInstallation}" HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="ga:GameInstallation"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Grid.Row="2" Classes="lbl" Text="Hosting" />
+                            <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" ItemTemplate="{StaticResource ModeTemplate}" />
+                            <TextBlock Grid.Row="3" Classes="lbl" Text="UDP port" />
+                            <StackPanel Grid.Row="3" Grid.Column="1" Spacing="4">
+                                <NumericUpDown Value="{Binding Port}" Minimum="1024" Maximum="65535" Increment="1" FormatString="0" HorizontalAlignment="Left" Width="160" />
+                                <TextBlock Text="{Binding PortStatus}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <TextBlock Grid.Row="4" Classes="lbl" Text="Start map (no rotation)" />
+                            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding StartMap}" PlaceholderText="mp/ffa1" />
+                            <TextBlock Grid.Row="5" Classes="lbl" Text="Bot list file" />
+                            <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding BotListFile}" PlaceholderText="none (pick one in Bot Manager)" />
+                            <TextBlock Grid.Row="6" Classes="lbl" Text="Cfg file name" />
+                            <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding ConfigFileName}" PlaceholderText="generated from the server name" />
+                            <TextBlock Grid.Row="7" Classes="lbl" Text="Cfg folder" />
+                            <StackPanel Grid.Row="7" Grid.Column="1" Spacing="2">
+                                <ComboBox ItemsSource="{Binding ConfigFolders}" SelectedItem="{Binding ConfigFolder}" />
+                                <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="mod or base: the game's own folders. home: the server's own home folder, so nothing is written into the game folder (bot lists must then sit in the game folder or the home folder)." />
+                            </StackPanel>
+                            <TextBlock Grid.Row="8" Classes="lbl" Text="Own home folder" />
+                            <CheckBox Grid.Row="8" Grid.Column="1" IsChecked="{Binding IsolatedHome}" Content="Give this server its own fs__homepath, so archived settings, logs and ban lists can't leak into other servers" />
+                            <TextBlock Grid.Row="9" Classes="lbl" Text="Console commands" />
+                            <CheckBox Grid.Row="9" Grid.Column="1" IsChecked="{Binding UseRcon}" Content="Send commands and the stop request over RCON (needs an rcon password)" />
+                            <TextBlock Grid.Row="10" Classes="lbl" Text="Extra command-line arguments" />
+                            <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding ExtraArguments}" PlaceholderText="for example: +set com_hunkmegs 512" />
+                        </Grid>
+                    </Border>
+                    <Border Classes="card">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="What will run" FontWeight="SemiBold" />
+                            <SelectableTextBlock Text="{Binding CommandLine}" Classes="mono" TextWrapping="Wrap" FontSize="12" />
+                            <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"><Run Text="Cfg file: " /><Run Text="{Binding ConfigPath}" /></TextBlock>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                                <Button Content="Preview and save cfg" Command="{Binding PreviewSaveCommand}" Classes="primary" />
+                                <Button Content="Import settings from an existing cfg" Command="{Binding ImportExistingCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Wizard -->
+        <Border IsVisible="{Binding WizardOpen}" Background="#B0000000">
+            <Border Classes="card" Width="680" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="New server" Classes="h1" />
+                    <TextBlock Classes="muted"><Run Text="Step " /><Run Text="{Binding WizardStep, Converter={x:Static vm:Conv.PlusOne}}" /><Run Text=" of 4: game, identity, players and rules, start map" /></TextBlock>
+                    <StackPanel Spacing="8" IsVisible="{Binding WizardStep, Converter={x:Static vm:Conv.IsZero}}">
+                        <TextBlock Text="Which game installation runs this server?" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{Binding Installations}" SelectedItem="{Binding WizInstallation}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="ga:GameInstallation"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="LAN or Internet?" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding WizMode}" ItemTemplate="{StaticResource ModeTemplate}" />
+                        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="LAN: no master server heartbeats. Internet: the server announces itself to the master servers; people outside your network can only join if the UDP port is forwarded to this computer." />
+                    </StackPanel>
+                    <StackPanel Spacing="8" IsVisible="{Binding WizardStep, Converter={x:Static vm:Conv.IsOne}}">
+                        <TextBlock Text="Name in JA_ServerForge" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding WizName}" />
+                        <TextBlock Text="Name in the server browser (sv_hostname)" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding WizHostname}" />
+                        <TextBlock Text="Join password (blank for none)" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding WizPassword}" PasswordChar="●" />
+                        <TextBlock Text="Remote console password (lets JA_ServerForge send commands and stop the server cleanly)" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBox Text="{Binding WizRcon}" PasswordChar="●" />
+                        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="Passwords are kept in JA_ServerForge's encrypted store (Windows) and only written into the server's cfg." />
+                    </StackPanel>
+                    <StackPanel Spacing="8" IsVisible="{Binding WizardStep, Converter={x:Static vm:Conv.IsTwo}}">
+                        <TextBlock Text="Maximum players (sv_maxclients)" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding WizMaxPlayers}" Width="120" HorizontalAlignment="Left" />
+                        <TextBlock Text="Game type" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{Binding WizGametypes}" SelectedItem="{Binding WizGametype}" MinWidth="260">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:EnumChoice"><TextBlock><Run Text="{Binding Value}" /><Run Text="  " /><Run Text="{Binding Label}" /></TextBlock></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="The game types come from the game's own code. Saber system, blocking, Force and weapon rules have their own sections once the server exists." />
+                    </StackPanel>
+                    <StackPanel Spacing="8" IsVisible="{Binding WizardStep, Converter={x:Static vm:Conv.IsThree}}">
+                        <TextBlock Text="Start map" FontWeight="SemiBold" />
+                        <AutoCompleteBox ItemsSource="{Binding WizMaps}" Text="{Binding WizMap}" FilterMode="Contains" />
+                        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="Only installed maps are listed. Build a rotation and pick bots later in Map Cycles and Bot Manager. Nothing is written to the game folder until you preview and save." />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button Content="Cancel" Command="{Binding WizardCancelCommand}" />
+                        <Button Content="Back" Command="{Binding WizardBackCommand}" />
+                        <Button Content="Next" Command="{Binding WizardNextCommand}" IsVisible="{Binding WizardStep, Converter={x:Static vm:Conv.IsNotThree}}" />
+                        <Button Content="Create server" Command="{Binding WizardFinishCommand}" Classes="primary" IsVisible="{Binding WizardStep, Converter={x:Static vm:Conv.IsThree}}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Panel>
+</UserControl>

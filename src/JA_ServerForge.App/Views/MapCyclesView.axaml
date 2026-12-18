@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:mm="using:JA_ServerForge.MapManager"
+             x:Class="JA_ServerForge.App.Views.MapCyclesView"
+             x:DataType="vm:MapCyclesViewModel">
+    <Grid RowDefinitions="Auto,*,210" ColumnDefinitions="2*,3*" Margin="20">
+        <WrapPanel Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <TextBlock Text="Saved rotations" VerticalAlignment="Center" Margin="0,0,8,6" />
+            <ComboBox ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset}" MinWidth="240" Margin="0,0,6,6">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="mm:MapCycle"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Content="Load into this server" Command="{Binding LoadPresetCommand}" Margin="0,0,6,6" />
+            <Button Content="Save this rotation..." Command="{Binding SavePresetCommand}" Margin="0,0,6,6" />
+            <Button Content="Delete saved" Command="{Binding DeletePresetCommand}" Margin="0,0,16,6" />
+            <Button Content="Import from cfg..." Command="{Binding ImportFromCfgCommand}" Margin="0,0,6,6" />
+            <Button Content="Export cfg..." Command="{Binding ExportCfgCommand}" Margin="0,0,6,6" />
+            <Button Content="Clear rotation" Command="{Binding ClearCommand}" Margin="0,0,6,6" />
+        </WrapPanel>
+
+        <Border Grid.Row="1" Classes="card" Margin="0,0,12,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Installed maps" Classes="h2" Margin="0,0,0,8" />
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,140" Margin="0,0,0,8">
+                    <TextBox Text="{Binding Search}" PlaceholderText="Search map or name" />
+                    <TextBox Grid.Column="1" Text="{Binding TypeFilter}" PlaceholderText="arena type (ffa, duel...)" Margin="8,0,0,0" />
+                </Grid>
+                <CheckBox DockPanel.Dock="Top" Content="Only multiplayer maps (listed in an .arena file)" IsChecked="{Binding OnlyMultiplayer}" Margin="0,0,0,6" />
+                <Button DockPanel.Dock="Bottom" Content="Add to rotation →" Command="{Binding AddCommand}" CommandParameter="{x:Null}" Classes="primary" Margin="0,8,0,0" />
+                <ListBox ItemsSource="{Binding Library}" SelectedItem="{Binding SelectedMap}" DoubleTapped="OnLibraryDoubleTapped">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="mm:MapInfo">
+                            <StackPanel>
+                                <TextBlock><Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text="  " /><Run Text="{Binding LongName}" Foreground="{DynamicResource SfMuted}" /></TextBlock>
+                                <TextBlock Text="{Binding Source}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="1" Classes="card">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Rotation of this server" Classes="h2" Margin="0,0,0,4" />
+                <TextBlock DockPanel.Dock="Top" Text="{Binding GameTypeHelp}" Classes="muted" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" />
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,170,Auto,*" Margin="0,0,0,8">
+                    <TextBlock Text="After the last map" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding Ends}" SelectedItem="{Binding End}" HorizontalAlignment="Stretch" />
+                    <TextBlock Grid.Column="2" Text="Step cvar prefix" VerticalAlignment="Center" Margin="16,0,8,0" />
+                    <TextBox Grid.Column="3" Text="{Binding Prefix}" />
+                </Grid>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,8,0,0">
+                    <Button Content="↑" Command="{Binding MoveUpCommand}" CommandParameter="{x:Null}" />
+                    <Button Content="↓" Command="{Binding MoveDownCommand}" CommandParameter="{x:Null}" />
+                    <Button Content="Duplicate" Command="{Binding DuplicateEntryCommand}" CommandParameter="{x:Null}" />
+                    <Button Content="Remove" Command="{Binding RemoveCommand}" CommandParameter="{x:Null}" />
+                    <Button Content="Start here" Command="{Binding SetStartCommand}" CommandParameter="{x:Null}" />
+                    <TextBlock VerticalAlignment="Center" Classes="muted" FontSize="12" Margin="8,0,0,0"><Run Text="Starts at step " /><Run Text="{Binding StartIndex, Converter={x:Static vm:Conv.PlusOne}}" /><Run Text=". Drag rows to reorder." /></TextBlock>
+                </StackPanel>
+                <ListBox x:Name="EntryList" ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CycleEntryViewModel">
+                            <Grid ColumnDefinitions="*,Auto,110">
+                                <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="not installed" Foreground="{DynamicResource SfBad}" IsVisible="{Binding !Installed}" VerticalAlignment="Center" Margin="8,0" FontSize="12" />
+                                <ComboBox Grid.Column="2" ItemsSource="{Binding $parent[ListBox].((vm:MapCyclesViewModel)DataContext).GameTypeValues}" SelectedItem="{Binding GameType}" HorizontalAlignment="Stretch" ToolTip.Tip="g_gametype before this map (blank: keep)" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="3*,2*" Margin="0,12,0,0">
+            <Border Classes="card" Margin="0,0,12,0" Padding="10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Written into the server cfg" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding Preview}" IsReadOnly="True" Classes="mono" AcceptsReturn="True" />
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="card" Padding="10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Checks" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <ScrollViewer><SelectableTextBlock Text="{Binding Problems}" TextWrapping="Wrap" FontSize="12" /></ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

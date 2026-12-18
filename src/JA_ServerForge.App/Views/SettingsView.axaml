@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:cfg="using:JA_ServerForge.Configuration"
+             x:Class="JA_ServerForge.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <Border Classes="card">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Appearance" Classes="h2" />
+                    <ToggleSwitch IsChecked="{Binding DarkTheme}" OnContent="Dark theme" OffContent="Light theme" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="About and diagnostics" Classes="h2" />
+                    <SelectableTextBlock Text="{Binding Info}" Classes="mono" FontSize="12" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Open the data folder" Command="{Binding OpenDataFolderCommand}" />
+                        <Button Content="Open server logs" Command="{Binding OpenLogsCommand}" />
+                    </StackPanel>
+                    <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="JA_ServerForge sends nothing over the internet, changes no firewall or router settings, and only writes into the game folder when you save a cfg or bot list (after making a backup). To keep its data somewhere else, start it with the environment variable JA_SERVERFORGE_HOME set to that folder." />
+                </StackPanel>
+            </Border>
+            <Border Classes="card">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Backups" Classes="h2" />
+                    <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="Every file JA_ServerForge replaces is copied here first. Restoring backs up the current file too." />
+                    <ListBox ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup}" MaxHeight="360">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="cfg:BackupEntry">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding OriginalPath}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Classes="muted" FontSize="12"><Run Text="{Binding CreatedUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm} UTC'}" /><Run Text="  ·  " /><Run Text="{Binding Reason}" /></TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Restore the selected backup" Command="{Binding RestoreCommand}" Classes="primary" />
+                        <Button Content="Show it in its folder" Command="{Binding OpenBackupCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

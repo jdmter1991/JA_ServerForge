@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:c="using:JA_ServerForge.App.Controls"
+             x:Class="JA_ServerForge.App.Views.NicJKConfigView"
+             x:DataType="vm:NicJKConfigViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="12">
+            <TextBlock TextWrapping="Wrap" Classes="muted" Text="Every option NicJK adds on top of OpenJK, as found in this build, grouped by area. Saber systems, blocking, Force and weapon rules also have their own sections. Hover an option to see where it comes from in the source." />
+            <c:CvarGroupsView />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

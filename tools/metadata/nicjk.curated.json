@@ -1,0 +1,305 @@
+{
+  "comment": "Hand-checked NicJK metadata. Every entry cites the source it was checked against. The generator merges this over what it reads from the source tree. A saber system or blocking mode only shows for a build that has every cvar in requiresCvars, so a system a build doesn't have is never offered for it.",
+  "saberSystems": [
+    {
+      "id": "jka",
+      "displayName": "JKA (base Jedi Academy saber)",
+      "description": "Jedi Academy's own saber combat. This is what runs when no other saber system is switched on.",
+      "requiresCvars": [],
+      "activate": [
+        {
+          "name": "g_jk2_102sabersystem",
+          "value": "0"
+        },
+        {
+          "name": "g_jka_jk2_102sabersystem",
+          "value": "0"
+        }
+      ],
+      "relatedCvars": [],
+      "notes": [
+        "Selecting it switches the other saber systems off, so a value left over from an earlier server can't carry into this one."
+      ],
+      "sources": [
+        {
+          "kind": "g_xcvar.h comments",
+          "file": "codemp/game/g_xcvar.h"
+        }
+      ]
+    },
+    {
+      "id": "jk2_102",
+      "displayName": "JK2 1.02 (direct port of JK2's code)",
+      "description": "Jedi Outcast 1.02 saber combat, ported from mvsdk's 1.02 code paths. A separate code path, not a set of JKA settings.",
+      "requiresCvars": [
+        "g_jk2_102sabersystem"
+      ],
+      "activate": [
+        {
+          "name": "g_jk2_102sabersystem",
+          "value": "1"
+        },
+        {
+          "name": "g_jka_jk2_102sabersystem",
+          "value": "0"
+        }
+      ],
+      "relatedCvars": [
+        "g_jk2_102sabersystem"
+      ],
+      "notes": [
+        "Single saber only while it is on.",
+        "It takes priority: while it is on, jka_jk2_1.02 is ignored.",
+        "It is in the server info, so clients predict it."
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF comment",
+          "file": "codemp/game/g_xcvar.h"
+        }
+      ]
+    },
+    {
+      "id": "jka_jk2_102",
+      "displayName": "jka_jk2_1.02 (JKA saber with JK2 1.02-style tuning)",
+      "description": "Jedi Academy's saber code with the JK2 1.02-style tuning of serverjk2_1.02jka_EU_bots.cfg, applied as one server-side profile. While it is on, the game reads the profile's values instead of those cvars' own values; the cvars themselves are not changed, so nothing carries over when it is switched off.",
+      "requiresCvars": [
+        "g_jka_jk2_102sabersystem"
+      ],
+      "activate": [
+        {
+          "name": "g_jka_jk2_102sabersystem",
+          "value": "1"
+        },
+        {
+          "name": "g_jk2_102sabersystem",
+          "value": "0"
+        }
+      ],
+      "relatedCvars": [
+        "g_jka_jk2_102sabersystem"
+      ],
+      "profileTable": "saberProfile_jkajk2",
+      "notes": [
+        "Not the same thing as JK2 1.02: this runs JKA's own saber code with different settings.",
+        "Ignored while g_jk2_102sabersystem is on.",
+        "Not archived: only a launcher or cfg that picks this system turns it on."
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF comment",
+          "file": "codemp/game/g_xcvar.h"
+        },
+        {
+          "kind": "profile table",
+          "file": "codemp/game/g_cvar.c"
+        }
+      ]
+    }
+  ],
+  "blockModes": [
+    {
+      "title": "Manual Block Button",
+      "description": "Lets players block deliberately by holding a key. It is not a saber system: it works with each saber system's own block rules. While held, a block always stops saber attacks as long as block points remain (shown as a bar). Holding drains points; each blocked swing costs points by the attacker's stance; points come back 2 s after the block was last used. When a swing costs more than is left, the guard breaks.",
+      "requiresCvars": [
+        "g_manualBlock"
+      ],
+      "cvars": [
+        "g_manualBlock"
+      ],
+      "notes": [
+        "g_manualBlock 1 only allows the button. Each player still turns it on with cg_manualBlock 1 and binds a key to +block (for example: bind mouse4 +block).",
+        "The block-point numbers are fixed in the game code; there are no cvars for them.",
+        "The button needs a NicJK engine that sends 32-bit command buttons (sv_ucmd32). An older server executable ignores it.",
+        "The server console command saberSystemInfo shows the saber system and whether the button is allowed."
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF comment",
+          "file": "codemp/game/g_xcvar.h"
+        },
+        {
+          "kind": "docs",
+          "file": "docs/Manual_Block_Implementation/README.md"
+        }
+      ]
+    },
+    {
+      "title": "MB2-style manual blocking (older NicJK builds)",
+      "description": "Older NicJK builds' MB2-style blocking: hold alt attack with a saber to guard; alt attack + use throws. Off means base JKA blocking. Later builds replaced it with the Manual Block Button.",
+      "requiresCvars": [
+        "g_mb2manualblock"
+      ],
+      "cvars": [
+        "g_mb2manualblock",
+        "g_mb2bpRegen",
+        "g_mb2bpRegenTime",
+        "g_mb2pbZone"
+      ],
+      "notes": [
+        "Only shown because the selected build has it.",
+        "In those builds, g_jk2_102sabersystem 1 makes the game ignore g_mb2manualblock."
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF comments (commit f24ceebfc)",
+          "file": "codemp/game/g_xcvar.h"
+        }
+      ]
+    },
+    {
+      "title": "Automatic blocking tuning",
+      "description": "Settings of NicJK's automatic block chance (Niksata's JA++ block system) and lightning blocking. These apply whether or not anyone uses a block button.",
+      "requiresCvars": [
+        "japp_saberTweaks"
+      ],
+      "cvars": [
+        "g_saberAlwaysBlock",
+        "japp_saberTweaks",
+        "japp_saberBlockChanceMax",
+        "japp_saberBlockChanceMin",
+        "japp_saberBlockChanceScale",
+        "japp_saberBlockStanceParity",
+        "g_maxSaberDefense",
+        "g_lightningBlockEnabled",
+        "g_lightningBlockCost",
+        "g_lightningBlockReduction"
+      ],
+      "notes": [
+        "jka_jk2_1.02 overrides most of these while it is on."
+      ],
+      "sources": [
+        {
+          "kind": "profile table",
+          "file": "codemp/game/g_cvar.c"
+        }
+      ]
+    }
+  ],
+  "cvars": {
+    "g_manualBlock": {
+      "displayName": "Allow the Manual Block Button",
+      "type": "Bool"
+    },
+    "g_jk2_102sabersystem": {
+      "displayName": "JK2 1.02 saber system",
+      "type": "Bool"
+    },
+    "g_jka_jk2_102sabersystem": {
+      "displayName": "jka_jk2_1.02 saber system",
+      "type": "Bool"
+    },
+    "g_mb2manualblock": {
+      "displayName": "MB2-style manual blocking",
+      "type": "Bool"
+    },
+    "dedicated": {
+      "displayName": "Dedicated server mode",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "1",
+          "label": "LAN (no master server heartbeats)"
+        },
+        {
+          "value": "2",
+          "label": "Internet (sends heartbeats to the master servers)"
+        }
+      ],
+      "notes": "codemp/server/sv_main.cpp sends master server heartbeats only when dedicated is 2. The value is set at start-up (CVAR_INIT)."
+    },
+    "sv_hostname": {
+      "displayName": "Server name"
+    },
+    "sv_maxclients": {
+      "displayName": "Maximum players"
+    },
+    "g_password": {
+      "displayName": "Join password"
+    },
+    "rconpassword": {
+      "displayName": "Remote console (rcon) password"
+    },
+    "g_motd": {
+      "displayName": "Message of the day"
+    },
+    "net_port": {
+      "displayName": "Server port (UDP)"
+    },
+    "fraglimit": {
+      "displayName": "Kill limit"
+    },
+    "timelimit": {
+      "displayName": "Time limit (minutes)"
+    },
+    "capturelimit": {
+      "displayName": "Capture limit"
+    },
+    "duel_fraglimit": {
+      "displayName": "Duel kill limit"
+    },
+    "g_gametype": {
+      "displayName": "Game type"
+    },
+    "g_forcePowerDisable": {
+      "displayName": "Disabled Force powers"
+    },
+    "g_weaponDisable": {
+      "displayName": "Disabled weapons"
+    },
+    "g_duelWeaponDisable": {
+      "displayName": "Disabled weapons in duels"
+    },
+    "g_autoMapCycle": {
+      "displayName": "Automatic map cycle from the arena files"
+    },
+    "bot_minplayers": {
+      "displayName": "Fill the server with bots up to"
+    }
+  },
+  "legacyCvars": [
+    {
+      "name": "g_mb2manualblock",
+      "default": "0",
+      "flags": [
+        "ARCHIVE",
+        "SERVERINFO"
+      ],
+      "type": "Bool",
+      "displayName": "MB2-style manual blocking",
+      "description": "MB2-style manual saber blocking (off = base JKA blocking, unchanged). In the server info, so clients can predict the guard: hold alt attack with a saber to guard; alt attack + use throws.",
+      "category": "Saber combat"
+    },
+    {
+      "name": "g_mb2bpRegen",
+      "default": "4",
+      "flags": [
+        "ARCHIVE"
+      ],
+      "type": "Int",
+      "description": "Block points regained per tick when not running or attacking.",
+      "category": "Saber combat"
+    },
+    {
+      "name": "g_mb2bpRegenTime",
+      "default": "250",
+      "flags": [
+        "ARCHIVE"
+      ],
+      "type": "Int",
+      "description": "Milliseconds per block point regen tick.",
+      "category": "Saber combat"
+    },
+    {
+      "name": "g_mb2pbZone",
+      "default": "8",
+      "flags": [
+        "ARCHIVE"
+      ],
+      "type": "Int",
+      "description": "Degrees off the attacker's body that count as aiming at a side for a perfect block.",
+      "category": "Saber combat"
+    }
+  ],
+  "legacyComment": "Cvars that older NicJK builds have and the current source no longer does (checked against commit f24ceebfc). They only show for a build that is shown to have them."
+}

@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:c="using:JA_ServerForge.App.Controls"
+             x:Class="JA_ServerForge.App.Views.WeaponsView"
+             x:DataType="vm:WeaponsViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <TextBlock Classes="muted" TextWrapping="Wrap" Text="Each bit and its position come from the game's own enum and bit tests in its source; the value written is the game's own number." />
+            <ItemsControl ItemsSource="{Binding Bitmasks}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BitmaskEditor">
+                        <Border Classes="card" Margin="0,0,0,14">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="{Binding Heading}" Classes="h2" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                        <Button Content="Tick all" Command="{Binding AllCommand}" Classes="small" />
+                                        <Button Content="Untick all" Command="{Binding NoneCommand}" Classes="small" />
+                                        <Button Content="Default" Command="{Binding ResetCommand}" Classes="small" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Classes="muted" FontSize="12" />
+                                <ItemsControl ItemsSource="{Binding Bits}">
+                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:BitItem">
+                                            <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" Width="200" ToolTip.Tip="{Binding Tip}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Border Background="{DynamicResource SfCode}" Padding="8" CornerRadius="6">
+                                    <SelectableTextBlock Text="{Binding ValueText}" Classes="mono" FontSize="12" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <c:CvarGroupsView />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- Release builds are self-contained (they carry their own .NET 10). For framework-dependent dev runs, allow a newer installed runtime. -->
+    <RollForward>Major</RollForward>
+    <Version>0.1.0</Version>
+    <Authors>JA_ServerForge contributors</Authors>
+    <Product>JA_ServerForge</Product>
+    <Copyright>JA_ServerForge contributors</Copyright>
+  </PropertyGroup>
+</Project>

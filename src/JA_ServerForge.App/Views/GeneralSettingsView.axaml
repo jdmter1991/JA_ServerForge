@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:c="using:JA_ServerForge.App.Controls"
+             x:Class="JA_ServerForge.App.Views.GeneralSettingsView"
+             x:DataType="vm:GeneralSettingsViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <Border Classes="card">
+                <Grid ColumnDefinitions="Auto,380,Auto,160,*" RowDefinitions="Auto,Auto">
+                    <TextBlock Text="Hosting" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" HorizontalAlignment="Stretch" ItemTemplate="{StaticResource ModeTemplate}" />
+                    <TextBlock Grid.Column="2" Text="UDP port" VerticalAlignment="Center" Margin="20,0,10,0" />
+                    <NumericUpDown Grid.Column="3" Value="{Binding Port}" Minimum="1024" Maximum="65535" FormatString="0" />
+                    <Button Grid.Column="4" Content="Check network" Command="{Binding RunDiagnosticsCommand}" HorizontalAlignment="Left" Margin="12,0,0,0" />
+                    <SelectableTextBlock Grid.Row="1" Grid.ColumnSpan="5" Text="{Binding Diagnostics}" TextWrapping="Wrap" Margin="0,12,0,0" FontSize="12" />
+                </Grid>
+            </Border>
+            <c:CvarGroupsView />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
