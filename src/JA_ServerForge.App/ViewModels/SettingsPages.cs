@@ -202,7 +202,7 @@ public partial class SaberSystemItem(SaberSystemDef def, List<CvarAssignment> ac
     [RelayCommand] private void Show() => owner.Detail = this;
 }
 
-/// <summary>Blocking modes (Manual Block Button, older MB2 blocking, automatic block tuning) the build has.</summary>
+/// <summary>Blocking modes (Manual Block Button, automatic block tuning) the build has.</summary>
 public partial class BlockViewModel(AppServices services) : CvarPageViewModel(services)
 {
     public override string Title => "Manual Blocking";

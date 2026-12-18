@@ -179,4 +179,152 @@ public class ServerTests
         int port = ((System.Net.IPEndPoint)u.Client.LocalEndPoint!).Port;
         Assert.False(PortChecker.IsUdpPortFree(port));
     }
+
+    [Fact]
+    public void VanillaPresetUsesBaseGameDefaults()
+    {
+        var (inst, _) = NicJKInstall();
+        var s = ServerPresets.Vanilla(inst, null);
+        Assert.Equal("0", s.Cvars["g_gametype"]);
+        Assert.Equal("8", s.Cvars["sv_maxclients"]);
+        Assert.Equal("20", s.Cvars["fraglimit"]);   // NicJK's own default is 0; vanilla sets the base value back
+        Assert.Equal("mp/ffa1", s.StartMap);
+        Assert.Null(s.MapCycle);
+        Assert.Null(s.BotListFile);
+        Assert.Equal(HostingMode.Lan, s.Mode);
+        var baseManifest = Metadata.PackagedManifests.Load(Metadata.PackagedManifests.OpenJK)!;
+        foreach (var (k, v) in s.Cvars.Where(kv => baseManifest.Find(kv.Key) != null && kv.Key != "sv_hostname"))
+            Assert.Equal(baseManifest.Find(k)!.Default, v);
+        Assert.Equal("0", s.Cvars["g_manualBlock"]);   // no NicJK extras in the vanilla setup
+    }
+
+    [Fact]
+    public void VanillaPresetPrefersPlainBaseInstallation()
+    {
+        var withMod = new GameInstallation { RootPath = "a", ModDir = "nicjk" };
+        var plain = new GameInstallation { RootPath = "b" };
+        Assert.Same(plain, ServerPresets.PreferredForVanilla([withMod, plain]));
+    }
+
+    [Fact]
+    public void LastServerIsRemembered()
+    {
+        var storage = new AppStorage(Directory.CreateTempSubdirectory("jasf_state").FullName);
+        var state = new AppState();
+        var s = ServerPresets.Vanilla(null, null);
+        state.Servers.Add(s);
+        state.LastServerId = s.Id;
+        storage.SaveState(state);
+        Assert.Equal(s.Id, storage.LoadState().LastServerId);
+    }
+
+    [Fact]
+    public void RuleCategoriesCombineWithoutOverlap()
+    {
+        var (inst, cat) = NicJKInstall();
+        var lib = Metadata.RuleLibrary.Load(cat);
+        Assert.Equal(["gamemode", "limits", "saber", "blocking", "lightning", "force", "weapons", "rules", "server"], lib.Categories.Select(c => c.Id));
+        // no setting belongs to two categories
+        var all = lib.Categories.SelectMany(c => c.CvarNames).ToList();
+        Assert.Equal(all.Count, all.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.DoesNotContain(all, n => n.StartsWith("g_mb2", StringComparison.OrdinalIgnoreCase));
+
+        var s = ServerPresets.Vanilla(inst, cat);
+        var gt = lib.Category("gamemode")!;
+        Assert.Contains(gt.Modules, m => m.Title == "Team FFA" && m.Set.Single().Value == "6");
+        Metadata.RuleLibrary.Apply(s, gt, gt.Find("GT_DUEL")!);
+        var mode = lib.Category("limits")!; var saber = lib.Category("saber")!; var force = lib.Category("force")!;
+        Metadata.RuleLibrary.Apply(s, mode, mode.Find("esl_duel")!);
+        Metadata.RuleLibrary.Apply(s, saber, saber.Find("jk2_102")!);
+        Metadata.RuleLibrary.Apply(s, force, force.Find("esl_duel")!);
+        Assert.Equal("3", s.Cvars["g_gametype"]);
+        Assert.Equal("10", s.Cvars["timelimit"]);
+        Assert.DoesNotContain("g_gametype", mode.CvarNames);
+        Assert.Equal("1", s.Cvars["g_jk2_102sabersystem"]);
+        Assert.Equal("20", s.Cvars["sv_fps"]);
+        Assert.Equal("163837", s.Cvars["g_forcePowerDisable"]);
+        Assert.Same(mode.Find("esl_duel"), Metadata.RuleLibrary.Matching(s, mode));
+        // switching the limits leaves the game mode, saber system and force rules alone
+        Metadata.RuleLibrary.Apply(s, mode, mode.Find("esl_ffa")!);
+        Assert.Equal("500", s.Cvars["fraglimit"]);
+        Assert.Equal("3", s.Cvars["g_gametype"]);
+        Assert.Equal("1", s.Cvars["g_jk2_102sabersystem"]);
+        Assert.Equal("163837", s.Cvars["g_forcePowerDisable"]);
+        // a hand change shows as custom
+        s.Cvars["fraglimit"] = "7";
+        Assert.Null(Metadata.RuleLibrary.Matching(s, mode));
+    }
+
+    [Fact]
+    public void SabersAndMeleeLeavesOnlyThoseTwoWeapons()
+    {
+        var (_, cat) = NicJKInstall();
+        var weapons = Metadata.RuleLibrary.Load(cat).Category("weapons")!;
+        long v = long.Parse(weapons.Find("sabers_melee")!.Set.Single().Value);
+        var bits = cat.Manifest.Bitmasks["weapons"];
+        var allowed = bits.Where(b => b.Bit < 19 && (v & (1L << b.Bit)) == 0).Select(b => b.Symbol).ToList();
+        Assert.Equal(["WP_MELEE", "WP_SABER"], allowed);
+    }
+
+    [Fact]
+    public void TheRotationDecidesTheStartMapAndFfa1IsTheFallback()
+    {
+        var (inst, cat) = NicJKInstall();
+        var s = new ServerInstance { Name = "Start", StartMap = null };
+        string text = ServerConfigBuilder.Plan(s, inst, cat, _ => null).Document.ToString();
+        Assert.Contains("map mp/ffa1", text);   // nothing set: the fallback
+        s.StartMap = "mp/duel1";
+        s.MapCycle = new MapCycle { Name = "R", Prefix = "r", StartIndex = 1, Entries = [new() { Map = "mp/ffa3" }, new() { Map = "mp/ffa5" }] };
+        text = ServerConfigBuilder.Plan(s, inst, cat, _ => null).Document.ToString();
+        Assert.Contains("vstr r2", text);       // the rotation's own start step wins over the start map
+        Assert.DoesNotContain("map mp/duel1", text);
+        Assert.DoesNotContain("map mp/ffa1", text);
+    }
+
+    [Fact]
+    public void NicJKOnlyChoicesAreHiddenOnOpenJK()
+    {
+        var openjk = new GameCatalog { Adapter = new OpenJKAdapter(), Manifest = new OpenJKAdapter().LoadManifest() };
+        var lib = Metadata.RuleLibrary.Load(openjk);
+        Assert.DoesNotContain(lib.Categories, c => c.Id is "saber" or "blocking" or "lightning");
+        Assert.All(lib.Categories.SelectMany(c => c.Modules).SelectMany(m => m.Set), a => Assert.True(openjk.IsAvailable(a.Name)));
+        Assert.Contains(lib.Categories, c => c.Id == "gamemode");
+    }
+
+    [Fact]
+    public void NicJKPresetsNeedNicJK()
+    {
+        var file = ServerPresetLibrary.Load();
+        var (nicjk, cat) = NicJKInstall();
+        var basejka = new GameInstallation { RootPath = nicjk.RootPath, DetectedAdapterId = "basejka" };
+        Assert.Equal(3, file.Presets.Count(p => p.RequiresNicJK));
+        Assert.All(file.Presets, p => Assert.True(ServerPresetLibrary.Fits(p, nicjk)));
+        Assert.All(file.Presets.Where(p => p.RequiresNicJK), p => Assert.False(ServerPresetLibrary.Fits(p, basejka)));
+        var s = ServerPresetLibrary.Create(file.Presets.First(p => p.Id == "nicjk_jka_jk2_102_ffa"), file, nicjk, cat, Metadata.RuleLibrary.Load(cat));
+        Assert.Equal("1", s.Cvars["g_jka_jk2_102sabersystem"]);
+        Assert.Equal("1", s.Cvars["g_lightningBlockEnabled"]);
+        Assert.Equal("524275", s.Cvars["g_weaponDisable"]);
+        Assert.Null(s.BotListFile);   // the bot list file isn't in this test install
+        Assert.NotNull(s.MapCycle);
+    }
+
+    [Fact]
+    public void MissingRotationMapsFallBack()
+    {
+        var (inst, cat) = NicJKInstall();
+        var s = new ServerInstance { Name = "F", StartMap = null };
+        s.Cvars["g_gametype"] = "3";
+        s.MapCycle = new MapCycle { Name = "R", Prefix = "r", Entries = [new() { Map = "custom_a" }, new() { Map = "mp/duel2" }, new() { Map = "custom_b" }] };
+        var maps = new HashSet<string>(["mp/duel1", "mp/duel2", "mp/ffa1"], StringComparer.OrdinalIgnoreCase);
+        var plan = ServerConfigBuilder.Plan(s, inst, cat, _ => null, maps);
+        Assert.Empty(plan.Errors);
+        Assert.Contains("set r1 \"map mp/duel2; set nextmap vstr r1\"", plan.Document.ToString());
+        s.MapCycle.Entries.RemoveAt(1);
+        plan = ServerConfigBuilder.Plan(s, inst, cat, _ => null, maps);
+        Assert.Empty(plan.Errors);
+        Assert.Contains("map mp/duel1", plan.Document.ToString());   // none installed: the duel default
+        // automatic map cycle without a rotation
+        s.MapCycle = null; s.AutoMapCycle = true;
+        Assert.Contains("set g_autoMapCycle \"1\"", ServerConfigBuilder.Plan(s, inst, cat, _ => null, maps).Document.ToString());
+    }
 }

@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:JA_ServerForge.App.ViewModels"
         xmlns:sm="using:JA_ServerForge.ServerManager"
+        xmlns:v="using:JA_ServerForge.App.Views"
         x:Class="JA_ServerForge.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/app.ico"
@@ -9,70 +10,76 @@
         Width="1440" Height="900" MinWidth="1000" MinHeight="640"
         WindowStartupLocation="CenterScreen">
 
-    <Grid ColumnDefinitions="248,*">
-        <!-- Sidebar -->
-        <Border Background="{DynamicResource SfSidebar}" BorderBrush="{DynamicResource SfCardBorder}" BorderThickness="0,0,1,0">
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Margin="18,18,18,10" Spacing="2">
-                    <TextBlock Text="JA_ServerForge" FontSize="20" FontWeight="Bold" />
-                    <TextBlock Text="Jedi Academy server manager" Classes="muted" FontSize="12" />
+    <DockPanel>
+        <!-- Top bar: which server, and what to do with it -->
+        <Border DockPanel.Dock="Top" Background="{DynamicResource SfSidebar}" BorderBrush="{DynamicResource SfCardBorder}" BorderThickness="0,0,0,1" Padding="16,10">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center" Margin="0,0,24,0">
+                    <TextBlock Text="JA_ServerForge" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
                 </StackPanel>
-                <StackPanel DockPanel.Dock="Bottom" Margin="12" Spacing="6">
-                    <Button Content="Light / dark theme" Command="{Binding ToggleThemeCommand}" HorizontalAlignment="Stretch" Classes="small" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock Text="Server" Classes="muted" VerticalAlignment="Center" />
+                    <ComboBox ItemsSource="{Binding Servers}" SelectedItem="{Binding CurrentServer}" MinWidth="280" PlaceholderText="No servers yet">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="sm:ServerInstance"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Content="New" Command="{Binding Setup.NewServerCommand}" />
+                    <Button Content="Duplicate" Command="{Binding Setup.DuplicateServerCommand}" />
+                    <Button Content="Delete" Command="{Binding Setup.DeleteServerCommand}" />
                 </StackPanel>
-                <ListBox Classes="nav" ItemsSource="{Binding Nav}" SelectedItem="{Binding SelectedNav}" Background="Transparent">
-                    <ListBox.Styles>
-                        <Style Selector="ListBoxItem" x:DataType="vm:NavItem">
-                            <Setter Property="IsVisible" Value="{Binding IsVisible}" />
-                        </Style>
-                    </ListBox.Styles>
-                    <ListBox.ItemTemplate>
-                        <DataTemplate x:DataType="vm:NavItem">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock Text="{Binding Glyph}" Width="18" TextAlignment="Center" Foreground="{DynamicResource SfAccent}" />
-                                <TextBlock Text="{Binding Title}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </DockPanel>
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Content="Save cfg" Command="{Binding Setup.PreviewSaveCommand}" Classes="primary" />
+                    <Button Content="Open cfg in Notepad" Command="{Binding Setup.OpenCfgCommand}" />
+                    <Button Content="Start" Command="{Binding Setup.StartCommand}" />
+                    <Button Content="Stop" Command="{Binding Setup.StopCommand}" />
+                    <TextBlock Text="{Binding Setup.RunState}" Classes="muted" VerticalAlignment="Center" MinWidth="70" />
+                    <Button Content="Tools ▾">
+                        <Button.Flyout>
+                            <MenuFlyout ItemsSource="{Binding Tools}">
+                                <MenuFlyout.ItemContainerTheme>
+                                    <ControlTheme TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}" x:DataType="vm:NavItem">
+                                        <Setter Property="Header" Value="{Binding Title}" />
+                                        <Setter Property="Command" Value="{Binding $parent[Window].((vm:MainViewModel)DataContext).OpenToolCommand}" />
+                                        <Setter Property="CommandParameter" Value="{Binding}" />
+                                    </ControlTheme>
+                                </MenuFlyout.ItemContainerTheme>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                    <Button Content="GitHub ▾" ToolTip.Tip="Project pages">
+                        <Button.Flyout>
+                            <MenuFlyout>
+                                <MenuItem Header="NicJK Unlimited on GitHub" Command="{Binding OpenLinkCommand}" CommandParameter="https://github.com/jdmter1991/NicJK_Unlimited" />
+                                <MenuItem Header="JA_ServerForge on GitHub" Command="{Binding OpenLinkCommand}" CommandParameter="https://github.com/jdmter1991/JA_ServerForge" />
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                    <Button Content="◐" Command="{Binding ToggleThemeCommand}" ToolTip.Tip="Light / dark theme" />
+                </StackPanel>
+            </Grid>
         </Border>
 
-        <!-- Main area -->
-        <DockPanel Grid.Column="1">
-            <Border DockPanel.Dock="Top" Padding="20,12" BorderBrush="{DynamicResource SfCardBorder}" BorderThickness="0,0,0,1">
-                <Grid ColumnDefinitions="*,Auto">
-                    <StackPanel Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding CurrentPage.Title}" Classes="h1" />
-                        <TextBlock Text="{Binding CurrentPage.Status}" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding CurrentPage.Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <TextBlock Text="Editing server" Classes="muted" VerticalAlignment="Center" />
-                        <ComboBox ItemsSource="{Binding Servers}" SelectedItem="{Binding CurrentServer}" MinWidth="260" PlaceholderText="No servers yet">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate x:DataType="sm:ServerInstance">
-                                    <TextBlock Text="{Binding Name}" />
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                    </StackPanel>
-                </Grid>
-            </Border>
-            <Border DockPanel.Dock="Bottom" Padding="20,6" BorderBrush="{DynamicResource SfCardBorder}" BorderThickness="0,1,0,0">
-                <TextBlock Text="{Binding StatusText}" Classes="muted" FontSize="12" TextTrimming="CharacterEllipsis" />
-            </Border>
-            <Panel>
-                <ContentControl Content="{Binding CurrentPage}" IsVisible="{Binding !ShowNoServer}" />
-                <Border Classes="card" IsVisible="{Binding ShowNoServer}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
-                    <StackPanel Spacing="10">
-                        <TextBlock Text="No server selected" Classes="h2" />
-                        <TextBlock TextWrapping="Wrap" Text="This section edits a server's settings. Add a game installation, then create a server in Server Instances, and pick it in 'Editing server' at the top right." />
+        <!-- Status line -->
+        <Border DockPanel.Dock="Bottom" Padding="16,5" BorderBrush="{DynamicResource SfCardBorder}" BorderThickness="0,1,0,0">
+            <TextBlock Text="{Binding StatusText}" Classes="muted" FontSize="12" TextTrimming="CharacterEllipsis" />
+        </Border>
+
+        <Panel>
+            <!-- The one page -->
+            <v:SetupView DataContext="{Binding Setup}" IsVisible="{Binding !$parent[Window].((vm:MainViewModel)DataContext).IsToolOpen}" />
+
+            <!-- A tool opened from the Tools menu -->
+            <DockPanel IsVisible="{Binding IsToolOpen}">
+                <Border DockPanel.Dock="Top" Padding="16,10" BorderBrush="{DynamicResource SfCardBorder}" BorderThickness="0,0,0,1">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                        <Button Content="← Back to the server" Command="{Binding CloseToolCommand}" />
+                        <TextBlock Text="{Binding CurrentPage.Title}" Classes="h1" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding CurrentPage.Status}" Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Border>
-                <Border Classes="card" IsVisible="{Binding UnavailableText, Converter={x:Static ObjectConverters.IsNotNull}}" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="20,20,20,0">
-                    <TextBlock Text="{Binding UnavailableText}" TextWrapping="Wrap" Foreground="{DynamicResource SfWarn}" />
-                </Border>
-            </Panel>
-        </DockPanel>
-    </Grid>
+                <ContentControl Content="{Binding CurrentPage}" />
+            </DockPanel>
+        </Panel>
+    </DockPanel>
 </Window>

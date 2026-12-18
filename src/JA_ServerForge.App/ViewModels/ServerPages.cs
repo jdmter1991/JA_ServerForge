@@ -63,6 +63,7 @@ public partial class DashboardViewModel : PageViewModel
     {
         _main = main;
         _actions = new ServerActions(services);
+        lock (services.Activity) foreach (var l in Enumerable.Reverse(services.Activity)) Activity.Add(l);   // what happened before the window opened
         services.ActivityAdded += l => Dispatcher.UIThread.Post(() => { Activity.Insert(0, l); if (Activity.Count > 200) Activity.RemoveAt(Activity.Count - 1); });
         _timer = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, (_, _) => { foreach (var r in Rows) r.Tick(); });
         _timer.Start();
@@ -71,7 +72,7 @@ public partial class DashboardViewModel : PageViewModel
     public override void Refresh()
     {
         Rows.Clear();
-        foreach (var s in Services.State.Servers) Rows.Add(new ServerRowViewModel(s, Services));
+        foreach (var s in Services.State.Servers.Where(Services.IsOffered)) Rows.Add(new ServerRowViewModel(s, Services));
         Selected = Rows.FirstOrDefault(r => r.Server == Services.CurrentServer) ?? Rows.FirstOrDefault();
     }
 
@@ -103,7 +104,22 @@ public partial class DashboardViewModel : PageViewModel
         Refresh();
     }
 
-    [RelayCommand] private void NewServer() => _main.Navigate<ServersViewModel>();
+    /// <summary>A new server with base JKA's settings, opened in Server Setup.</summary>
+    [RelayCommand]
+    private void NewServer()
+    {
+        var inst = Services.CurrentInstallation ?? ServerPresets.PreferredForVanilla(Services.State.Installations);
+        if (inst == null) { _main.Navigate<InstallationsViewModel>(); return; }
+        var s = ServerPresets.Vanilla(inst, Services.Catalog(inst));
+        s.Name = $"Server {Services.State.Servers.Count + 1}";
+        s.Port = NextFreePort(Services, 29070);
+        Services.State.Servers.Add(s);
+        Services.Save();
+        Services.Log($"Created \"{s.Name}\" with Base JKA's settings on port {s.Port}.");
+        _main.ReloadServers();
+        _main.CurrentServer = s;
+        _main.Navigate<SetupViewModel>();
+    }
 
     public static int NextFreePort(AppServices services, int from)
     {
@@ -112,6 +128,9 @@ public partial class DashboardViewModel : PageViewModel
         return from;
     }
 }
+
+/// <summary>Where a new server's settings come from: base JKA defaults, the last used server or a saved profile.</summary>
+public sealed record StartChoice(string Label, string Description, ServerInstance? Source, string? SecretsFromServerId, string? AdapterId = null, string? ModDir = null);
 
 /// <summary>Server instances: create (with a short wizard), edit the basics, delete.</summary>
 public partial class ServersViewModel : PageViewModel
@@ -152,6 +171,8 @@ public partial class ServersViewModel : PageViewModel
     [ObservableProperty] private string _wizRcon = "";
     [ObservableProperty] private EnumChoice? _wizGametype;
     [ObservableProperty] private string _wizMap = "mp/ffa1";
+    [ObservableProperty] private StartChoice? _wizStartFrom;
+    public ObservableCollection<StartChoice> WizStartChoices { get; } = [];
     public ObservableCollection<EnumChoice> WizGametypes { get; } = [];
     public ObservableCollection<string> WizMaps { get; } = [];
 
@@ -166,7 +187,7 @@ public partial class ServersViewModel : PageViewModel
     public override void Refresh()
     {
         Servers.Clear();
-        foreach (var s in Services.State.Servers) Servers.Add(s);
+        foreach (var s in Services.State.Servers.Where(Services.IsOffered)) Servers.Add(s);
         Installations.Clear();
         foreach (var i in Services.State.Installations) Installations.Add(i);
         Selected = Services.CurrentServer ?? Servers.FirstOrDefault();
@@ -249,10 +270,45 @@ public partial class ServersViewModel : PageViewModel
             _main.Navigate<InstallationsViewModel>();
             return;
         }
-        WizInstallation = Services.State.Installations.FirstOrDefault();
+        WizStartChoices.Clear();
+        WizStartChoices.Add(new StartChoice(ServerPresets.VanillaName + " (default)",
+            "The basic settings of a stock Base JKA server: Free For All on mp/ffa1, 8 players, no bots, no map rotation, no mod options.", null, null));
+        if (Services.LastUsedServer is { } last)
+            WizStartChoices.Add(new StartChoice($"Last used server: {last.Name}", "A copy of every setting of the server you used last, passwords included.", last, last.Id));
+        foreach (var f in Services.Storage.ProfileFiles())
+        {
+            try
+            {
+                var p = AppStorage.ReadProfile(f);
+                WizStartChoices.Add(new StartChoice($"Profile: {p.Name}", "A saved profile (Profiles and Presets). Passwords are not stored in profiles.", p.Server, null, p.GameAdapterId, p.ModDir));
+            }
+            catch (Exception) { }
+        }
+        WizStartFrom = WizStartChoices[0];
         WizardStep = 0;
         WizardOpen = true;
     }
+
+    partial void OnWizStartFromChanged(StartChoice? value)
+    {
+        var insts = Services.State.Installations;
+        var src = value?.Source;
+        WizInstallation = src == null ? ServerPresets.PreferredForVanilla(insts)
+            : insts.FirstOrDefault(i => i.Id == src.InstallationId)
+              ?? insts.FirstOrDefault(i => i.AdapterId == value!.AdapterId && i.ModDir == value.ModDir)
+              ?? insts.FirstOrDefault();
+        var basis = src ?? ServerPresets.Vanilla(WizInstallation, WizInstallation is { } wi ? Services.Catalog(wi) : null);
+        WizName = src == null ? "My Jedi Academy server" : basis.Name;
+        WizMode = basis.Mode;
+        WizHostname = basis.Cvars.GetValueOrDefault("sv_hostname") ?? "Jedi Academy server";
+        WizMaxPlayers = basis.Cvars.GetValueOrDefault("sv_maxclients") ?? "8";
+        WizMap = basis.MapCycle?.Entries.FirstOrDefault()?.Map ?? basis.StartMap ?? "mp/ffa1";
+        WizPassword = value?.SecretsFromServerId is { } sid ? Services.Storage.Secrets.Get(sid, "g_password") ?? "" : "";
+        WizRcon = value?.SecretsFromServerId is { } sid2 ? Services.Storage.Secrets.Get(sid2, "rconpassword") ?? "" : "";
+        SelectGametype(basis.Cvars.GetValueOrDefault("g_gametype"));
+    }
+
+    private void SelectGametype(string? value) => WizGametype = WizGametypes.FirstOrDefault(c => c.Value == value) ?? WizGametypes.FirstOrDefault();
 
     partial void OnWizInstallationChanged(GameInstallation? value) => _ = LoadWizardChoicesAsync(value);
 
@@ -263,7 +319,8 @@ public partial class ServersViewModel : PageViewModel
         if (inst == null) return;
         var cat = Services.Catalog(inst);
         if (cat.Find("g_gametype")?.Choices is { } ch) foreach (var c in ch) WizGametypes.Add(c);
-        WizGametype = WizGametypes.FirstOrDefault();
+        var basis = WizStartFrom?.Source;
+        SelectGametype(basis?.Cvars.GetValueOrDefault("g_gametype") ?? "0");
         try
         {
             var maps = await Services.Maps(inst);
@@ -285,15 +342,18 @@ public partial class ServersViewModel : PageViewModel
             if (Configuration.CfgSyntax.ValidateValue(v, label == "Server name") is string err) { await Dialogs.MessageAsync(label, err); return; }
         if (WizRcon.Contains(' ')) { await Dialogs.MessageAsync("Rcon password", "The rcon password can't contain spaces."); return; }
         var cat = Services.Catalog(WizInstallation);
-        var s = new ServerInstance
-        {
-            Name = WizName.Trim().Length > 0 ? WizName.Trim() : "Server",
-            InstallationId = WizInstallation.Id,
-            Mode = WizMode,
-            Port = DashboardViewModel.NextFreePort(Services, 29070),
-            StartMap = string.IsNullOrWhiteSpace(WizMap) ? null : WizMap,
-            ConfigFolder = WizInstallation.ModDir != null ? "mod" : "base",
-        };
+        string name = WizName.Trim().Length > 0 ? WizName.Trim() : "Server";
+        var start = WizStartFrom;
+        var s = start?.Source is { } src ? ServerPresets.CopyOf(src, name) : ServerPresets.Vanilla(WizInstallation, cat);
+        s.Name = name;
+        s.InstallationId = WizInstallation.Id;
+        s.Mode = WizMode;
+        s.Port = DashboardViewModel.NextFreePort(Services, 29070);
+        s.StartMap = string.IsNullOrWhiteSpace(WizMap) ? null : WizMap;
+        if (s.MapCycle?.Entries.FirstOrDefault()?.Map is { } first && !string.Equals(first, s.StartMap, StringComparison.OrdinalIgnoreCase)) s.MapCycle = null;
+        s.ConfigFolder = WizInstallation.ModDir != null ? "mod" : "base";
+        // settings the chosen game doesn't have are dropped, not written
+        foreach (var k in s.Cvars.Keys.Where(k => !cat.IsAvailable(k)).ToList()) s.Cvars.Remove(k);
         void Set(string n, string? v) { if (v != null && cat.IsAvailable(n)) s.Cvars[n] = v; }
         Set("sv_hostname", WizHostname);
         Set("sv_maxclients", int.TryParse(WizMaxPlayers, out var mp) && mp is > 0 and <= 64 ? mp.ToString() : null);
@@ -334,19 +394,9 @@ public partial class ServersViewModel : PageViewModel
         if (path == null) return;
         var doc = Configuration.CfgDocument.Load(path);
         var cat = Services.Catalog(inst);
-        int n = 0;
-        foreach (var (name, value) in doc.EffectiveValues(cat.Manifest.HasCvar))
-        {
-            if (name.Equals("dedicated", StringComparison.OrdinalIgnoreCase)) { s.Mode = value == "2" ? HostingMode.Internet : HostingMode.Lan; continue; }
-            if (ServerInstance.IsSecret(name)) { if (value.Length > 0) Services.Storage.Secrets.Set(s.Id, name, value); continue; }
-            if (MapManager.MapCycle.Import(doc) is { } cyc && cyc.Prefix.Length > 0 && name.StartsWith(cyc.Prefix, StringComparison.OrdinalIgnoreCase) && name[cyc.Prefix.Length..].All(char.IsDigit)) continue;
-            s.Cvars[name] = value; n++;
-        }
-        if (MapManager.MapCycle.Import(doc) is { } cycle) s.MapCycle = cycle;
-        var exec = doc.Commands(cat.Manifest.HasCvar).FirstOrDefault(c => c.Verb.Equals("exec", StringComparison.OrdinalIgnoreCase) && c.Tokens.Count > 1 && c.Tokens[1].StartsWith("bots", StringComparison.OrdinalIgnoreCase));
-        if (exec != null) s.BotListFile = exec.Tokens[1];
+        var r = CfgImporter.Apply(doc, s, cat.Manifest.HasCvar, (k, v) => Services.Storage.Secrets.Set(s.Id, k, v));
         Services.Save();
         LoadSelected();
-        Status = $"Imported {n} settings" + (s.MapCycle != null ? ", a map rotation" : "") + (exec != null ? $" and the bot list {exec.Tokens[1]}" : "") + $" from {Path.GetFileName(path)}. Nothing in the file was run.";
+        Status = $"Imported {r.Settings} settings" + (r.Rotation ? ", a map rotation" : "") + (r.BotList != null ? $" and the bot list {r.BotList}" : "") + $" from {Path.GetFileName(path)}. Nothing in the file was run.";
     }
 }

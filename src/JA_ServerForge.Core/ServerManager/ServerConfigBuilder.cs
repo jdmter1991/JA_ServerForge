@@ -13,6 +13,18 @@ public sealed record ConfigPlan(string Path, CfgDocument Document, CfgDocument? 
 /// </summary>
 public static class ServerConfigBuilder
 {
+    /// <summary>The map a server without a rotation or start map loads.</summary>
+    public const string FallbackStartMap = "mp/ffa1";
+
+    /// <summary>A base JKA map for each game type (g_gametype value), used when the chosen maps aren't installed.</summary>
+    public static string DefaultMapFor(string? gametype) => gametype switch
+    {
+        "3" or "4" => "mp/duel1",
+        "7" => "mp/siege_hoth",
+        "8" or "9" => "mp/ctf1",
+        _ => FallbackStartMap,
+    };
+
     public const string ManagedStart = "// --- JA_ServerForge: map rotation and bots (rewritten on save) ---";
     public const string ManagedEnd = "// --- JA_ServerForge: end ---";
 
@@ -46,6 +58,10 @@ public static class ServerConfigBuilder
             values.Remove(name);
         foreach (var name in ServerInstance.SecretNames)
             if (secret(name) is string v) values[name] = v;
+        // the game's own map cycle runs only when there is no rotation of ours
+        bool hasRotation = s.MapCycle is { Entries.Count: > 0 };
+        if (catalog.IsAvailable("g_autoMapCycle")) values["g_autoMapCycle"] = s.AutoMapCycle && !hasRotation ? "1" : "0";
+        else if (s.AutoMapCycle) warnings.Add("This build has no automatic map cycle (g_autoMapCycle); the server stays on its start map.");
 
         foreach (var (name, value) in values.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase))
         {
@@ -61,21 +77,44 @@ public static class ServerConfigBuilder
 
         // the managed block: rotation (or a start map) and the bot list
         var managed = new List<string> { ManagedStart };
-        if (s.MapCycle is { Entries.Count: > 0 } cycle)
+        string gametype = values.GetValueOrDefault("g_gametype") ?? catalog.Find("g_gametype")?.Default ?? "0";
+        var cycle = s.MapCycle is { Entries.Count: > 0 } c0 ? c0 : null;
+        if (cycle != null && availableMaps != null)
+        {
+            // maps that aren't installed are skipped, so a rotation of custom maps still runs on a plain install
+            var missing = cycle.Entries.Where(e => !availableMaps.Contains(e.Map)).Select(e => e.Map).Distinct().ToList();
+            if (missing.Count > 0)
+            {
+                var kept = Profiles.AppStorage.CloneServer(new ServerInstance { MapCycle = cycle }).MapCycle!;
+                string startMap = cycle.Entries[Math.Clamp(cycle.StartIndex, 0, cycle.Entries.Count - 1)].Map;
+                kept.Entries.RemoveAll(e => !availableMaps.Contains(e.Map));
+                kept.StartIndex = Math.Max(0, kept.Entries.FindIndex(e => e.Map.Equals(startMap, StringComparison.OrdinalIgnoreCase)));
+                warnings.Add($"Not installed, left out of the rotation: {string.Join(", ", missing)}.");
+                cycle = kept.Entries.Count > 0 ? kept : null;
+                if (cycle == null) warnings.Add($"None of the rotation's maps is installed; the server starts on {DefaultMapFor(gametype)}.");
+            }
+        }
+        if (cycle != null)
         {
             errors.AddRange(cycle.Validate(availableMaps));
             managed.AddRange(cycle.ToCfgLines());
         }
-        else if (!string.IsNullOrWhiteSpace(s.StartMap))
+        else
         {
-            if (!System.Text.RegularExpressions.Regex.IsMatch(s.StartMap, @"^[\w\-/\.]+$")) errors.Add($"'{s.StartMap}' isn't a valid map name.");
+            // no rotation: the start map, else a base map for the game mode
+            string start = string.IsNullOrWhiteSpace(s.StartMap) || s.MapCycle != null ? DefaultMapFor(gametype) : s.StartMap.Trim();
+            if (availableMaps != null && !availableMaps.Contains(start) && start != DefaultMapFor(gametype))
+            {
+                warnings.Add($"The start map '{start}' isn't installed; the server starts on {DefaultMapFor(gametype)}.");
+                start = DefaultMapFor(gametype);
+            }
+            if (!System.Text.RegularExpressions.Regex.IsMatch(start, @"^[\w\-/\.]+$")) errors.Add($"'{start}' isn't a valid map name.");
             else
             {
-                if (availableMaps != null && !availableMaps.Contains(s.StartMap)) errors.Add($"The start map '{s.StartMap}' isn't installed.");
-                managed.Add($"map {s.StartMap}");
+                if (availableMaps != null && !availableMaps.Contains(start)) errors.Add($"The start map '{start}' isn't installed.");
+                managed.Add($"map {start}");
             }
         }
-        else warnings.Add("No start map or rotation: the server will start without loading a map.");
         if (!string.IsNullOrWhiteSpace(s.BotListFile))
         {
             if (CfgSyntax.ValidateValue(s.BotListFile) is string err) errors.Add($"Bot list file: {err}");

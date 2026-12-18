@@ -58,6 +58,14 @@ public sealed class MapCycleEntry
     public string Map { get; set; } = "";
     /// <summary>A g_gametype value to set before this map, or empty to keep the current one.</summary>
     public string? GameType { get; set; }
+    /// <summary>Other settings this step sets before its map (for example timelimit for a duel map).</summary>
+    public List<CvarSetting> Settings { get; set; } = [];
+}
+
+public sealed class CvarSetting
+{
+    public string Name { get; set; } = "";
+    public string Value { get; set; } = "";
 }
 
 public enum CycleEnd { Loop, StayOnLast }
@@ -107,6 +115,7 @@ public sealed partial class MapCycle
             int next = i + 1 < Entries.Count ? i + 1 : End == CycleEnd.Loop ? 0 : i;
             var sb = new StringBuilder();
             if (!string.IsNullOrEmpty(e.GameType)) sb.Append($"set g_gametype {e.GameType}; ");
+            foreach (var st in e.Settings) sb.Append($"set {st.Name} {st.Value}; ");
             sb.Append($"map {e.Map}; set nextmap vstr {StepName(next)}");
             lines.Add($"set {StepName(i)} \"{sb}\"");
         }
@@ -114,8 +123,25 @@ public sealed partial class MapCycle
         return lines;
     }
 
-    [GeneratedRegex(@"^\s*(?:set\s+g_gametype\s+(?<gt>\d+)\s*;\s*)?(?:dev)?map\s+(?<map>\S+)\s*;\s*set\s+nextmap\s+(?:""\s*)?vstr\s+(?<next>\w+)", RegexOptions.IgnoreCase)]
-    private static partial Regex StepRx();
+    /// <summary>Reads one step's value: "[set name value; ...] map X; set nextmap vstr Y". Null if it isn't one.</summary>
+    public static (string map, string? gt, List<CvarSetting> settings, string next)? ParseStep(string value)
+    {
+        string? map = null, gt = null, next = null;
+        var settings = new List<CvarSetting>();
+        foreach (var raw in value.Split(';'))
+        {
+            var t = raw.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (t.Length == 0) continue;
+            string verb = t[0].ToLowerInvariant();
+            if (verb is "map" or "devmap" && t.Length == 2) map = t[1];
+            else if (verb is "set" or "seta" && t.Length == 4 && t[1].Equals("nextmap", StringComparison.OrdinalIgnoreCase) && t[2].Equals("vstr", StringComparison.OrdinalIgnoreCase)) next = t[3];
+            else if (verb is "set" or "seta" && t.Length == 3 && t[1].Equals("g_gametype", StringComparison.OrdinalIgnoreCase) && t[2].All(char.IsDigit)) gt = t[2];
+            else if (verb is "set" or "seta" && t.Length == 3 && CfgSyntax.IsValidName(t[1]) && CfgSyntax.ValidateValue(t[2], false) == null) settings.Add(new CvarSetting { Name = t[1], Value = t[2] });
+            else return null;
+        }
+        if (map == null || next == null || !Regex.IsMatch(map, @"^[\w\-/\.]+$")) return null;
+        return (map, gt, settings, next);
+    }
 
     /// <summary>
     /// Reads a vstr rotation out of a cfg: cvars whose value is "[set g_gametype N;] map X; set nextmap vstr Y",
@@ -123,14 +149,13 @@ public sealed partial class MapCycle
     /// </summary>
     public static MapCycle? Import(CfgDocument doc)
     {
-        var steps = new Dictionary<string, (string map, string? gt, string next)>(StringComparer.OrdinalIgnoreCase);
+        var steps = new Dictionary<string, (string map, string? gt, List<CvarSetting> settings, string next)>(StringComparer.OrdinalIgnoreCase);
         string? startVar = null;
         foreach (var s in doc.Statements)
         {
             if (s.IsSetCommand && s.Tokens.Count >= 3)
             {
-                var m = StepRx().Match(s.Tokens[2]);
-                if (m.Success) steps[s.Tokens[1]] = (m.Groups["map"].Value, m.Groups["gt"].Success ? m.Groups["gt"].Value : null, m.Groups["next"].Value);
+                if (ParseStep(s.Tokens[2]) is { } step) steps[s.Tokens[1]] = step;
             }
             else if (s.Verb.Equals("vstr", StringComparison.OrdinalIgnoreCase) && s.Tokens.Count >= 2 && steps.ContainsKey(s.Tokens[1]))
                 startVar ??= s.Tokens[1];
@@ -144,8 +169,8 @@ public sealed partial class MapCycle
         while (steps.ContainsKey(cur) && !visited.Contains(cur, StringComparer.OrdinalIgnoreCase))
         {
             visited.Add(cur);
-            var (map, gt, next) = steps[cur];
-            cycle.Entries.Add(new MapCycleEntry { Map = map, GameType = gt });
+            var (map, gt, settings, next) = steps[cur];
+            cycle.Entries.Add(new MapCycleEntry { Map = map, GameType = gt, Settings = settings });
             cur = next;
         }
         cycle.End = visited.Contains(cur, StringComparer.OrdinalIgnoreCase) && !cur.Equals(visited[^1], StringComparison.OrdinalIgnoreCase) ? CycleEnd.Loop : CycleEnd.StayOnLast;

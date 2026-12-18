@@ -10,6 +10,7 @@
             <Button Content="Rename..." Command="{Binding RenameCommand}" Margin="0,0,6,6" />
             <Button Content="Duplicate" Command="{Binding DuplicateCommand}" Margin="0,0,6,6" />
             <Button Content="Delete" Command="{Binding DeleteCommand}" Margin="0,0,16,6" />
+            <Button Content="Make a profile from a server cfg..." Command="{Binding ImportCfgCommand}" Margin="0,0,6,6" />
             <Button Content="Import..." Command="{Binding ImportCommand}" Margin="0,0,6,6" />
             <Button Content="Export..." Command="{Binding ExportCommand}" Margin="0,0,6,6" />
         </WrapPanel>

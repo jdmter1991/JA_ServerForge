@@ -96,7 +96,7 @@ public partial class BotManagerViewModel(AppServices services) : PageViewModel(s
     }
 
     /// <summary>cfg files in the base and mod folders that contain addbot commands.</summary>
-    private static IEnumerable<string> FindListFiles(GameInstallation inst)
+    public static IEnumerable<string> FindListFiles(GameInstallation inst)
     {
         foreach (var folder in inst.SearchFolders.Where(Directory.Exists))
             foreach (var f in Directory.EnumerateFiles(folder, "*.cfg").OrderBy(x => x))

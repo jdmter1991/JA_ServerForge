@@ -125,29 +125,6 @@
       ]
     },
     {
-      "title": "MB2-style manual blocking (older NicJK builds)",
-      "description": "Older NicJK builds' MB2-style blocking: hold alt attack with a saber to guard; alt attack + use throws. Off means base JKA blocking. Later builds replaced it with the Manual Block Button.",
-      "requiresCvars": [
-        "g_mb2manualblock"
-      ],
-      "cvars": [
-        "g_mb2manualblock",
-        "g_mb2bpRegen",
-        "g_mb2bpRegenTime",
-        "g_mb2pbZone"
-      ],
-      "notes": [
-        "Only shown because the selected build has it.",
-        "In those builds, g_jk2_102sabersystem 1 makes the game ignore g_mb2manualblock."
-      ],
-      "sources": [
-        {
-          "kind": "XCVAR_DEF comments (commit f24ceebfc)",
-          "file": "codemp/game/g_xcvar.h"
-        }
-      ]
-    },
-    {
       "title": "Automatic blocking tuning",
       "description": "Settings of NicJK's automatic block chance (Niksata's JA++ block system) and lightning blocking. These apply whether or not anyone uses a block button.",
       "requiresCvars": [
@@ -187,10 +164,6 @@
     },
     "g_jka_jk2_102sabersystem": {
       "displayName": "jka_jk2_1.02 saber system",
-      "type": "Bool"
-    },
-    "g_mb2manualblock": {
-      "displayName": "MB2-style manual blocking",
       "type": "Bool"
     },
     "dedicated": {
@@ -256,50 +229,5 @@
     "bot_minplayers": {
       "displayName": "Fill the server with bots up to"
     }
-  },
-  "legacyCvars": [
-    {
-      "name": "g_mb2manualblock",
-      "default": "0",
-      "flags": [
-        "ARCHIVE",
-        "SERVERINFO"
-      ],
-      "type": "Bool",
-      "displayName": "MB2-style manual blocking",
-      "description": "MB2-style manual saber blocking (off = base JKA blocking, unchanged). In the server info, so clients can predict the guard: hold alt attack with a saber to guard; alt attack + use throws.",
-      "category": "Saber combat"
-    },
-    {
-      "name": "g_mb2bpRegen",
-      "default": "4",
-      "flags": [
-        "ARCHIVE"
-      ],
-      "type": "Int",
-      "description": "Block points regained per tick when not running or attacking.",
-      "category": "Saber combat"
-    },
-    {
-      "name": "g_mb2bpRegenTime",
-      "default": "250",
-      "flags": [
-        "ARCHIVE"
-      ],
-      "type": "Int",
-      "description": "Milliseconds per block point regen tick.",
-      "category": "Saber combat"
-    },
-    {
-      "name": "g_mb2pbZone",
-      "default": "8",
-      "flags": [
-        "ARCHIVE"
-      ],
-      "type": "Int",
-      "description": "Degrees off the attacker's body that count as aiming at a side for a perfect block.",
-      "category": "Saber combat"
-    }
-  ],
-  "legacyComment": "Cvars that older NicJK builds have and the current source no longer does (checked against commit f24ceebfc). They only show for a build that is shown to have them."
+  }
 }

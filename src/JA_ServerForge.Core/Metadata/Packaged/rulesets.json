@@ -1,0 +1,1252 @@
+{
+ "comment": "Rule modules for JA_ServerForge. Each category's modules set the same kind of settings, so a server picks one module per category. Values come from real server cfgs (named in 'source'); cvars a build doesn't have are skipped when a module is applied.",
+ "categories": [
+  {
+   "id": "gamemode",
+   "title": "Game mode",
+   "modules": "gametypes",
+   "labels": {
+    "GT_FFA": "FFA (Free for all)",
+    "GT_HOLOCRON": "Holocron FFA",
+    "GT_JEDIMASTER": "Jedi Master",
+    "GT_DUEL": "Duel (one on one)",
+    "GT_POWERDUEL": "Power Duel",
+    "GT_SINGLE_PLAYER": "Single player FFA",
+    "GT_TEAM": "Team FFA",
+    "GT_SIEGE": "Siege",
+    "GT_CTF": "CTF (Capture the flag)",
+    "GT_CTY": "CTY (Capture the ysalamiri)"
+   }
+  },
+  {
+   "id": "limits",
+   "title": "Limits",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Base JKA defaults",
+     "description": "Base JKA's own limits.",
+     "values": "vanilla"
+    },
+    {
+     "id": "ffa",
+     "title": "200 kills, no time limit",
+     "description": "200 kills, no time limit; the next map starts at once.",
+     "source": "server_nicjk_basejka_FFA_*.cfg",
+     "set": [
+      {
+       "name": "fraglimit",
+       "value": "200"
+      },
+      {
+       "name": "timelimit",
+       "value": "0"
+      },
+      {
+       "name": "capturelimit",
+       "value": "10"
+      },
+      {
+       "name": "duel_fraglimit",
+       "value": "10"
+      },
+      {
+       "name": "bot_honorableduelacceptance",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "id": "esl_duel",
+     "title": "ESL Duel: 10 kills or 10 minutes",
+     "description": "Duel to 10 kills or 10 minutes.",
+     "source": "basejka_ESL_rules.cfg",
+     "set": [
+      {
+       "name": "fraglimit",
+       "value": "10"
+      },
+      {
+       "name": "timelimit",
+       "value": "10"
+      },
+      {
+       "name": "capturelimit",
+       "value": "0"
+      },
+      {
+       "name": "duel_fraglimit",
+       "value": "10"
+      },
+      {
+       "name": "bot_honorableduelacceptance",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "esl_ffa",
+     "title": "ESL FFA: 500 kills",
+     "description": "500 kills, no time limit.",
+     "source": "basejka_ESL_rules_FFA.cfg",
+     "set": [
+      {
+       "name": "fraglimit",
+       "value": "500"
+      },
+      {
+       "name": "timelimit",
+       "value": "0"
+      },
+      {
+       "name": "capturelimit",
+       "value": "10"
+      },
+      {
+       "name": "duel_fraglimit",
+       "value": "10"
+      },
+      {
+       "name": "bot_honorableduelacceptance",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "id": "esl_tffa",
+     "title": "ESL Team FFA: 200 kills",
+     "description": "Team FFA to 200 kills, no time limit.",
+     "source": "basejka_ESL_rules_TFFA.cfg",
+     "set": [
+      {
+       "name": "fraglimit",
+       "value": "200"
+      },
+      {
+       "name": "timelimit",
+       "value": "0"
+      },
+      {
+       "name": "capturelimit",
+       "value": "10"
+      },
+      {
+       "name": "duel_fraglimit",
+       "value": "10"
+      },
+      {
+       "name": "bot_honorableduelacceptance",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "ffa_jk2cfg",
+     "title": "200 kills, no capture limit",
+     "description": "200 kills, no time or capture limit, as in the serverjk2_1.02jka cfgs.",
+     "source": "serverjk2_1.02jka_EU_bots.cfg",
+     "set": [
+      {
+       "name": "fraglimit",
+       "value": "200"
+      },
+      {
+       "name": "timelimit",
+       "value": "0"
+      },
+      {
+       "name": "capturelimit",
+       "value": "0"
+      },
+      {
+       "name": "duel_fraglimit",
+       "value": "10"
+      },
+      {
+       "name": "bot_honorableduelacceptance",
+       "value": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saber",
+   "title": "Saber system",
+   "modules": "saberSystems",
+   "extra": {
+    "jk2_102": [
+     {
+      "name": "sv_fps",
+      "value": "20"
+     }
+    ],
+    "*": [
+     {
+      "name": "sv_fps",
+      "value": "40"
+     }
+    ]
+   },
+   "extraSource": "server_nicjk_jk2_102_FFA_*.cfg: JK2 1.02 timing assumes sv_fps 20"
+  },
+  {
+   "id": "blocking",
+   "title": "Blocking",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Base JKA blocking",
+     "description": "Automatic blocking as in base JKA; the block button and block tuning are off.",
+     "set": [
+      {
+       "name": "g_manualBlock",
+       "value": "0"
+      },
+      {
+       "name": "g_saberAlwaysBlock",
+       "value": "0"
+      },
+      {
+       "name": "japp_saberTweaks",
+       "value": "0"
+      },
+      {
+       "name": "japp_saberBlockChanceMax",
+       "value": "0.95"
+      },
+      {
+       "name": "japp_saberBlockChanceMin",
+       "value": "0.95"
+      },
+      {
+       "name": "japp_saberBlockChanceScale",
+       "value": "1.0"
+      },
+      {
+       "name": "japp_saberBlockStanceParity",
+       "value": "999.0"
+      }
+     ]
+    },
+    {
+     "id": "manual_button",
+     "title": "Manual Block Button",
+     "description": "Base JKA blocking plus NicJK's Manual Block Button.",
+     "set": [
+      {
+       "name": "g_manualBlock",
+       "value": "1"
+      },
+      {
+       "name": "g_saberAlwaysBlock",
+       "value": "0"
+      },
+      {
+       "name": "japp_saberTweaks",
+       "value": "0"
+      },
+      {
+       "name": "japp_saberBlockChanceMax",
+       "value": "0.95"
+      },
+      {
+       "name": "japp_saberBlockChanceMin",
+       "value": "0.95"
+      },
+      {
+       "name": "japp_saberBlockChanceScale",
+       "value": "1.0"
+      },
+      {
+       "name": "japp_saberBlockStanceParity",
+       "value": "999.0"
+      }
+     ]
+    },
+    {
+     "id": "jk2_style_auto",
+     "title": "Tuned automatic blocking (JK2 1.02-style cfgs)",
+     "description": "Always-block chance, as in the serverjk2_1.02jka cfgs.",
+     "source": "serverjk2_1.02jka_EU_bots.cfg",
+     "set": [
+      {
+       "name": "g_manualBlock",
+       "value": "0"
+      },
+      {
+       "name": "g_saberAlwaysBlock",
+       "value": "1"
+      },
+      {
+       "name": "japp_saberTweaks",
+       "value": "1"
+      },
+      {
+       "name": "japp_saberBlockChanceMax",
+       "value": "0.95"
+      },
+      {
+       "name": "japp_saberBlockChanceMin",
+       "value": "0.95"
+      },
+      {
+       "name": "japp_saberBlockChanceScale",
+       "value": "1.0"
+      },
+      {
+       "name": "japp_saberBlockStanceParity",
+       "value": "999.0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lightning",
+   "title": "Lightning blocking",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Off (base JKA)",
+     "description": "A saber can't block Force lightning, as in base JKA.",
+     "set": [
+      {
+       "name": "g_lightningBlockEnabled",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "on",
+     "title": "On (blocks cost 5 force)",
+     "description": "A player blocking with an active saber stops Force lightning completely; each blocked hit costs 5 force power (g_lightningBlockCost). The JK2 1.02 saber system ignores it.",
+     "source": "serverjk2_1.02jka_EU_bots.cfg",
+     "set": [
+      {
+       "name": "g_lightningBlockEnabled",
+       "value": "1"
+      },
+      {
+       "name": "g_lightningBlockCost",
+       "value": "5"
+      },
+      {
+       "name": "g_lightningBlockReduction",
+       "value": "0.7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "force",
+   "title": "Force powers",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Base JKA defaults (all powers)",
+     "values": "vanilla"
+    },
+    {
+     "id": "all",
+     "title": "All powers",
+     "description": "Every power allowed, normal regeneration.",
+     "source": "server_nicjk_basejka_FFA_*.cfg",
+     "set": [
+      {
+       "name": "g_forcePowerDisable",
+       "value": "0"
+      },
+      {
+       "name": "g_forcePowerDisableFFA",
+       "value": "0"
+      },
+      {
+       "name": "g_forceRegenTime",
+       "value": "200"
+      },
+      {
+       "name": "g_forceBasedTeams",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "esl_duel",
+     "title": "ESL Duel force (163837)",
+     "description": "The ESL duel power set, no force regeneration.",
+     "source": "basejka_ESL_rules.cfg",
+     "set": [
+      {
+       "name": "g_forcePowerDisable",
+       "value": "163837"
+      },
+      {
+       "name": "g_forcePowerDisableFFA",
+       "value": "163837"
+      },
+      {
+       "name": "g_forceRegenTime",
+       "value": "0"
+      },
+      {
+       "name": "g_forceBasedTeams",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "all_regen80",
+     "title": "All powers, fast regeneration (80)",
+     "description": "Every power allowed, force regenerates every 80 ms, as in the serverjk2_1.02jka cfgs.",
+     "source": "serverjk2_1.02jka_EU_bots.cfg",
+     "set": [
+      {
+       "name": "g_forcePowerDisable",
+       "value": "0"
+      },
+      {
+       "name": "g_forcePowerDisableFFA",
+       "value": "0"
+      },
+      {
+       "name": "g_forceRegenTime",
+       "value": "80"
+      },
+      {
+       "name": "g_forceBasedTeams",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "esl_tffa",
+     "title": "ESL Team FFA force (163837)",
+     "description": "The ESL power set with normal regeneration.",
+     "source": "basejka_ESL_rules_TFFA.cfg",
+     "set": [
+      {
+       "name": "g_forcePowerDisable",
+       "value": "163837"
+      },
+      {
+       "name": "g_forcePowerDisableFFA",
+       "value": "163837"
+      },
+      {
+       "name": "g_forceRegenTime",
+       "value": "200"
+      },
+      {
+       "name": "g_forceBasedTeams",
+       "value": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weapons",
+   "title": "Weapons",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Base JKA defaults (all weapons)",
+     "values": "vanilla"
+    },
+    {
+     "id": "sabers_only",
+     "title": "Sabers only",
+     "description": "All weapons off except the saber.",
+     "source": "server_nicjk_basejka_FFA_*.cfg",
+     "set": [
+      {
+       "name": "g_weaponDisable",
+       "value": "524279"
+      }
+     ]
+    },
+    {
+     "id": "sabers_melee",
+     "title": "Sabers and melee",
+     "description": "All weapons off except the saber and melee (the sabers-only value with the Melee bit cleared).",
+     "source": "server_nicjk_basejka_FFA_*.cfg, Melee allowed",
+     "set": [
+      {
+       "name": "g_weaponDisable",
+       "value": "524275"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Gameplay rules",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Game defaults",
+     "description": "Leaves the gameplay settings at the game's own defaults.",
+     "set": []
+    },
+    {
+     "id": "basejka_enforce",
+     "title": "Vanilla Base JKA enforcement",
+     "description": "Your cfgs' block that holds every extended tweak at base JKA behaviour: saber, damage, duel and fix settings, perks off, no ELO, no unlagged; dismemberment on.",
+     "source": "server_nicjk_basejka_FFA_*.cfg",
+     "set": [
+      {
+       "name": "g_tweakSaber",
+       "value": "0"
+      },
+      {
+       "name": "g_tweakForce",
+       "value": "0"
+      },
+      {
+       "name": "g_tweakWeapons",
+       "value": "0"
+      },
+      {
+       "name": "g_tweakVote",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_saberDmgDelay_Hit",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgDelay_Idle",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgDelay_Wound",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgVelocityScale",
+       "value": "1"
+      },
+      {
+       "name": "g_saberLocking",
+       "value": "0"
+      },
+      {
+       "name": "g_saberLockFactor",
+       "value": "0"
+      },
+      {
+       "name": "g_saberLockRandomNess",
+       "value": "0"
+      },
+      {
+       "name": "g_saberRestrictForce",
+       "value": "0"
+      },
+      {
+       "name": "g_saberTouchDmg",
+       "value": "1"
+      },
+      {
+       "name": "g_saberTraceSaberFirst",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDisable",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDuelForceRegenTime",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDuelSPDamage",
+       "value": "1"
+      },
+      {
+       "name": "g_forceDuelSPDamage",
+       "value": "0"
+      },
+      {
+       "name": "g_weaponDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_selfDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_backslashDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_splashDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_redDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_blueDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_yellowDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_dismember",
+       "value": "100"
+      },
+      {
+       "name": "g_allowDuelSuicide",
+       "value": "0"
+      },
+      {
+       "name": "g_allowGunDuel",
+       "value": "0"
+      },
+      {
+       "name": "g_allowUseInDuel",
+       "value": "0"
+      },
+      {
+       "name": "g_allowRaceTele",
+       "value": "0"
+      },
+      {
+       "name": "g_allowSpotting",
+       "value": "0"
+      },
+      {
+       "name": "g_allowTargetLaser",
+       "value": "0"
+      },
+      {
+       "name": "g_allowFlagThrow",
+       "value": "0"
+      },
+      {
+       "name": "g_allowGrapple",
+       "value": "0"
+      },
+      {
+       "name": "g_eloRanking",
+       "value": "0"
+      },
+      {
+       "name": "g_eloMinimumDuels",
+       "value": "0"
+      },
+      {
+       "name": "g_fixHighFPSAbuse",
+       "value": "0"
+      },
+      {
+       "name": "g_fixSaberInGrip",
+       "value": "0"
+      },
+      {
+       "name": "g_fixSaberMoveData",
+       "value": "0"
+      },
+      {
+       "name": "g_fixWeaponAttackAnim",
+       "value": "0"
+      },
+      {
+       "name": "g_unlagged",
+       "value": "0"
+      },
+      {
+       "name": "g_unlaggedProjectileTolerance",
+       "value": "0"
+      },
+      {
+       "name": "g_duelStartHealth",
+       "value": "0"
+      },
+      {
+       "name": "g_duelStartArmor",
+       "value": "0"
+      },
+      {
+       "name": "g_duelDistanceLimit",
+       "value": "0"
+      },
+      {
+       "name": "g_duelRespawn",
+       "value": "0"
+      },
+      {
+       "name": "g_duelLog",
+       "value": "0"
+      },
+      {
+       "name": "g_blockDuelHealthSpec",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "esl_enforce",
+     "title": "ESL enforcement",
+     "description": "The same block as used by the ESL rule cfgs: as above, but no saber duel SP damage and dismemberment left at default.",
+     "source": "basejka_ESL_rules.cfg",
+     "set": [
+      {
+       "name": "g_tweakSaber",
+       "value": "0"
+      },
+      {
+       "name": "g_tweakForce",
+       "value": "0"
+      },
+      {
+       "name": "g_tweakWeapons",
+       "value": "0"
+      },
+      {
+       "name": "g_tweakVote",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_saberDmgDelay_Hit",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgDelay_Idle",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgDelay_Wound",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgVelocityScale",
+       "value": "1"
+      },
+      {
+       "name": "g_saberLocking",
+       "value": "0"
+      },
+      {
+       "name": "g_saberLockFactor",
+       "value": "0"
+      },
+      {
+       "name": "g_saberLockRandomNess",
+       "value": "0"
+      },
+      {
+       "name": "g_saberRestrictForce",
+       "value": "0"
+      },
+      {
+       "name": "g_saberTouchDmg",
+       "value": "1"
+      },
+      {
+       "name": "g_saberTraceSaberFirst",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDisable",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDuelForceRegenTime",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDuelSPDamage",
+       "value": "0"
+      },
+      {
+       "name": "g_forceDuelSPDamage",
+       "value": "0"
+      },
+      {
+       "name": "g_weaponDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_selfDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_backslashDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_splashDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_redDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_blueDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_yellowDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_allowDuelSuicide",
+       "value": "0"
+      },
+      {
+       "name": "g_allowGunDuel",
+       "value": "0"
+      },
+      {
+       "name": "g_allowUseInDuel",
+       "value": "0"
+      },
+      {
+       "name": "g_allowRaceTele",
+       "value": "0"
+      },
+      {
+       "name": "g_allowSpotting",
+       "value": "0"
+      },
+      {
+       "name": "g_allowTargetLaser",
+       "value": "0"
+      },
+      {
+       "name": "g_allowFlagThrow",
+       "value": "0"
+      },
+      {
+       "name": "g_allowGrapple",
+       "value": "0"
+      },
+      {
+       "name": "g_eloRanking",
+       "value": "0"
+      },
+      {
+       "name": "g_eloMinimumDuels",
+       "value": "0"
+      },
+      {
+       "name": "g_fixHighFPSAbuse",
+       "value": "0"
+      },
+      {
+       "name": "g_fixSaberInGrip",
+       "value": "0"
+      },
+      {
+       "name": "g_fixSaberMoveData",
+       "value": "0"
+      },
+      {
+       "name": "g_fixWeaponAttackAnim",
+       "value": "0"
+      },
+      {
+       "name": "g_unlagged",
+       "value": "0"
+      },
+      {
+       "name": "g_unlaggedProjectileTolerance",
+       "value": "0"
+      },
+      {
+       "name": "g_duelStartHealth",
+       "value": "0"
+      },
+      {
+       "name": "g_duelStartArmor",
+       "value": "0"
+      },
+      {
+       "name": "g_duelDistanceLimit",
+       "value": "0"
+      },
+      {
+       "name": "g_duelRespawn",
+       "value": "0"
+      },
+      {
+       "name": "g_duelLog",
+       "value": "0"
+      },
+      {
+       "name": "g_blockDuelHealthSpec",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "jk2_cfg_rules",
+     "title": "JK2 1.02 server rules",
+     "description": "The gameplay values of the serverjk2_1.02jka cfgs: extended saber and force tweaks on, saber locking on, fixes on, idle saber damage delay 350.",
+     "source": "serverjk2_1.02jka_EU_bots.cfg",
+     "set": [
+      {
+       "name": "g_tweakSaber",
+       "value": "153426"
+      },
+      {
+       "name": "g_tweakForce",
+       "value": "4740596"
+      },
+      {
+       "name": "g_tweakWeapons",
+       "value": "0"
+      },
+      {
+       "name": "g_tweakVote",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_saberDmgDelay_Hit",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgDelay_Idle",
+       "value": "350"
+      },
+      {
+       "name": "g_saberDmgDelay_Wound",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDmgVelocityScale",
+       "value": "0"
+      },
+      {
+       "name": "g_saberLocking",
+       "value": "1"
+      },
+      {
+       "name": "g_saberLockFactor",
+       "value": "10"
+      },
+      {
+       "name": "g_saberLockRandomNess",
+       "value": "1"
+      },
+      {
+       "name": "g_saberRestrictForce",
+       "value": "0"
+      },
+      {
+       "name": "g_saberTouchDmg",
+       "value": "1"
+      },
+      {
+       "name": "g_saberTraceSaberFirst",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDisable",
+       "value": "0"
+      },
+      {
+       "name": "g_saberDuelForceRegenTime",
+       "value": "200"
+      },
+      {
+       "name": "g_saberDuelSPDamage",
+       "value": "1"
+      },
+      {
+       "name": "g_forceDuelSPDamage",
+       "value": "1"
+      },
+      {
+       "name": "g_weaponDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_selfDamageScale",
+       "value": "0.5"
+      },
+      {
+       "name": "g_backslashDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_splashDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_redDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_blueDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_yellowDamageScale",
+       "value": "1"
+      },
+      {
+       "name": "g_dismember",
+       "value": "100"
+      },
+      {
+       "name": "g_allowDuelSuicide",
+       "value": "1"
+      },
+      {
+       "name": "g_allowGunDuel",
+       "value": "1"
+      },
+      {
+       "name": "g_allowUseInDuel",
+       "value": "1"
+      },
+      {
+       "name": "g_allowRaceTele",
+       "value": "0"
+      },
+      {
+       "name": "g_allowSpotting",
+       "value": "0"
+      },
+      {
+       "name": "g_allowTargetLaser",
+       "value": "0"
+      },
+      {
+       "name": "g_allowFlagThrow",
+       "value": "0"
+      },
+      {
+       "name": "g_allowGrapple",
+       "value": "2"
+      },
+      {
+       "name": "g_eloRanking",
+       "value": "0"
+      },
+      {
+       "name": "g_eloMinimumDuels",
+       "value": "20"
+      },
+      {
+       "name": "g_fixHighFPSAbuse",
+       "value": "1"
+      },
+      {
+       "name": "g_fixSaberInGrip",
+       "value": "0"
+      },
+      {
+       "name": "g_fixSaberMoveData",
+       "value": "1"
+      },
+      {
+       "name": "g_fixWeaponAttackAnim",
+       "value": "1"
+      },
+      {
+       "name": "g_unlagged",
+       "value": "0"
+      },
+      {
+       "name": "g_unlaggedProjectileTolerance",
+       "value": "135"
+      },
+      {
+       "name": "g_duelStartHealth",
+       "value": "0"
+      },
+      {
+       "name": "g_duelStartArmor",
+       "value": "0"
+      },
+      {
+       "name": "g_duelDistanceLimit",
+       "value": "0"
+      },
+      {
+       "name": "g_duelRespawn",
+       "value": "0"
+      },
+      {
+       "name": "g_duelLog",
+       "value": "0"
+      },
+      {
+       "name": "g_blockDuelHealthSpec",
+       "value": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "server",
+   "title": "Server behaviour",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Base JKA defaults",
+     "values": "vanilla"
+    },
+    {
+     "id": "nicjk_public",
+     "title": "Public NicJK server (32 players)",
+     "description": "Master server jkhub, flood protection, 3 connections per IP, ban filter, downloads off, per-model animations on.",
+     "source": "server_nicjk_basejka_FFA_*.cfg",
+     "set": [
+      {
+       "name": "g_motd",
+       "value": "Welcome to the server!"
+      },
+      {
+       "name": "sv_master1",
+       "value": "master.jkhub.org"
+      },
+      {
+       "name": "g_inactivity",
+       "value": "0"
+      },
+      {
+       "name": "sv_maxRate",
+       "value": "10000"
+      },
+      {
+       "name": "d_noIntermissionWait",
+       "value": "1"
+      },
+      {
+       "name": "g_permodelanims",
+       "value": "1"
+      },
+      {
+       "name": "dmflags",
+       "value": "0"
+      },
+      {
+       "name": "g_filterBan",
+       "value": "1"
+      },
+      {
+       "name": "g_maxConnPerIP",
+       "value": "3"
+      },
+      {
+       "name": "sv_autoWhitelist",
+       "value": "1"
+      },
+      {
+       "name": "sv_banFile",
+       "value": "serverbans.dat"
+      },
+      {
+       "name": "sv_floodProtect",
+       "value": "1"
+      },
+      {
+       "name": "sv_httpDownloads",
+       "value": "0"
+      },
+      {
+       "name": "sv_httpServerPort",
+       "value": "0"
+      },
+      {
+       "name": "bot_maxbots",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "nicjk_public_25k",
+     "title": "Public NicJK server, rate 25000",
+     "description": "As the public NicJK server, with sv_maxRate 25000 as in the serverjk2_1.02jka cfgs.",
+     "source": "serverjk2_1.02jka_EU_bots.cfg",
+     "set": [
+      {
+       "name": "g_motd",
+       "value": "Welcome to the server!"
+      },
+      {
+       "name": "sv_master1",
+       "value": "master.jkhub.org"
+      },
+      {
+       "name": "g_inactivity",
+       "value": "0"
+      },
+      {
+       "name": "sv_maxRate",
+       "value": "25000"
+      },
+      {
+       "name": "d_noIntermissionWait",
+       "value": "1"
+      },
+      {
+       "name": "g_permodelanims",
+       "value": "1"
+      },
+      {
+       "name": "dmflags",
+       "value": "0"
+      },
+      {
+       "name": "g_filterBan",
+       "value": "1"
+      },
+      {
+       "name": "g_maxConnPerIP",
+       "value": "3"
+      },
+      {
+       "name": "sv_autoWhitelist",
+       "value": "1"
+      },
+      {
+       "name": "sv_banFile",
+       "value": "serverbans.dat"
+      },
+      {
+       "name": "sv_floodProtect",
+       "value": "1"
+      },
+      {
+       "name": "sv_httpDownloads",
+       "value": "0"
+      },
+      {
+       "name": "sv_httpServerPort",
+       "value": "0"
+      },
+      {
+       "name": "bot_maxbots",
+       "value": "0"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

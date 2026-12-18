@@ -5,6 +5,9 @@ editing cfg files by hand. It is built first for **NicJK**, with full sections f
 Block, Force and weapon rules and its own options. It also works with **base Jedi Academy**, **OpenJK** and any
 other multiplayer mod, through a generic mode.
 
+- JA_ServerForge: https://github.com/jdmter1991/JA_ServerForge
+- NicJK Unlimited: https://github.com/jdmter1991/NicJK_Unlimited
+
 JA_ServerForge is a standalone program. It doesn't need the NicJK source code, Visual Studio or .NET installed.
 Point it at a Jedi Academy installation, set the server up in its windows, save, and start hosting.
 
@@ -22,7 +25,7 @@ Point it at a Jedi Academy installation, set the server up in its windows, save,
 - **NicJK sections**:
   - **Saber Combat:** pick the saber system. JKA, the direct JK2 1.02 port and jka_jk2_1.02 are listed
     separately, from the build's own list.
-  - **Manual Blocking:** the Manual Block Button, older builds' MB2 blocking, and block tuning.
+  - **Manual Blocking:** the Manual Block Button and block tuning.
   - **NicJK Configuration:** every NicJK-only option.
 - **Force and weapon rules**: checkbox lists for `g_forcePowerDisable`, `g_weaponDisable` and similar
   settings. The bit positions come from the game's own enums.

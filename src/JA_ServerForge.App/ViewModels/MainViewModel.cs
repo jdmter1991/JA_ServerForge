@@ -36,8 +36,13 @@ public partial class NavItem(PageViewModel page) : ViewModelBase
 public partial class MainViewModel : ViewModelBase
 {
     public AppServices Services { get; }
+    /// <summary>Every page.</summary>
     public ObservableCollection<NavItem> Nav { get; } = [];
     public ObservableCollection<ServerInstance> Servers { get; } = [];
+    /// <summary>The one long page: the whole selected server.</summary>
+    public SetupViewModel Setup { get; }
+    /// <summary>Pages opened from the Tools menu over the main page.</summary>
+    public ObservableCollection<NavItem> Tools { get; } = [];
 
     [ObservableProperty] private NavItem? _selectedNav;
     [ObservableProperty] private PageViewModel? _currentPage;
@@ -45,17 +50,19 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string _statusText = "";
     [ObservableProperty] private bool _showNoServer;
     [ObservableProperty] private string? _unavailableText;
+    /// <summary>A tool page is open over the main page.</summary>
+    [ObservableProperty] private bool _isToolOpen;
+
+    /// <summary>Asks the window to scroll to a section of the main page (the section's id).</summary>
+    public event Action<string>? JumpRequested;
 
     public MainViewModel() : this(new AppServices()) { }
 
     public MainViewModel(AppServices services)
     {
         Services = services;
-        var pages = new PageViewModel[]
+        var sections = new PageViewModel[]
         {
-            new DashboardViewModel(services, this),
-            new ServersViewModel(services, this),
-            new InstallationsViewModel(services, this),
             new GeneralSettingsViewModel(services),
             new NicJKConfigViewModel(services),
             new SaberViewModel(services),
@@ -65,11 +72,20 @@ public partial class MainViewModel : ViewModelBase
             new ForceViewModel(services),
             new WeaponsViewModel(services),
             new AdvancedViewModel(services),
+        };
+        var tools = new PageViewModel[]
+        {
+            new DashboardViewModel(services, this),
             new ConsoleViewModel(services),
             new ProfilesViewModel(services, this),
+            new ServersViewModel(services, this),
+            new InstallationsViewModel(services, this),
             new SettingsViewModel(services),
         };
-        foreach (var p in pages) Nav.Add(new NavItem(p));
+        Setup = new SetupViewModel(services, this, sections);
+        Nav.Add(new NavItem(Setup));
+        foreach (var p in sections) Nav.Add(new NavItem(p));
+        foreach (var p in tools) { var n = new NavItem(p); Nav.Add(n); Tools.Add(n); }
         ReloadServers();
         _currentServer = services.CurrentServer;
         services.ActivityAdded += l => StatusText = l;
@@ -85,7 +101,7 @@ public partial class MainViewModel : ViewModelBase
     {
         var keep = CurrentServer;
         Servers.Clear();
-        foreach (var s in Services.State.Servers) Servers.Add(s);
+        foreach (var s in Services.State.Servers.Where(Services.IsOffered)) Servers.Add(s);
         if (keep != null && Servers.Contains(keep)) CurrentServer = keep;
         else CurrentServer = Servers.FirstOrDefault();
         UpdateNavVisibility();
@@ -95,6 +111,7 @@ public partial class MainViewModel : ViewModelBase
     {
         if (value == null) return;
         CurrentPage = value.Page;
+        IsToolOpen = Tools.Contains(value);
         RefreshPage();
     }
 
@@ -102,14 +119,16 @@ public partial class MainViewModel : ViewModelBase
     {
         Services.CurrentServer = value;
         UpdateNavVisibility();
-        RefreshPage();
+        if (IsToolOpen) RefreshPage();
+        Setup.Refresh();
     }
 
     private void RefreshPage()
     {
         if (CurrentPage == null) return;
-        ShowNoServer = CurrentPage.NeedsServer && (CurrentServer == null || Services.CurrentInstallation == null);
-        UnavailableText = !ShowNoServer && !CurrentPage.IsAvailable ? CurrentPage.UnavailableReason : null;
+        ShowNoServer = CurrentServer == null || Services.CurrentInstallation == null;
+        UnavailableText = null;
+        if (CurrentPage == Setup) return;   // the main page refreshes itself when the server changes
         try { CurrentPage.Refresh(); }
         catch (Exception ex) { Services.Log($"{CurrentPage.Title}: {ex.Message}"); }
     }
@@ -117,13 +136,40 @@ public partial class MainViewModel : ViewModelBase
     public void UpdateNavVisibility()
     {
         foreach (var n in Nav) n.IsVisible = !n.Page.NeedsServer || CurrentServer == null || n.Page.IsAvailable;
+        ShowNoServer = CurrentServer == null || Services.CurrentInstallation == null;
     }
 
-    public void Navigate<T>() where T : PageViewModel
+    public void Navigate<T>() where T : PageViewModel => Navigate(typeof(T));
+
+    /// <summary>Opens a tool page, or closes the tools and scrolls the main page to the section of an editor.</summary>
+    public void Navigate(Type pageType)
     {
-        var n = Nav.FirstOrDefault(x => x.Page is T);
-        if (n != null) SelectedNav = n;
+        var n = Nav.FirstOrDefault(x => x.Page.GetType() == pageType);
+        if (n == null) return;
+        if (Tools.Contains(n)) { SelectedNav = n; return; }
+        SelectedNav = Nav[0];
+        JumpRequested?.Invoke(SetupViewModel.SectionIdFor(pageType));
     }
+
+    public void JumpTo(string section)
+    {
+        SelectedNav = Nav[0];
+        JumpRequested?.Invoke(section);
+    }
+
+    public const string NicJKRepo = "https://github.com/jdmter1991/NicJK_Unlimited";
+    public const string ToolRepo = "https://github.com/jdmter1991/JA_ServerForge";
+
+    [RelayCommand]
+    private void OpenLink(string url)
+    {
+        if (url != NicJKRepo && url != ToolRepo) return;   // only the two project pages
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch (System.ComponentModel.Win32Exception) { StatusText = "Couldn't open the browser: " + url; }
+    }
+
+    [RelayCommand] private void OpenTool(NavItem? tool) { if (tool != null) SelectedNav = tool; }
+    [RelayCommand] private void CloseTool() { SelectedNav = Nav[0]; Setup.Refresh(); }
 
     [RelayCommand]
     private void ToggleTheme()

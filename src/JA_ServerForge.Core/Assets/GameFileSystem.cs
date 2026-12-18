@@ -20,7 +20,26 @@ public sealed class GameFileSystem
     private readonly List<string> _folders;
     private List<GameFile>? _index;
 
-    public GameFileSystem(IEnumerable<string> searchFoldersLowestFirst) => _folders = searchFoldersLowestFirst.Where(Directory.Exists).ToList();
+    private readonly bool _jaFolders;
+
+    /// <param name="jaFolders">Also read pk3s in ja_* folders inside each search folder, as NicJK's engine does
+    /// (codemp/qcommon/files.cpp, FS_AddGameDirectory): one level deep, sorted by file name with the folder's own.</param>
+    public GameFileSystem(IEnumerable<string> searchFoldersLowestFirst, bool jaFolders = false)
+    {
+        _folders = searchFoldersLowestFirst.Where(Directory.Exists).ToList();
+        _jaFolders = jaFolders;
+    }
+
+    /// <summary>The pk3s of one search folder in load order (lowest priority first).</summary>
+    public static IEnumerable<string> PakFiles(string folder, bool jaFolders)
+    {
+        var paks = Directory.EnumerateFiles(folder, "*.pk3").ToList();
+        if (jaFolders)
+            foreach (var d in Directory.EnumerateDirectories(folder).Where(d => Path.GetFileName(d).StartsWith("ja_", StringComparison.OrdinalIgnoreCase)))
+                paks.AddRange(Directory.EnumerateFiles(d, "*.pk3"));
+        return paks.OrderBy(p => Path.GetFileName(p), StringComparer.OrdinalIgnoreCase)
+                   .ThenBy(p => Path.GetRelativePath(folder, p), StringComparer.OrdinalIgnoreCase);
+    }
 
     public IReadOnlyList<string> Problems => _problems;
     private readonly List<string> _problems = [];
@@ -32,7 +51,7 @@ public sealed class GameFileSystem
         int priority = 0;
         foreach (var folder in _folders)
         {
-            foreach (var pk3 in Directory.EnumerateFiles(folder, "*.pk3").OrderBy(p => Path.GetFileName(p), StringComparer.OrdinalIgnoreCase))
+            foreach (var pk3 in PakFiles(folder, _jaFolders))
             {
                 ct.ThrowIfCancellationRequested();
                 priority++;

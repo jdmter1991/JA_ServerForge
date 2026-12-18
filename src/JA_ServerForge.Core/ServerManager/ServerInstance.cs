@@ -32,8 +32,17 @@ public sealed class ServerInstance
     public Dictionary<string, string> Cvars { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>Lines written verbatim after the generated settings (expert mode).</summary>
     public List<string> ExtraLines { get; set; } = [];
+    /// <summary>The rule module picked in each category (category id -> module id), see RuleLibrary.</summary>
+    public Dictionary<string, string> Rules { get; set; } = new();
     public string? BotListFile { get; set; }
     public MapCycle? MapCycle { get; set; }
+    /// <summary>No rotation of our own: the game cycles through every installed map that supports the game
+    /// mode (g_autoMapCycle 1, G_RefreshNextMap in codemp/game/g_bot.c).</summary>
+    public bool AutoMapCycle { get; set; }
+    /// <summary>The built-in preset this server was created from (presets.json), if any.</summary>
+    public string? PresetId { get; set; }
+    /// <summary>Only offered while the server's game is NicJK.</summary>
+    public bool RequiresNicJK { get; set; }
     /// <summary>The map to start on when there is no rotation.</summary>
     public string? StartMap { get; set; } = "mp/ffa1";
     public List<string> ExtraArguments { get; set; } = [];

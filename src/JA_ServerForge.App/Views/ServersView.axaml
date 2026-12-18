@@ -86,6 +86,11 @@
                     <TextBlock Text="New server" Classes="h1" />
                     <TextBlock Classes="muted"><Run Text="Step " /><Run Text="{Binding WizardStep, Converter={x:Static vm:Conv.PlusOne}}" /><Run Text=" of 4: game, identity, players and rules, start map" /></TextBlock>
                     <StackPanel Spacing="8" IsVisible="{Binding WizardStep, Converter={x:Static vm:Conv.IsZero}}">
+                        <TextBlock Text="Start from" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{Binding WizStartChoices}" SelectedItem="{Binding WizStartFrom}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:StartChoice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="{Binding WizStartFrom.Description}" />
                         <TextBlock Text="Which game installation runs this server?" FontWeight="SemiBold" />
                         <ComboBox ItemsSource="{Binding Installations}" SelectedItem="{Binding WizInstallation}" HorizontalAlignment="Stretch">
                             <ComboBox.ItemTemplate><DataTemplate x:DataType="ga:GameInstallation"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>

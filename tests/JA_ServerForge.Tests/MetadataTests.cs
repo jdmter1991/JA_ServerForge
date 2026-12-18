@@ -40,18 +40,12 @@ public class MetadataTests
     {
         var ids = NicJK.SaberSystems.Select(s => s.Id).ToList();
         Assert.Equal(["jka", "jk2_102", "jka_jk2_102"], ids);
-        // the latest source has no MB2 cvar; it is only known as a legacy cvar of older builds, so the MB2
-        // blocking mode is not offered unless the selected build is shown to have it
+        // MB2 blocking was removed from NicJK and is not offered, even for an older build that still has it
         var m = NicJK;
-        Assert.Contains("legacy", m.Find("g_mb2manualblock")!.Tags);
+        Assert.Null(m.Find("g_mb2manualblock"));
         var cat = new GameCatalog { Adapter = new NicJKAdapter(), Manifest = m };
-        Assert.DoesNotContain(cat.AvailableBlockModes, b => b.RequiresCvars.Contains("g_mb2manualblock"));
+        Assert.DoesNotContain(cat.AvailableBlockModes, b => b.Title.Contains("MB2"));
         Assert.Contains(cat.AvailableBlockModes, b => b.RequiresCvars.Contains("g_manualBlock"));
-        // an older build that has it (and lacks the new button) gets the MB2 mode and not the button
-        cat.PresenceByName["g_mb2manualblock"] = Presence.InBuildBinary;
-        cat.PresenceByName["g_manualBlock"] = Presence.NotInBuild;
-        Assert.Contains(cat.AvailableBlockModes, b => b.RequiresCvars.Contains("g_mb2manualblock"));
-        Assert.DoesNotContain(cat.AvailableBlockModes, b => b.RequiresCvars.Contains("g_manualBlock"));
     }
 
     [Fact]

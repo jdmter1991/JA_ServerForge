@@ -1,5 +1,36 @@
 # Changelog
 
+## Unreleased
+
+- **One page:** the sidebar of separate pages is gone. The window is one long page for the selected server,
+  with a top bar (server picker, New/Duplicate/Delete, Save cfg/Start/Stop, Tools menu) and a jump menu. Each
+  section holds its choice drop-down and, when opened, its full editor.
+- The rule choices: the whole server on one page, with one drop-down per rule (game mode and limits, saber
+  system, blocking, force powers, weapons, gameplay rules, server behaviour) and the bot list and map rotation as
+  separate add-ons. The rule choices come from real server cfgs (base JKA, JK2 1.02, jka_jk2_1.02, ESL Duel, FFA
+  and Team FFA). The other pages moved under *Detailed editors*.
+- **Game mode** is its own choice (the build's game types); **Limits** are a separate choice.
+- The start map follows the selected rotation (pick one of its maps to start there); without a rotation the
+  server uses its start map, and mp/ffa1 when none is set.
+- **Lightning blocking** is its own choice.
+- Map rotation: **Automatic** (g_autoMapCycle: every installed map for the game mode). Rotation maps that aren't
+  installed are skipped; with none left, a base map for the game mode is used.
+- **Built-in presets** (presets.json): the three NicJK presets, offered only when NicJK is installed, and ESL Duel,
+  FFA and Team FFA. NicJK-only choices and sections are hidden for other games.
+- **GitHub** menu with the NicJK Unlimited and JA_ServerForge project pages.
+- Weapons: **Sabers and melee** (the sabers-only value with the Melee bit cleared).
+- **Edit in Notepad** on every section (rule choices, bot lists, rotations) and **Open cfg in Notepad**.
+- **New server** on the Dashboard creates a server with base JKA's settings and opens it in Server Setup.
+- Map rotations keep settings a step sets before its map (for example `set timelimit 10` on ESL duel maps).
+- MB2 blocking is removed (NicJK replaced it with the Manual Block Button).
+
+- First start creates a **Vanilla Base JKA** server with base JKA's own default settings (from the OpenJK
+  source); on NicJK it sets NicJK's changed defaults (fraglimit) back to the base values.
+- The program opens on the server used last, and the new-server wizard can start from Vanilla Base JKA, the last
+  used server or any profile.
+- Profiles: **Make a profile from a server cfg** turns an existing cfg into an optional profile.
+- The default server picks an installation that has a dedicated server program.
+
 ## 0.1.0 (2026-12-18)
 
 First version.
@@ -13,7 +44,7 @@ First version.
   - checked against the selected build by option discovery (`cvarlist` and `cmdlist` from a short LAN run with a
     temporary home folder), an imported cvar list, or the strings in its binaries.
 - **NicJK:** Saber Combat (JKA, JK2 1.02, jka_jk2_1.02, including its profile values), Manual Blocking (Manual
-  Block Button, older builds' MB2 blocking, block tuning), NicJK Configuration.
+  Block Button, block tuning), NicJK Configuration.
 - **Force and weapon rules** as checkbox lists, with bit positions from the game's enums.
 - **Bot Manager:** bot discovery from `bots.txt` and `.bot` files (including inside pk3s); visual bot list editing
   with drag-and-drop; `addbot` files kept with their comments; checks.

@@ -26,6 +26,12 @@ public sealed class AppState
     public List<GameInstallation> Installations { get; set; } = [];
     public List<ServerInstance> Servers { get; set; } = [];
     public List<MapCycle> MapCycles { get; set; } = [];
+    /// <summary>The server used last (selected or started). The program opens on it next time.</summary>
+    public string? LastServerId { get; set; }
+    /// <summary>Set once the first-run setup (find installations, create the vanilla server) has run.</summary>
+    public bool FirstRunDone { get; set; }
+    /// <summary>Built-in presets already turned into servers (deleting one doesn't bring it back).</summary>
+    public List<string> CreatedPresets { get; set; } = [];
 }
 
 /// <summary>A server's settings saved for reuse (portable JSON). Secrets are left out unless the user asks.</summary>

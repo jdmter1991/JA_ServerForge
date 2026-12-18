@@ -133,6 +133,7 @@ public sealed class ServerActions(AppServices services)
         if (inst == null) { await dialogs.MessageAsync("No game", "Pick a game installation for this server first."); return false; }
         var problems = inst.Validate();
         if (problems.Count > 0) { await dialogs.MessageAsync("The installation has problems", string.Join("\n", problems)); return false; }
+        if (services.State.LastServerId != s.Id) { services.State.LastServerId = s.Id; services.Save(); }
         var proc = services.ProcessFor(s);
         if (proc.State is ServerState.Running or ServerState.Starting) return true;
         if (!PortChecker.IsValidPort(s.Port)) { await dialogs.MessageAsync("Port", $"Port {s.Port} isn't usable. Pick one from 1024 to 65535."); return false; }

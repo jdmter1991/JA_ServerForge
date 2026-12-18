@@ -39,9 +39,6 @@ Blocking is separate from the saber system. The page shows each blocking mode th
   - The block-point numbers are fixed in the game code; there are no cvars for them.
   - It needs a NicJK engine that sends 32-bit command buttons (`sv_ucmd32`).
   - The server console command `saberSystemInfo` shows the state.
-- **MB2-style manual blocking** (`g_mb2manualblock`, `g_mb2bpRegen`, `g_mb2bpRegenTime`, `g_mb2pbZone`):
-  - Only shown for older NicJK builds that have it. Later builds replaced it with the Manual Block Button.
-  - In those builds, JK2 1.02 makes the game ignore it.
 - **Automatic blocking tuning**:
   - The automatic block chance settings (`japp_saber*`, `g_saberAlwaysBlock`, `g_maxSaberDefense`) and lightning
     blocking.

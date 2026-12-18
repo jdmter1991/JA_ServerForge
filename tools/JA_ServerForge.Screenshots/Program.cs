@@ -46,7 +46,7 @@ Application.Current!.RequestedThemeVariant = theme == "Light" ? Avalonia.Styling
 int i = 0;
 foreach (var nav in vm.Nav.ToList())
 {
-    vm.SelectedNav = nav;
+    vm.Navigate(nav.Page.GetType());
     // let async page loads (map and bot scans) finish
     var until = DateTime.UtcNow + TimeSpan.FromSeconds(nav.Page is BotManagerViewModel or MapCyclesViewModel ? 25 : 3);
     while (DateTime.UtcNow < until) { Dispatcher.UIThread.RunJobs(); Thread.Sleep(50); }

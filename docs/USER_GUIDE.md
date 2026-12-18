@@ -1,10 +1,72 @@
 # User guide
 
-The window has a list of sections on the left. At the top right, **Editing server** picks the server that the
-settings sections change.
+The window is one long page for the selected server.
 
-Settings take effect only when the server's cfg is saved (**Preview and save cfg**) or when the server is
-started; starting always shows the preview first.
+- **Top bar:** the server picker with **New**, **Duplicate** and **Delete**; **Save cfg**, **Start** and **Stop**
+  with the server's state; **Tools** (all servers, console, profiles, server list, game installations, settings);
+  the theme button.
+- **Jump to:** buttons that open a section and scroll to it.
+- **Sections:** Server, then one section per rule, then Bots, Map rotation and All settings. Each rule section
+  shows its choice drop-down in its header, so the whole server reads as a list of choices; open a section for
+  its full editor (Force power and weapon checkboxes, saber system, blocking, every setting of that kind).
+
+Settings take effect when the cfg is saved (**Save cfg**) or when the server starts; starting always shows the
+preview first.
+
+## First start and the last used server
+
+On its first start the program looks for game installations and creates one server, **Vanilla Base JKA**: the
+basic settings of a stock Base JKA server (Free For All on mp/ffa1, 8 players, LAN, no bots, no map rotation, no
+mod options). Its values are base JKA's own defaults, taken from the OpenJK source; where a mod's build changed a
+default (NicJK's fraglimit, for example), the cfg sets the base value back.
+
+The program remembers the server you used last (selected or started) and opens on it next time, with all its
+settings. Your own setups stay optional: keep them as profiles (for example with **Make a profile from a server
+cfg**) and pick them when you create a server.
+
+## Sections
+
+The whole server on one page:
+- **Server:** name, game, name in the server list, LAN or Internet, max players, UDP port, join and rcon
+  passwords.
+- **Rules:** one drop-down per kind of rule. Each kind sets its own settings, so any combination works:
+
+  | Rule | Choices |
+  |---|---|
+  | Game mode | the build's own game types: FFA, Holocron FFA, Jedi Master, Duel, Power Duel, Team FFA, Siege, CTF, CTY |
+  | Limits | Base JKA defaults, 200 kills, 200 kills with no capture limit, ESL Duel, ESL FFA, ESL Team FFA |
+  | Saber system | the build's systems: JKA, JK2 1.02 (also sets sv_fps 20), jka_jk2_1.02 |
+  | Blocking | Base JKA blocking, Manual Block Button, tuned automatic blocking |
+  | Lightning blocking | off (base JKA), on (each blocked hit costs 5 force) |
+  | Force powers | Base JKA defaults, all powers, all powers with fast regeneration, ESL Duel force, ESL Team FFA force |
+  | Weapons | Base JKA defaults, sabers only, sabers and melee |
+  | Gameplay rules | game defaults, Vanilla Base JKA enforcement, ESL enforcement, JK2 1.02 server rules |
+  | Server behaviour | Base JKA defaults, public NicJK server, public NicJK server with rate 25000 |
+
+  The values come from real server cfgs (each choice names its file). Settings the selected build doesn't have
+  are left out. A line whose values were changed in a detailed editor shows *Custom*; picking a choice replaces
+  them. **Details** opens the full editor for that line.
+- **Built-in presets** appear in the Server list: NicJK Base JKA FFA, NicJK JK2 1.02 FFA and NicJK jka_jk2_1.02
+  FFA (only when a NicJK installation is found), and ESL Duel, ESL FFA and ESL Team FFA. Each is made once; a
+  deleted preset doesn't come back. A preset's bot list is only used when the file is in the game folders.
+- NicJK-only choices and sections are hidden when the selected game isn't NicJK.
+- **Add-ons:** a bot list (or no bots) and a map rotation (or none, or **Automatic**: the game cycles through every
+  installed map that supports the game mode, g_autoMapCycle). Rotation maps that aren't installed are skipped
+  when the cfg is written; if none is installed, the server starts on a base map for the game mode (mp/ffa1,
+  mp/duel1, mp/ctf1 or mp/siege_hoth). With a rotation, the start map box lists
+  that rotation's maps and picks the step it starts on; without one, the server loads the start map and stays
+  there (mp/ffa1 when none is set). **Import from a cfg**
+  reads a rotation out of an existing server cfg, including steps that set their own limits (ESL duel maps).
+
+**Edit in Notepad** is on every section:
+- on a rule section it opens the rule choices (`rulesets.json`). The first time, the built-in file is copied to
+  the program's data folder, and from then on that copy is used; saving it reloads the choices, and deleting it
+  goes back to the built-in ones;
+- on Bots it opens the selected bot list file (a backup is made first);
+- on Map rotation it writes the rotation to a cfg file in the data folder and reads it back each time it is saved.
+
+**Open cfg in Notepad** in the top bar opens the server's saved cfg. Lines added outside the JA_ServerForge block
+are kept when the program saves again.
 
 ## Dashboard
 
@@ -27,11 +89,13 @@ program did.
 ## Server Instances
 
 The server list, with **New server (wizard)**. The wizard asks for:
-1. the installation;
-2. LAN or Internet;
-3. names and passwords;
-4. maximum players and game type;
-5. the start map.
+1. what to start from: **Vanilla Base JKA** (the default), the **last used server** (a copy of all its settings,
+   passwords included), or a saved **profile**; the next steps are filled in from it;
+2. the installation;
+3. LAN or Internet;
+4. names and passwords;
+5. maximum players and game type;
+6. the start map.
 
 For the selected server:
 
@@ -145,6 +209,8 @@ engine's log in the server's own home folder. Leave **Own home folder** on to se
 
 - Save the selected server as a profile, or create a server from a profile.
 - Rename, duplicate or delete profiles.
+- **Make a profile from a server cfg**: reads an existing cfg (settings, map rotation, bot list, start map)
+  into a new profile. Nothing in the file is run, and passwords in it are left out.
 - Import and export profiles. Exporting asks whether to include passwords; the default is no.
 
 ## Settings and Diagnostics

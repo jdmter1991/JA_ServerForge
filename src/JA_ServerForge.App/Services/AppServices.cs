@@ -38,15 +38,91 @@ public sealed class AppServices
             State = new AppState();
             Log($"Couldn't read the saved data ({ex.Message}); starting empty. The old file is kept as state.json.");
         }
-        CurrentServer = State.Servers.FirstOrDefault();
+        _current = LastUsedServer ?? State.Servers.FirstOrDefault();
     }
 
     private ServerInstance? _current;
     public ServerInstance? CurrentServer
     {
         get => _current;
-        set { _current = value; CurrentServerChanged?.Invoke(); }
+        set
+        {
+            _current = value;
+            if (value != null && State.LastServerId != value.Id) { State.LastServerId = value.Id; Save(); }
+            CurrentServerChanged?.Invoke();
+        }
     }
+
+    /// <summary>The server used last; the program opens on it, and the new-server wizard offers to copy it.</summary>
+    public ServerInstance? LastUsedServer => State.Servers.FirstOrDefault(s => s.Id == State.LastServerId);
+
+    /// <summary>
+    /// First start: find the game installations and create one server with plain Base JKA settings, so the
+    /// program opens on a working default. Runs once; deleting that server later doesn't bring it back.
+    /// </summary>
+    public void EnsureFirstRun()
+    {
+        int before = State.Servers.Count;
+        if (State.FirstRunDone) { EnsurePresets(); if (State.Servers.Count != before) Save(); return; }
+        State.FirstRunDone = true;
+        if (State.Installations.Count == 0)
+        {
+            foreach (var root in InstallationDetector.CandidateRoots())
+            {
+                try { State.Installations.Add(InstallationDetector.FromFolder(root)); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+            if (State.Installations.Count > 0) Log($"Found {State.Installations.Count} game installation(s).");
+        }
+        if (State.Servers.Count == 0 && ServerPresets.PreferredForVanilla(State.Installations) is { } inst)
+        {
+            var s = ServerPresets.Vanilla(inst, Catalog(inst));
+            State.Servers.Add(s);
+            Log($"Created the default server \"{s.Name}\" with Base JKA's own settings.");
+            _current = s;
+            State.LastServerId = s.Id;
+        }
+        EnsurePresets();
+        Save();
+    }
+
+    /// <summary>
+    /// Turns the built-in presets into servers, once each: NicJK presets only when a NicJK installation is found
+    /// (they appear by themselves once NicJK is installed), the others on the first installation that can run.
+    /// Their rotations are added to the saved rotations.
+    /// </summary>
+    public void EnsurePresets()
+    {
+        ServerPresetFile file;
+        try { file = ServerPresetLibrary.Load(); }
+        catch (Exception ex) when (ex is System.Text.Json.JsonException or InvalidOperationException) { Log("Couldn't read the built-in presets: " + ex.Message); return; }
+        var runnable = State.Installations.Where(i => !string.IsNullOrEmpty(i.DedicatedExe) && File.Exists(i.DedicatedExe)).ToList();
+        foreach (var p in file.Presets.Where(p => !State.CreatedPresets.Contains(p.Id)))
+        {
+            var inst = p.RequiresNicJK ? runnable.FirstOrDefault(i => i.AdapterId == NicJKAdapter.AdapterId)
+                                       : ServerPresets.PreferredForVanilla(runnable);
+            if (inst == null) continue;
+            var cat = Catalog(inst);
+            var s = ServerPresetLibrary.Create(p, file, inst, cat, RuleLibrary.Load(cat, UserRulesetsPath, out _));
+            s.Port = NextFreePort(29071);
+            State.Servers.Add(s);
+            State.CreatedPresets.Add(p.Id);
+            if (s.MapCycle != null && !State.MapCycles.Any(c => c.Name == s.MapCycle.Name))
+                State.MapCycles.Add(Profiles.AppStorage.CloneServer(new ServerInstance { MapCycle = s.MapCycle }).MapCycle!);
+            Log($"Added the preset \"{s.Name}\" on port {s.Port}.");
+        }
+    }
+
+    private int NextFreePort(int from)
+    {
+        var used = State.Servers.Select(s => s.Port).ToHashSet();
+        int p = from;
+        while (used.Contains(p)) p++;
+        return p;
+    }
+
+    /// <summary>Whether a server is offered: NicJK presets only while their game is NicJK.</summary>
+    public bool IsOffered(ServerInstance s) => !s.RequiresNicJK || InstallationOf(s)?.AdapterId == NicJKAdapter.AdapterId;
 
     public GameInstallation? InstallationOf(ServerInstance? s) => s == null ? null : State.Installations.FirstOrDefault(i => i.Id == s.InstallationId);
     public GameInstallation? CurrentInstallation => InstallationOf(CurrentServer);
@@ -83,7 +159,7 @@ public sealed class AppServices
         _evidence.TryRemove(inst.Id, out _);
     }
 
-    public GameFileSystem FileSystem(GameInstallation inst) => new(inst.SearchFolders);
+    public GameFileSystem FileSystem(GameInstallation inst) => new(inst.SearchFolders, inst.AdapterId == NicJKAdapter.AdapterId);
 
     public Task<MapScanner.Result> Maps(GameInstallation inst) =>
         _maps.GetOrAdd(inst.Id, _ => Task.Run(() => MapScanner.Scan(FileSystem(inst))));
@@ -94,6 +170,48 @@ public sealed class AppServices
     public ServerProcess ProcessFor(ServerInstance s) => Processes.GetOrAdd(s.Id, _ => new ServerProcess());
 
     public string? Secret(ServerInstance s, string name) => Storage.Secrets.Get(s.Id, name);
+
+    /// <summary>Opens a text file in Notepad (Windows) or the desktop's text editor.</summary>
+    public static bool OpenInEditor(string path)
+    {
+        if (!File.Exists(path)) return false;
+        try
+        {
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) Process.Start(new ProcessStartInfo("notepad.exe") { ArgumentList = { path }, UseShellExecute = false });
+            else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) Process.Start("open", ["-t", path]);
+            else Process.Start("xdg-open", [path]);
+            return true;
+        }
+        catch (System.ComponentModel.Win32Exception) { return false; }
+    }
+
+    /// <summary>Calls <paramref name="onSaved"/> on the UI thread each time the file is saved (until the program closes).</summary>
+    public void WatchFile(string path, Action onSaved)
+    {
+        var full = Path.GetFullPath(path);
+        if (_watchers.ContainsKey(full)) { _watchActions[full] = onSaved; return; }
+        _watchActions[full] = onSaved;
+        var w = new FileSystemWatcher(Path.GetDirectoryName(full)!, Path.GetFileName(full)) { NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName };
+        DateTime last = DateTime.MinValue;
+        void Fire()
+        {
+            // editors write in several steps; act once per save
+            if ((DateTime.UtcNow - last).TotalMilliseconds < 500) return;
+            last = DateTime.UtcNow;
+            Avalonia.Threading.DispatcherTimer.RunOnce(() => { if (_watchActions.TryGetValue(full, out var a)) a(); }, TimeSpan.FromMilliseconds(400));
+        }
+        w.Changed += (_, _) => Fire();
+        w.Renamed += (_, _) => Fire();
+        w.Created += (_, _) => Fire();
+        w.EnableRaisingEvents = true;
+        _watchers[full] = w;
+    }
+
+    private readonly ConcurrentDictionary<string, FileSystemWatcher> _watchers = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, Action> _watchActions = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The user's own copy of the rule choices (rulesets.json), used instead of the built-in one when present.</summary>
+    public string UserRulesetsPath => Path.Combine(Storage.Root, "rulesets.json");
 
     public static void OpenFolder(string path)
     {

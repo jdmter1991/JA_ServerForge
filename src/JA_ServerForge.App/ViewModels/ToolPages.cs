@@ -380,6 +380,33 @@ public partial class ProfilesViewModel(AppServices services, MainViewModel main)
     }
 
     [RelayCommand]
+    private async Task ImportCfg()
+    {
+        var inst = Services.CurrentInstallation ?? Services.State.Installations.FirstOrDefault();
+        var path = await Dialogs.PickFileAsync("Make a profile from a server cfg", inst?.ModPath ?? inst?.BasePath, ("Config files", ["*.cfg"]));
+        if (path == null) return;
+        var name = await Dialogs.PromptAsync("Profile name", "Name for the new profile:", Path.GetFileNameWithoutExtension(path));
+        if (string.IsNullOrWhiteSpace(name)) return;
+        string dest = PathFor(name);
+        if (File.Exists(dest) && !await Dialogs.ConfirmAsync("Replace?", $"A profile named \"{name}\" exists. Replace it?", "Replace")) return;
+        var r = ImportCfgAsProfile(Services, path, name.Trim(), dest, inst);
+        Refresh();
+        Selected = Profiles.FirstOrDefault(p => p.Path == dest);
+        Status = $"Made the profile \"{name.Trim()}\" from {Path.GetFileName(path)}: {r.Settings} settings" + (r.Rotation ? ", a map rotation" : "") + (r.BotList != null ? $", bot list {r.BotList}" : "") +
+                 (r.SecretsFound > 0 ? ". Passwords in the file were left out; set them on the server." : ".") + " Nothing in the file was run.";
+    }
+
+    /// <summary>Makes a profile from a cfg file. Passwords in the file are not kept.</summary>
+    public static CfgImporter.Result ImportCfgAsProfile(AppServices services, string cfgPath, string name, string dest, GameAdapters.GameInstallation? inst)
+    {
+        var s = new ServerInstance { Name = name, ProfileName = name, InstallationId = inst?.Id ?? "", ConfigFolder = inst?.ModDir != null ? "mod" : "base", StartMap = null };
+        Func<string, bool> known = inst != null ? services.Catalog(inst).Manifest.HasCvar : _ => false;
+        var r = CfgImporter.Apply(Configuration.CfgDocument.Load(cfgPath), s, known, null);
+        AppStorage.WriteProfile(dest, new ServerProfile { Name = name, Server = s, GameAdapterId = inst?.AdapterId, ModDir = inst?.ModDir });
+        return r;
+    }
+
+    [RelayCommand]
     private async Task Import()
     {
         var path = await Dialogs.PickFileAsync("Import a profile", null, ("Profiles", ["*.json"]));

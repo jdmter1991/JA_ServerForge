@@ -1748,7 +1748,7 @@
     },
     {
       "name": "cm_sharedCollision",
-      "description": "Shared collision (maps/\u003Cname\u003E.theight and .tcol): 0 = the .bsp\u0027s own collision only",
+      "description": "Shared collision (maps/<name>.theight and .tcol): 0 = the .bsp's own collision only",
       "category": "Other",
       "type": "Int",
       "default": "1",
@@ -3081,7 +3081,7 @@
     },
     {
       "name": "g_absorbScale",
-      "description": "the absorb scale for lightning, drain and grip (0 the game\u0027s own; 2.0 is a common value)",
+      "description": "the absorb scale for lightning, drain and grip (0 the game's own; 2.0 is a common value)",
       "category": "Gameplay",
       "type": "Float",
       "default": "0",
@@ -3718,7 +3718,7 @@
     },
     {
       "name": "g_bossMelee",
-      "description": "Single Player boss melee - Tavion\u0027s ground slam, Alora\u0027s spin throw, Kyle\u0027s grab holds (0 off)",
+      "description": "Single Player boss melee - Tavion's ground slam, Alora's spin throw, Kyle's grab holds (0 off)",
       "category": "Gameplay",
       "type": "Int",
       "default": "0",
@@ -4191,7 +4191,7 @@
           "line": 82
         },
         {
-          "kind": "bit test (1 \u003C\u003C WP_BRYAR_OLD)",
+          "kind": "bit test (1 << WP_BRYAR_OLD)",
           "file": "codemp/game/g_client.c",
           "line": 4664
         },
@@ -4480,7 +4480,7 @@
     },
     {
       "name": "g_ff_objectives",
-      "description": "XCVAR_DEF( g_engineModifications,\t\t\u00221\u0022,\t\t\tNULL,\t\t\t\tCVAR_ARCHIVE,\t\t\t\t\t\t\t\t\tqfalse )",
+      "description": "XCVAR_DEF( g_engineModifications,\t\t\"1\",\t\t\tNULL,\t\t\t\tCVAR_ARCHIVE,\t\t\t\t\t\t\t\t\tqfalse )",
       "category": "Gameplay",
       "type": "Bool",
       "default": "0",
@@ -5179,7 +5179,7 @@
           "line": 116
         },
         {
-          "kind": "bit test (1 \u003C\u003C FP_PUSH)",
+          "kind": "bit test (1 << FP_PUSH)",
           "file": "codemp/game/ai_main.c",
           "line": 2084
         },
@@ -5577,7 +5577,7 @@
     },
     {
       "name": "g_gripSpeedScale",
-      "description": "the gripper speed, 0.4 to 1.01 (0: the game\u0027s own)",
+      "description": "the gripper speed, 0.4 to 1.01 (0: the game's own)",
       "category": "Force",
       "type": "Float",
       "default": "0",
@@ -5787,7 +5787,7 @@
     {
       "name": "g_jk2_102sabersystem",
       "displayName": "JK2 1.02 saber system",
-      "description": "JK2 1.02 saber system (off = JKA saber, unchanged). Ported from mvsdk\u0027s 1.02 code paths. In the server info so clients predict it. While on: single saber only.",
+      "description": "JK2 1.02 saber system (off = JKA saber, unchanged). Ported from mvsdk's 1.02 code paths. In the server info so clients predict it. While on: single saber only.",
       "category": "Saber combat",
       "type": "Bool",
       "default": "0",
@@ -5816,7 +5816,7 @@
     {
       "name": "g_jka_jk2_102sabersystem",
       "displayName": "jka_jk2_1.02 saber system",
-      "description": "Fourth saber system \u0022jka_jk2_1.02\u0022 (off = unchanged): JKA\u0027s saber with the JK2 1.02-style tuning of serverjk2_1.02jka_EU_bots.cfg, as one server-side profile (g_cvar.c, saberProfile_jkajk2). While on, the game reads the profile\u0027s values for those cvars instead of their own (the cvars themselves are not changed, so nothing carries over when it is switched off). Ignored while g_jk2_102sabersystem is on. In the server info so clients predict it. Not archived: only the launcher that picks this system turns it on (nicjkded.x86_64_jka_jk2_1.02_EU_bots.bat), so starting any other system\u0027s launcher never runs it.",
+      "description": "Fourth saber system \"jka_jk2_1.02\" (off = unchanged): JKA's saber with the JK2 1.02-style tuning of serverjk2_1.02jka_EU_bots.cfg, as one server-side profile (g_cvar.c, saberProfile_jkajk2). While on, the game reads the profile's values for those cvars instead of their own (the cvars themselves are not changed, so nothing carries over when it is switched off). Ignored while g_jk2_102sabersystem is on. In the server info so clients predict it. Not archived: only the launcher that picks this system turns it on (nicjkded.x86_64_jka_jk2_1.02_EU_bots.bat), so starting any other system's launcher never runs it.",
       "category": "Saber combat",
       "type": "Bool",
       "default": "0",
@@ -6185,7 +6185,7 @@
     {
       "name": "g_manualBlock",
       "displayName": "Allow the Manual Block Button",
-      "description": "Manual Block Button (docs/Manual_Block_Implementation): the server allows players\u0027 \u002Bblock (each player turns it on with cg_manualBlock 1). Not a saber system: it works with each system\u0027s own block rules. In the server info (njkx) so clients predict it.",
+      "description": "Manual Block Button (docs/Manual_Block_Implementation): the server allows players' +block (each player turns it on with cg_manualBlock 1). Not a saber system: it works with each system's own block rules. In the server info (njkx) so clients predict it.",
       "category": "Saber combat",
       "type": "Bool",
       "default": "1",
@@ -6566,7 +6566,7 @@
     },
     {
       "name": "g_npcSmart",
-      "description": "NPCs lead their shots and cut their enemy off (0: as the game\u0027s own)",
+      "description": "NPCs lead their shots and cut their enemy off (0: as the game's own)",
       "category": "Gameplay",
       "type": "Int",
       "default": "1",
@@ -6635,7 +6635,7 @@
     },
     {
       "name": "g_ownSkeletons",
-      "description": "player models on their own skeleton and animations (behavior.beh beside them); 0: the game\u0027s _humanoid only",
+      "description": "player models on their own skeleton and animations (behavior.beh beside them); 0: the game's _humanoid only",
       "category": "Gameplay",
       "type": "Bool",
       "default": "1",
@@ -6862,7 +6862,7 @@
     },
     {
       "name": "g_pushPullKnockDown",
-      "description": "the push and pull on knocked down players (0 the game\u0027s own)",
+      "description": "the push and pull on knocked down players (0 the game's own)",
       "category": "Gameplay",
       "type": "Bool",
       "default": "0",
@@ -7553,7 +7553,7 @@
     },
     {
       "name": "g_showcaseSpawn",
-      "description": "\u0022x y z yaw\u0022 - every spawn there (showcases)",
+      "description": "\"x y z yaw\" - every spawn there (showcases)",
       "category": "Gameplay",
       "type": "String",
       "default": "",
@@ -7916,7 +7916,7 @@
           "line": 248
         },
         {
-          "kind": "bit test (1 \u003C\u003C WP_BLASTER)",
+          "kind": "bit test (1 << WP_BLASTER)",
           "file": "codemp/game/g_client.c",
           "line": 4202
         }
@@ -8492,7 +8492,7 @@
           "line": 188
         },
         {
-          "kind": "bit test (1 \u003C\u003C WP_BRYAR_OLD)",
+          "kind": "bit test (1 << WP_BRYAR_OLD)",
           "file": "codemp/game/g_client.c",
           "line": 4664
         },
@@ -9954,7 +9954,7 @@
     },
     {
       "name": "sv_legacyGameAPI",
-      "description": "1 when the game module loaded through Raven\u0027s dllEntry/vmMain API, 0 through OpenJK\u0027s GetModuleAPI",
+      "description": "1 when the game module loaded through Raven's dllEntry/vmMain API, 0 through OpenJK's GetModuleAPI",
       "category": "Other",
       "type": "Unknown",
       "default": "",
@@ -10465,7 +10465,7 @@
     },
     {
       "name": "sv_ratePolicy",
-      "description": "Determines which policy of enforcement is used for client\u0027s \\",
+      "description": "Determines which policy of enforcement is used for client's \\",
       "category": "Network",
       "type": "Int",
       "default": "1",
@@ -10696,7 +10696,7 @@
     },
     {
       "name": "sv_snapsPolicy",
-      "description": "Determines which policy of enforcement is used for client\u0027s \\",
+      "description": "Determines which policy of enforcement is used for client's \\",
       "category": "Network",
       "type": "Int",
       "default": "2",
@@ -10899,104 +10899,6 @@
         }
       ],
       "confidence": "SourceDerived"
-    },
-    {
-      "name": "g_mb2manualblock",
-      "displayName": "MB2-style manual blocking",
-      "description": "MB2-style manual saber blocking (off = base JKA blocking, unchanged). In the server info, so clients can predict the guard: hold alt attack with a saber to guard; alt attack \u002B use throws.",
-      "category": "Saber combat",
-      "type": "Bool",
-      "default": "0",
-      "flags": [
-        "ARCHIVE",
-        "SERVERINFO"
-      ],
-      "module": "game",
-      "tags": [
-        "nicjk",
-        "legacy"
-      ],
-      "sources": [
-        {
-          "kind": "curated (older build)",
-          "file": "nicjk.curated.json"
-        },
-        {
-          "kind": "curated",
-          "file": "nicjk.curated.json"
-        }
-      ],
-      "confidence": "Confirmed",
-      "notes": "From an older NicJK build; shown only when the selected build has it."
-    },
-    {
-      "name": "g_mb2bpRegen",
-      "description": "Block points regained per tick when not running or attacking.",
-      "category": "Saber combat",
-      "type": "Int",
-      "default": "4",
-      "flags": [
-        "ARCHIVE"
-      ],
-      "module": "game",
-      "tags": [
-        "nicjk",
-        "legacy"
-      ],
-      "sources": [
-        {
-          "kind": "curated (older build)",
-          "file": "nicjk.curated.json"
-        }
-      ],
-      "confidence": "Confirmed",
-      "notes": "From an older NicJK build; shown only when the selected build has it."
-    },
-    {
-      "name": "g_mb2bpRegenTime",
-      "description": "Milliseconds per block point regen tick.",
-      "category": "Saber combat",
-      "type": "Int",
-      "default": "250",
-      "flags": [
-        "ARCHIVE"
-      ],
-      "module": "game",
-      "tags": [
-        "nicjk",
-        "legacy"
-      ],
-      "sources": [
-        {
-          "kind": "curated (older build)",
-          "file": "nicjk.curated.json"
-        }
-      ],
-      "confidence": "Confirmed",
-      "notes": "From an older NicJK build; shown only when the selected build has it."
-    },
-    {
-      "name": "g_mb2pbZone",
-      "description": "Degrees off the attacker\u0027s body that count as aiming at a side for a perfect block.",
-      "category": "Saber combat",
-      "type": "Int",
-      "default": "8",
-      "flags": [
-        "ARCHIVE"
-      ],
-      "module": "game",
-      "tags": [
-        "nicjk",
-        "legacy"
-      ],
-      "sources": [
-        {
-          "kind": "curated (older build)",
-          "file": "nicjk.curated.json"
-        }
-      ],
-      "confidence": "Confirmed",
-      "notes": "From an older NicJK build; shown only when the selected build has it."
     }
   ],
   "commands": [
@@ -11220,7 +11122,7 @@
     },
     {
       "name": "cm_sharedcompare",
-      "description": "Shared collision against the .bsp\u0027s clip brushes: cm_sharedcompare [traces] [seed]",
+      "description": "Shared collision against the .bsp's clip brushes: cm_sharedcompare [traces] [seed]",
       "module": "engine",
       "sources": [
         {
@@ -11842,7 +11744,7 @@
     },
     {
       "name": "mnext",
-      "description": "Simulates hardware \u0027next track\u0027 key",
+      "description": "Simulates hardware 'next track' key",
       "module": "engine",
       "sources": [
         {
@@ -11855,7 +11757,7 @@
     },
     {
       "name": "mpause",
-      "description": "Simulates hardware \u0027pause media\u0027 key",
+      "description": "Simulates hardware 'pause media' key",
       "module": "engine",
       "sources": [
         {
@@ -11868,7 +11770,7 @@
     },
     {
       "name": "mprev",
-      "description": "Simulates hardware \u0027previous track\u0027 key",
+      "description": "Simulates hardware 'previous track' key",
       "module": "engine",
       "sources": [
         {
@@ -11881,7 +11783,7 @@
     },
     {
       "name": "mstop",
-      "description": "Simulates hardware \u0027stop media\u0027 key",
+      "description": "Simulates hardware 'stop media' key",
       "module": "engine",
       "sources": [
         {
@@ -13241,7 +13143,7 @@
     {
       "id": "jka",
       "displayName": "JKA (base Jedi Academy saber)",
-      "description": "Jedi Academy\u0027s own saber combat. This is what runs when no other saber system is switched on.",
+      "description": "Jedi Academy's own saber combat. This is what runs when no other saber system is switched on.",
       "requiresCvars": [],
       "activate": [
         {
@@ -13255,7 +13157,7 @@
       ],
       "relatedCvars": [],
       "notes": [
-        "Selecting it switches the other saber systems off, so a value left over from an earlier server can\u0027t carry into this one."
+        "Selecting it switches the other saber systems off, so a value left over from an earlier server can't carry into this one."
       ],
       "sources": [
         {
@@ -13268,8 +13170,8 @@
     },
     {
       "id": "jk2_102",
-      "displayName": "JK2 1.02 (direct port of JK2\u0027s code)",
-      "description": "Jedi Outcast 1.02 saber combat, ported from mvsdk\u0027s 1.02 code paths. A separate code path, not a set of JKA settings.",
+      "displayName": "JK2 1.02 (direct port of JK2's code)",
+      "description": "Jedi Outcast 1.02 saber combat, ported from mvsdk's 1.02 code paths. A separate code path, not a set of JKA settings.",
       "requiresCvars": [
         "g_jk2_102sabersystem"
       ],
@@ -13303,7 +13205,7 @@
     {
       "id": "jka_jk2_102",
       "displayName": "jka_jk2_1.02 (JKA saber with JK2 1.02-style tuning)",
-      "description": "Jedi Academy\u0027s saber code with the JK2 1.02-style tuning of serverjk2_1.02jka_EU_bots.cfg, applied as one server-side profile. While it is on, the game reads the profile\u0027s values instead of those cvars\u0027 own values; the cvars themselves are not changed, so nothing carries over when it is switched off.",
+      "description": "Jedi Academy's saber code with the JK2 1.02-style tuning of serverjk2_1.02jka_EU_bots.cfg, applied as one server-side profile. While it is on, the game reads the profile's values instead of those cvars' own values; the cvars themselves are not changed, so nothing carries over when it is switched off.",
       "requiresCvars": [
         "g_jka_jk2_102sabersystem"
       ],
@@ -13321,7 +13223,7 @@
         "g_jka_jk2_102sabersystem"
       ],
       "notes": [
-        "Not the same thing as JK2 1.02: this runs JKA\u0027s own saber code with different settings.",
+        "Not the same thing as JK2 1.02: this runs JKA's own saber code with different settings.",
         "Ignored while g_jk2_102sabersystem is on.",
         "Not archived: only a launcher or cfg that picks this system turns it on."
       ],
@@ -13528,7 +13430,7 @@
   "blockModes": [
     {
       "title": "Manual Block Button",
-      "description": "Lets players block deliberately by holding a key. It is not a saber system: it works with each saber system\u0027s own block rules. While held, a block always stops saber attacks as long as block points remain (shown as a bar). Holding drains points; each blocked swing costs points by the attacker\u0027s stance; points come back 2 s after the block was last used. When a swing costs more than is left, the guard breaks.",
+      "description": "Lets players block deliberately by holding a key. It is not a saber system: it works with each saber system's own block rules. While held, a block always stops saber attacks as long as block points remain (shown as a bar). Holding drains points; each blocked swing costs points by the attacker's stance; points come back 2 s after the block was last used. When a swing costs more than is left, the guard breaks.",
       "requiresCvars": [
         "g_manualBlock"
       ],
@@ -13536,7 +13438,7 @@
         "g_manualBlock"
       ],
       "notes": [
-        "g_manualBlock 1 only allows the button. Each player still turns it on with cg_manualBlock 1 and binds a key to \u002Bblock (for example: bind mouse4 \u002Bblock).",
+        "g_manualBlock 1 only allows the button. Each player still turns it on with cg_manualBlock 1 and binds a key to +block (for example: bind mouse4 +block).",
         "The block-point numbers are fixed in the game code; there are no cvars for them.",
         "The button needs a NicJK engine that sends 32-bit command buttons (sv_ucmd32). An older server executable ignores it.",
         "The server console command saberSystemInfo shows the saber system and whether the button is allowed."
@@ -13553,31 +13455,8 @@
       ]
     },
     {
-      "title": "MB2-style manual blocking (older NicJK builds)",
-      "description": "Older NicJK builds\u0027 MB2-style blocking: hold alt attack with a saber to guard; alt attack \u002B use throws. Off means base JKA blocking. Later builds replaced it with the Manual Block Button.",
-      "requiresCvars": [
-        "g_mb2manualblock"
-      ],
-      "cvars": [
-        "g_mb2manualblock",
-        "g_mb2bpRegen",
-        "g_mb2bpRegenTime",
-        "g_mb2pbZone"
-      ],
-      "notes": [
-        "Only shown because the selected build has it.",
-        "In those builds, g_jk2_102sabersystem 1 makes the game ignore g_mb2manualblock."
-      ],
-      "sources": [
-        {
-          "kind": "XCVAR_DEF comments (commit f24ceebfc)",
-          "file": "codemp/game/g_xcvar.h"
-        }
-      ]
-    },
-    {
       "title": "Automatic blocking tuning",
-      "description": "Settings of NicJK\u0027s automatic block chance (Niksata\u0027s JA\u002B\u002B block system) and lightning blocking. These apply whether or not anyone uses a block button.",
+      "description": "Settings of NicJK's automatic block chance (Niksata's JA++ block system) and lightning blocking. These apply whether or not anyone uses a block button.",
       "requiresCvars": [
         "japp_saberTweaks"
       ],

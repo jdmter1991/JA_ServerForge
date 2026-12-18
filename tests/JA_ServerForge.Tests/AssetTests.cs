@@ -159,4 +159,40 @@ public class AssetTests
         Assert.Equal(["mp/ffa1", "mb2_deathstar"], c.Entries.Select(e => e.Map).ToArray());
         Assert.Equal("m", c.Prefix);
     }
+
+    [Fact]
+    public void RotationStepsKeepTheirOwnSettings()
+    {
+        string text = "set d1 \"set g_gametype 3; set timelimit 10; set duel_fraglimit 10; map duel1_reborn; set nextmap vstr d2\"\n" +
+                      "set d2 \"set g_gametype 3; set timelimit 10; set duel_fraglimit 10; map mp/duel2; set nextmap vstr d1\"\nset g_autoMapCycle 1\nvstr d1\n";
+        var c = MapManager.MapCycle.Import(Configuration.CfgDocument.Parse(text))!;
+        Assert.Equal(2, c.Entries.Count);
+        Assert.Equal("3", c.Entries[0].GameType);
+        Assert.Equal(["timelimit", "duel_fraglimit"], c.Entries[0].Settings.Select(x => x.Name));
+        Assert.Contains("set d1 \"set g_gametype 3; set timelimit 10; set duel_fraglimit 10; map duel1_reborn; set nextmap vstr d2\"", c.ToCfgLines());
+    }
+
+    [Fact]
+    public void JaFoldersLoadLikeTheEngine()
+    {
+        string root = Directory.CreateTempSubdirectory("jasf_ja").FullName;
+        Directory.CreateDirectory(Path.Combine(root, "ja_test"));
+        Directory.CreateDirectory(Path.Combine(root, "other"));
+        void Pk3(string rel, string text)
+        {
+            using var z = System.IO.Compression.ZipFile.Open(Path.Combine(root, rel), System.IO.Compression.ZipArchiveMode.Create);
+            using var w = new StreamWriter(z.CreateEntry("jaft/which.txt").Open());
+            w.Write(text);
+        }
+        Pk3("zz_a.pk3", "root a");
+        Pk3(Path.Combine("ja_test", "zz_b.pk3"), "folder b");
+        Pk3(Path.Combine("ja_test", "zz_0.pk3"), "folder 0");
+        Pk3(Path.Combine("other", "zz_c.pk3"), "other c");
+        var on = new Assets.GameFileSystem([root], jaFolders: true);
+        Assert.Equal(["zz_0.pk3", "zz_a.pk3", "zz_b.pk3"], Assets.GameFileSystem.PakFiles(root, true).Select(Path.GetFileName));
+        var winner = on.Index().Where(f => f.VirtualPath == "jaft/which.txt").MaxBy(f => f.Priority)!;
+        Assert.Equal("zz_b.pk3", Path.GetFileName(winner.Container));
+        var off = new Assets.GameFileSystem([root]);
+        Assert.Single(off.Index(), f => f.VirtualPath == "jaft/which.txt");
+    }
 }

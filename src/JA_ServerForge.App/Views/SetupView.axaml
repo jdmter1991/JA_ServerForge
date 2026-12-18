@@ -1,0 +1,257 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:ga="using:JA_ServerForge.GameAdapters"
+             xmlns:meta="using:JA_ServerForge.Metadata"
+             x:Class="JA_ServerForge.App.Views.SetupView"
+             x:DataType="vm:SetupViewModel">
+    <UserControl.Styles>
+        <Style Selector="Expander">
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+    </UserControl.Styles>
+    <DockPanel>
+        <!-- jump menu -->
+        <Border DockPanel.Dock="Top" Padding="16,8" BorderBrush="{DynamicResource SfCardBorder}" BorderThickness="0,0,0,1">
+            <WrapPanel>
+                <TextBlock Text="Jump to:" Classes="muted" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <Button Content="Server" Classes="small" Command="{Binding JumpCommand}" CommandParameter="server" Margin="0,0,6,0" />
+                <Button Content="Game mode" Classes="small" Command="{Binding JumpCommand}" CommandParameter="gamemode" Margin="0,0,6,0" />
+                <Button Content="Limits" Classes="small" Command="{Binding JumpCommand}" CommandParameter="limits" Margin="0,0,6,0" />
+                <Button Content="Saber" Classes="small" Command="{Binding JumpCommand}" CommandParameter="saber" Margin="0,0,6,0" IsVisible="{Binding SaberRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Button Content="Blocking" Classes="small" Command="{Binding JumpCommand}" CommandParameter="blocking" Margin="0,0,6,0" IsVisible="{Binding BlockingRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Button Content="Lightning" Classes="small" Command="{Binding JumpCommand}" CommandParameter="lightning" Margin="0,0,6,0" IsVisible="{Binding LightningRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Button Content="Force" Classes="small" Command="{Binding JumpCommand}" CommandParameter="force" Margin="0,0,6,0" />
+                <Button Content="Weapons" Classes="small" Command="{Binding JumpCommand}" CommandParameter="weapons" Margin="0,0,6,0" />
+                <Button Content="Gameplay rules" Classes="small" Command="{Binding JumpCommand}" CommandParameter="rules" Margin="0,0,6,0" />
+                <Button Content="Bots" Classes="small" Command="{Binding JumpCommand}" CommandParameter="bots" Margin="0,0,6,0" />
+                <Button Content="Map rotation" Classes="small" Command="{Binding JumpCommand}" CommandParameter="mapcycle" Margin="0,0,6,0" />
+                <Button Content="All settings" Classes="small" Command="{Binding JumpCommand}" CommandParameter="advanced" Margin="0,0,6,0" />
+                <TextBlock Text="{Binding Status}" Classes="muted" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis" />
+            </WrapPanel>
+        </Border>
+        <Panel>
+            <Border Classes="card" IsVisible="{Binding !HasServer}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="No server yet" Classes="h2" />
+                    <TextBlock TextWrapping="Wrap" Text="Click New at the top to create a server with base JKA's settings. If no game is found, add one with Tools, Game Installations." />
+                </StackPanel>
+            </Border>
+            <ScrollViewer x:Name="PageScroll" IsVisible="{Binding HasServer}">
+                <StackPanel Margin="16" Spacing="0">
+                <Expander x:Name="sec_server" HorizontalAlignment="Stretch" IsExpanded="True">
+                    <Expander.Header><TextBlock Text="Server" Classes="h2" /></Expander.Header>
+                    <Grid ColumnDefinitions="150,*,24,150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" MaxWidth="1200" HorizontalAlignment="Left">
+                        <TextBlock Grid.Row="0" Text="Name" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Name}" Margin="0,3" />
+                        <TextBlock Grid.Row="0" Grid.Column="3" Text="Game" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="0" Grid.Column="4" ItemsSource="{Binding Installations}" SelectedItem="{Binding Installation}" HorizontalAlignment="Stretch" Margin="0,3">
+                            <ComboBox.ItemTemplate><DataTemplate x:DataType="ga:GameInstallation"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Grid.Row="1" Text="Name in server list" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Hostname}" Margin="0,3" />
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="LAN or Internet" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="1" Grid.Column="4" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" ItemTemplate="{StaticResource ModeTemplate}" HorizontalAlignment="Stretch" Margin="0,3" />
+                        <TextBlock Grid.Row="2" Text="Max players" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding MaxPlayers}" Width="90" HorizontalAlignment="Left" Margin="0,3" />
+                        <TextBlock Grid.Row="2" Grid.Column="3" Text="UDP port" VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Row="2" Grid.Column="4" Value="{Binding Port}" Minimum="1024" Maximum="65535" FormatString="0" Width="150" HorizontalAlignment="Left" Margin="0,3" />
+                        <TextBlock Grid.Row="3" Text="Join password" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding JoinPassword}" PasswordChar="●" PlaceholderText="none" Margin="0,3" />
+                        <TextBlock Grid.Row="3" Grid.Column="3" Text="Rcon password" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="3" Grid.Column="4" Text="{Binding RconPassword}" PasswordChar="●" PlaceholderText="none (no remote control)" Margin="0,3" />
+                        <TextBlock Grid.Row="4" Text="Start map" VerticalAlignment="Center" />
+                        <AutoCompleteBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding StartMapChoices}" Text="{Binding StartMap}" FilterMode="Contains" MinimumPrefixLength="0" Margin="0,3" />
+                        <TextBlock Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Classes="muted" FontSize="12" Text="{Binding StartMapNote}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </Grid>
+                </Expander>
+                <Expander x:Name="sec_gamemode" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding GameModeRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Game mode" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding GameModeRow.Modules}" SelectedItem="{Binding GameModeRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding GameModeRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding GameModeRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding GameModeRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <TextBlock Text="{Binding GameModeRow.Description}" Classes="muted" Margin="16,4" TextWrapping="Wrap" />
+                </Expander>
+                <Expander x:Name="sec_limits" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding LimitsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Limits" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding LimitsRow.Modules}" SelectedItem="{Binding LimitsRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding LimitsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding LimitsRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding LimitsRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding General}" />
+                </Expander>
+                <Expander x:Name="sec_saber" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding SaberRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Saber system" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding SaberRow.Modules}" SelectedItem="{Binding SaberRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding SaberRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding SaberRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding SaberRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Saber}" />
+                </Expander>
+                <Expander x:Name="sec_blocking" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding BlockingRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Blocking" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding BlockingRow.Modules}" SelectedItem="{Binding BlockingRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding BlockingRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding BlockingRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding BlockingRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Block}" />
+                </Expander>
+                <Expander x:Name="sec_lightning" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding LightningRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Lightning blocking" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding LightningRow.Modules}" SelectedItem="{Binding LightningRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding LightningRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding LightningRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding LightningRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <TextBlock Text="{Binding LightningRow.Values}" Classes="mono muted" FontSize="11" Margin="16,4" TextWrapping="Wrap" />
+                </Expander>
+                <Expander x:Name="sec_force" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding ForceRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Force powers" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding ForceRow.Modules}" SelectedItem="{Binding ForceRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding ForceRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ForceRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding ForceRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Force}" />
+                </Expander>
+                <Expander x:Name="sec_weapons" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding WeaponsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Weapons" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding WeaponsRow.Modules}" SelectedItem="{Binding WeaponsRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding WeaponsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding WeaponsRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding WeaponsRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Weapons}" />
+                </Expander>
+                <Expander x:Name="sec_rules" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding RulesRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Gameplay rules" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding RulesRow.Modules}" SelectedItem="{Binding RulesRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding RulesRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding RulesRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding RulesRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <Panel>
+                        <ContentControl Content="{Binding NicJK}" IsVisible="{Binding IsNicJK}" />
+                        <TextBlock Text="{Binding RulesRow.Values}" Classes="mono muted" FontSize="11" Margin="16,4" TextWrapping="Wrap" IsVisible="{Binding !IsNicJK}" />
+                    </Panel>
+                </Expander>
+                <Expander x:Name="sec_serverbehaviour" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding ServerRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Server behaviour" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding ServerRow.Modules}" SelectedItem="{Binding ServerRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding ServerRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ServerRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding ServerRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <TextBlock Text="{Binding ServerRow.Values}" Classes="mono muted" FontSize="11" Margin="16,4" TextWrapping="Wrap" />
+                </Expander>
+                <Expander x:Name="sec_bots" HorizontalAlignment="Stretch" IsExpanded="False">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Bots" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding BotLists}" SelectedItem="{Binding BotList}" Width="360">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:AddOnChoice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Grid.Column="2" Text="{Binding BotInfo}" FontSize="12" Margin="14,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditBotListCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the selected bot list file in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Bots}" Height="640" />
+                </Expander>
+                <Expander x:Name="sec_mapcycle" HorizontalAlignment="Stretch" IsExpanded="False">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="Map rotation" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding Cycles}" SelectedItem="{Binding Cycle}" Width="360">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:AddOnChoice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="14,0,0,0">
+                                <Button Content="Import from a cfg..." Command="{Binding ImportRotationCommand}" Classes="small" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding CycleInfo}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="520" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditCycleFileCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the selected rotation in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding MapCycles}" Height="680" />
+                </Expander>
+                <Expander x:Name="sec_advanced" HorizontalAlignment="Stretch" IsExpanded="False">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="All settings" Classes="h2" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Grid.ColumnSpan="2" Text="Every setting of this build, searchable, for anything the sections above don't cover." Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Advanced}" Height="720" />
+                </Expander>
+                </StackPanel>
+            </ScrollViewer>
+        </Panel>
+    </DockPanel>
+</UserControl>

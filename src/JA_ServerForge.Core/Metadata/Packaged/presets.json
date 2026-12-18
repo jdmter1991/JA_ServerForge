@@ -1,0 +1,653 @@
+{
+ "comment": "Built-in server presets, made from real server cfgs (named in 'source'). Each picks one choice per rule category of rulesets.json, plus a bot list and a map rotation. Presets marked requiresNicJK are only offered when a NicJK installation is found. A missing bot list is left out; rotation maps that aren't installed are skipped when the cfg is written.",
+ "rotations": [
+  {
+   "Name": "NicJK FFA",
+   "Prefix": "m",
+   "Entries": [
+    {
+     "Map": "naboo_theed",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "swtor_korriban",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "naboo_streets",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_dotf",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "spice_classic",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "duel_ahs_wbw",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "2010_16a",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_jeditemple",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "md_po_sith",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "templeoftheelders",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mace_tarishorizons",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "yavin_temple_mp2",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_theed",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "sjc_senate",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_tradefed",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "ffa_deathstar",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_boc",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mp/ffa1",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_cloudcity",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mustafar_duel",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "vjun3",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "kor2",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "wbw",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "ffa_bespin",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "blueice_nightfall",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_deathstar",
+     "GameType": "0",
+     "Settings": []
+    }
+   ],
+   "End": 0,
+   "StartIndex": 0
+  },
+  {
+   "Name": "JK2 1.02 server FFA",
+   "Prefix": "m",
+   "Entries": [
+    {
+     "Map": "naboo_streets",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_dotf",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "spice_classic",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "duel_ahs_wbw",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "2010_16a",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_jeditemple",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "md_po_sith",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "templeoftheelders",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mace_tarishorizons",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "yavin_temple_mp2",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_theed",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "sjc_senate",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_tradefed",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "ffa_deathstar",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_boc",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mp/ffa1",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_cloudcity",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mustafar_duel",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "vjun3",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "kor2",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "wbw",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "ffa_bespin",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "blueice_nightfall",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_deathstar",
+     "GameType": "0",
+     "Settings": []
+    }
+   ],
+   "End": 0,
+   "StartIndex": 0
+  },
+  {
+   "Name": "ESL Duel",
+   "Prefix": "d",
+   "Entries": [
+    {
+     "Map": "duel1_reborn",
+     "GameType": "3",
+     "Settings": [
+      {
+       "Name": "timelimit",
+       "Value": "10"
+      },
+      {
+       "Name": "duel_fraglimit",
+       "Value": "10"
+      }
+     ]
+    },
+    {
+     "Map": "mp/thelastcommand",
+     "GameType": "3",
+     "Settings": [
+      {
+       "Name": "timelimit",
+       "Value": "10"
+      },
+      {
+       "Name": "duel_fraglimit",
+       "Value": "10"
+      }
+     ]
+    },
+    {
+     "Map": "mp/duel2",
+     "GameType": "3",
+     "Settings": [
+      {
+       "Name": "timelimit",
+       "Value": "10"
+      },
+      {
+       "Name": "duel_fraglimit",
+       "Value": "10"
+      }
+     ]
+    },
+    {
+     "Map": "mp/duel4",
+     "GameType": "3",
+     "Settings": [
+      {
+       "Name": "timelimit",
+       "Value": "10"
+      },
+      {
+       "Name": "duel_fraglimit",
+       "Value": "10"
+      }
+     ]
+    },
+    {
+     "Map": "mp/duel5",
+     "GameType": "3",
+     "Settings": [
+      {
+       "Name": "timelimit",
+       "Value": "10"
+      },
+      {
+       "Name": "duel_fraglimit",
+       "Value": "10"
+      }
+     ]
+    },
+    {
+     "Map": "mp/duel3",
+     "GameType": "3",
+     "Settings": [
+      {
+       "Name": "timelimit",
+       "Value": "10"
+      },
+      {
+       "Name": "duel_fraglimit",
+       "Value": "10"
+      }
+     ]
+    }
+   ],
+   "End": 0,
+   "StartIndex": 0
+  },
+  {
+   "Name": "ESL FFA",
+   "Prefix": "m",
+   "Entries": [
+    {
+     "Map": "naboo_streets",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "spice_classic",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "oasismesa",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "2010_16a",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "templeoftheelders",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mace_tarishorizons",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "ffa_bespin",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "yavin_temple_mp2",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "sjc_senate",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mustafar_duel",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_dotf",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_boc",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_jeditemple",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_cloudcity",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "jedi_council_gcx",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "vjun3",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "kor2",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mb2_theed",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "md_po_sith",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "blueice_nightfall",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "Theed_Streets",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "Naboo_Theed",
+     "GameType": "0",
+     "Settings": []
+    }
+   ],
+   "End": 0,
+   "StartIndex": 0
+  },
+  {
+   "Name": "ESL Team FFA",
+   "Prefix": "d",
+   "Entries": [
+    {
+     "Map": "mp/ctf1",
+     "GameType": "6",
+     "Settings": []
+    },
+    {
+     "Map": "mp/ctf4",
+     "GameType": "6",
+     "Settings": []
+    },
+    {
+     "Map": "mp/ffa1",
+     "GameType": "6",
+     "Settings": []
+    },
+    {
+     "Map": "ffa_bespin",
+     "GameType": "6",
+     "Settings": []
+    },
+    {
+     "Map": "2010_16a",
+     "GameType": "6",
+     "Settings": []
+    },
+    {
+     "Map": "CoruscantStreets",
+     "GameType": "6",
+     "Settings": []
+    }
+   ],
+   "End": 0,
+   "StartIndex": 0
+  }
+ ],
+ "presets": [
+  {
+   "id": "nicjk_basejka_ffa",
+   "name": "NicJK Base JKA FFA",
+   "requiresNicJK": true,
+   "source": "server_nicjk_basejka_FFA_bots_tested.cfg",
+   "hostname": "NicJK Unlimited (Base JKA saber, bots_tested)",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "ffa",
+    "saber": "jka",
+    "blocking": "vanilla",
+    "lightning": "vanilla",
+    "force": "all",
+    "weapons": "sabers_melee",
+    "rules": "basejka_enforce",
+    "server": "nicjk_public"
+   },
+   "bots": "bots_tested.cfg",
+   "rotation": "NicJK FFA",
+   "mode": "Internet",
+   "maxClients": "32"
+  },
+  {
+   "id": "nicjk_jk2_102_ffa",
+   "name": "NicJK JK2 1.02 FFA",
+   "requiresNicJK": true,
+   "source": "server_nicjk_jk2_102_FFA_bots_tested.cfg",
+   "hostname": "NicJK Unlimited (JK2 1.02 saber system, bots_tested)",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "ffa",
+    "saber": "jk2_102",
+    "blocking": "vanilla",
+    "lightning": "vanilla",
+    "force": "all",
+    "weapons": "sabers_melee",
+    "rules": "basejka_enforce",
+    "server": "nicjk_public"
+   },
+   "bots": "bots_tested.cfg",
+   "rotation": "NicJK FFA",
+   "mode": "Internet",
+   "maxClients": "32"
+  },
+  {
+   "id": "nicjk_jka_jk2_102_ffa",
+   "name": "NicJK jka_jk2_1.02 FFA",
+   "requiresNicJK": true,
+   "source": "serverjk2_1.02jka_EU_bots.cfg",
+   "hostname": "Jedi Academy JK2 1.02 NicJK Unlimited Server Expanded Universe",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "ffa_jk2cfg",
+    "saber": "jka_jk2_102",
+    "blocking": "jk2_style_auto",
+    "lightning": "on",
+    "force": "all_regen80",
+    "weapons": "sabers_melee",
+    "rules": "jk2_cfg_rules",
+    "server": "nicjk_public_25k"
+   },
+   "bots": "bots_eu.cfg",
+   "rotation": "JK2 1.02 server FFA",
+   "mode": "Internet",
+   "maxClients": "32"
+  },
+  {
+   "id": "esl_duel",
+   "name": "ESL Duel",
+   "requiresNicJK": false,
+   "source": "basejka_ESL_rules.cfg",
+   "hostname": "Jedi Academy ESL Duel",
+   "rules": {
+    "gamemode": "GT_DUEL",
+    "limits": "esl_duel",
+    "saber": "jka",
+    "blocking": "vanilla",
+    "lightning": "vanilla",
+    "force": "esl_duel",
+    "weapons": "sabers_only",
+    "rules": "esl_enforce",
+    "server": "nicjk_public"
+   },
+   "bots": "bots_eu.cfg",
+   "rotation": "ESL Duel",
+   "mode": "Internet",
+   "maxClients": "32"
+  },
+  {
+   "id": "esl_ffa",
+   "name": "ESL FFA",
+   "requiresNicJK": false,
+   "source": "basejka_ESL_rules_FFA.cfg",
+   "hostname": "Jedi Academy ESL FFA",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "esl_ffa",
+    "saber": "jka",
+    "blocking": "vanilla",
+    "lightning": "vanilla",
+    "force": "all",
+    "weapons": "sabers_only",
+    "rules": "esl_enforce",
+    "server": "nicjk_public"
+   },
+   "bots": "bots_eu.cfg",
+   "rotation": "ESL FFA",
+   "mode": "Internet",
+   "maxClients": "32"
+  },
+  {
+   "id": "esl_tffa",
+   "name": "ESL Team FFA",
+   "requiresNicJK": false,
+   "source": "basejka_ESL_rules_TFFA.cfg",
+   "hostname": "Jedi Academy ESL Team FFA",
+   "rules": {
+    "gamemode": "GT_TEAM",
+    "limits": "esl_tffa",
+    "saber": "jka",
+    "blocking": "vanilla",
+    "lightning": "vanilla",
+    "force": "esl_tffa",
+    "weapons": "sabers_only",
+    "rules": "esl_enforce",
+    "server": "nicjk_public"
+   },
+   "bots": "bots_eu.cfg",
+   "rotation": "ESL Team FFA",
+   "mode": "Internet",
+   "maxClients": "32"
+  }
+ ]
+}

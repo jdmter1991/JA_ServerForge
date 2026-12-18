@@ -17,6 +17,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var services = new AppServices();
+            services.EnsureFirstRun();
             RequestedThemeVariant = services.Settings.Theme == "Light" ? ThemeVariant.Light : ThemeVariant.Dark;
             var vm = new MainViewModel(services);
             var window = new MainWindow { DataContext = vm };
