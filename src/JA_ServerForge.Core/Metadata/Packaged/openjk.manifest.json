@@ -4,7 +4,7 @@
   "displayName": "OpenJK",
   "buildId": "OpenJK e0d2d8e",
   "sourceCommit": "e0d2d8ed1901bd274dfff43bfd8ec293e069714b",
-  "generatedUtc": "2026-12-17T23:02:21.3959269Z",
+  "generatedUtc": "2026-12-18T16:48:15.6851738Z",
   "generator": "JA_ServerForge SourceScanner",
   "cvars": [
     {
@@ -895,7 +895,7 @@
     },
     {
       "name": "cl_paused",
-      "category": "Other",
+      "category": "Client-side (no effect on a server)",
       "type": "Bool",
       "default": "0",
       "flags": [
@@ -915,7 +915,7 @@
     {
       "name": "cl_running",
       "description": "Is the client running?",
-      "category": "Other",
+      "category": "Client-side (no effect on a server)",
       "type": "Bool",
       "default": "0",
       "flags": [
@@ -4501,7 +4501,7 @@
     },
     {
       "name": "r_debugSurface",
-      "category": "Debug and cheats",
+      "category": "Client-side (no effect on a server)",
       "type": "Int",
       "default": "0",
       "flags": [],
@@ -4518,7 +4518,7 @@
     },
     {
       "name": "r_debugSurfaceUpdate",
-      "category": "Debug and cheats",
+      "category": "Client-side (no effect on a server)",
       "type": "Unknown",
       "default": "1",
       "flags": [],
