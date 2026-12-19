@@ -99,6 +99,12 @@ public static class CuratedMerger
             }
             m.InvalidateIndex();
         }
+        if (root["internalCvars"] is JsonArray internalNames)
+        {   // cvars the game sets for itself (a campaign level change's state): not server options
+            var names = internalNames.Select(x => x!.GetValue<string>()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            m.Cvars.RemoveAll(c => names.Contains(c.Name));
+            m.InvalidateIndex();
+        }
         if (root["blockModes"] is JsonArray modes)
             m.BlockModes = modes.Deserialize<List<FeatureSection>>(ManifestJson.Options) ?? [];
         if (root["cvars"] is JsonObject cvars)
@@ -110,6 +116,7 @@ public static class CuratedMerger
                 if (o["displayName"]?.GetValue<string>() is string dn) c.DisplayName = dn;
                 if (o["description"]?.GetValue<string>() is string d) c.Description = d;
                 if (o["notes"]?.GetValue<string>() is string n) c.Notes = n;
+                if (o["category"]?.GetValue<string>() is string cat) c.Category = cat;
                 if (o["type"]?.GetValue<string>() is string t && Enum.TryParse<CvarType>(t, out var ct)) c.Type = ct;
                 if (o["min"] is JsonNode mn) c.Min = mn.GetValue<double>();
                 if (o["max"] is JsonNode mx) c.Max = mx.GetValue<double>();

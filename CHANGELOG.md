@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- NicJK option list from NicJK 14f7baed0 (campaign bosses, player persistence, the `use` command). The curated
+  metadata can now list `internalCvars` - values the game sets for itself, such as a campaign level change's
+  `g_campaignSpawnTarget` - which are left out of the option list, and set a cvar's `category`.
 - **Force sides** rule choice (NicJK b5cfce6e0): one side as in base JKA, or light and dark powers together as in
   single player (`g_forceBothSides`; the campaign game mode always works this way). Settings whose name contains
   "Both" are no longer filed under Bots, and the weapon list for `g_weaponDisable` stops at the player weapons (NicJK

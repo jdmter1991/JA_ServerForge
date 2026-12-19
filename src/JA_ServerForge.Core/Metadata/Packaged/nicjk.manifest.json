@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "gameId": "nicjk",
   "displayName": "NicJK",
-  "buildId": "NicJK b5cfce6e0",
-  "sourceCommit": "b5cfce6e05a7eca0e06129a509852569bb38b934",
-  "generatedUtc": "2026-12-19T19:36:44.8111043Z",
+  "buildId": "NicJK 14f7baed0",
+  "sourceCommit": "14f7baed04891b748f72143d601382ed4fb7f3bb",
+  "generatedUtc": "2026-12-19T22:56:18.6923586Z",
   "generator": "JA_ServerForge SourceScanner",
   "cvars": [
     {
@@ -691,7 +691,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 403
+          "line": 405
         }
       ],
       "confidence": "SourceDerived"
@@ -812,7 +812,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 399
+          "line": 401
         }
       ],
       "confidence": "SourceDerived"
@@ -1100,7 +1100,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 408
+          "line": 410
         }
       ],
       "confidence": "SourceDerived"
@@ -1121,7 +1121,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 409
+          "line": 411
         }
       ],
       "confidence": "SourceDerived"
@@ -1142,7 +1142,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 410
+          "line": 412
         }
       ],
       "confidence": "SourceDerived"
@@ -1163,7 +1163,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 411
+          "line": 413
         }
       ],
       "confidence": "SourceDerived"
@@ -1184,7 +1184,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 412
+          "line": 414
         }
       ],
       "confidence": "SourceDerived"
@@ -1205,7 +1205,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 413
+          "line": 415
         }
       ],
       "confidence": "SourceDerived"
@@ -1283,7 +1283,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 400
+          "line": 402
         }
       ],
       "confidence": "SourceDerived"
@@ -1304,7 +1304,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 404
+          "line": 406
         }
       ],
       "confidence": "SourceDerived"
@@ -2354,7 +2354,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2088
+          "line": 2113
         }
       ],
       "confidence": "SourceDerived"
@@ -2378,7 +2378,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2083
+          "line": 2108
         }
       ],
       "confidence": "SourceDerived"
@@ -2402,7 +2402,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2086
+          "line": 2111
         }
       ],
       "confidence": "SourceDerived"
@@ -2426,7 +2426,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2087
+          "line": 2112
         }
       ],
       "confidence": "SourceDerived"
@@ -2467,7 +2467,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2081
+          "line": 2106
         }
       ],
       "confidence": "SourceDerived"
@@ -2486,7 +2486,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2139
+          "line": 2164
         }
       ],
       "confidence": "SourceDerived"
@@ -2510,7 +2510,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2084
+          "line": 2109
         }
       ],
       "confidence": "SourceDerived"
@@ -2534,7 +2534,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2082
+          "line": 2107
         }
       ],
       "confidence": "SourceDerived"
@@ -2558,7 +2558,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2085
+          "line": 2110
         }
       ],
       "confidence": "SourceDerived"
@@ -2694,7 +2694,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2100
+          "line": 2125
         }
       ],
       "confidence": "SourceDerived"
@@ -2825,7 +2825,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2098
+          "line": 2123
         }
       ],
       "confidence": "SourceDerived"
@@ -3337,7 +3337,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 383
+          "line": 385
         }
       ],
       "confidence": "SourceDerived"
@@ -3358,7 +3358,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 384
+          "line": 386
         }
       ],
       "confidence": "SourceDerived"
@@ -3400,7 +3400,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 367
+          "line": 369
         }
       ],
       "confidence": "SourceDerived"
@@ -3421,7 +3421,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 370
+          "line": 372
         }
       ],
       "confidence": "SourceDerived"
@@ -3442,7 +3442,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 371
+          "line": 373
         }
       ],
       "confidence": "SourceDerived"
@@ -3524,7 +3524,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 373
+          "line": 375
         }
       ],
       "confidence": "SourceDerived"
@@ -3665,7 +3665,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 378
+          "line": 380
         }
       ],
       "confidence": "SourceDerived"
@@ -3795,7 +3795,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 362
+          "line": 364
         },
         {
           "kind": "curated",
@@ -3843,7 +3843,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 359
+          "line": 361
         },
         {
           "kind": "curated",
@@ -3873,7 +3873,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 361
+          "line": 363
         },
         {
           "kind": "curated",
@@ -3903,7 +3903,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 360
+          "line": 362
         },
         {
           "kind": "curated",
@@ -3911,29 +3911,6 @@
         }
       ],
       "confidence": "Confirmed",
-      "notes": "The description is a comment from the source code."
-    },
-    {
-      "name": "g_campaignSpawnTarget",
-      "description": "Manual Block Button (docs/Manual_Block_Implementation): the server allows players\u0027 \u002Bblock (each player turns it on with cg_manualBlock 1). Not a saber system: it works with each system\u0027s own block rules. In the server info (njkx) so clients predict it. NicJK campaign (gametype 5): set by a campaign level change, read when the next map loads",
-      "category": "Gameplay",
-      "type": "Unknown",
-      "default": "",
-      "flags": [
-        "TEMP"
-      ],
-      "module": "game",
-      "tags": [
-        "nicjk"
-      ],
-      "sources": [
-        {
-          "kind": "XCVAR_DEF",
-          "file": "codemp/game/g_xcvar.h",
-          "line": 338
-        }
-      ],
-      "confidence": "SourceDerived",
       "notes": "The description is a comment from the source code."
     },
     {
@@ -3952,7 +3929,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 357
+          "line": 359
         }
       ],
       "confidence": "SourceDerived"
@@ -3973,7 +3950,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 356
+          "line": 358
         }
       ],
       "confidence": "SourceDerived"
@@ -4013,7 +3990,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 355
+          "line": 357
         }
       ],
       "confidence": "SourceDerived"
@@ -4034,7 +4011,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 353
+          "line": 355
         }
       ],
       "confidence": "SourceDerived"
@@ -4279,7 +4256,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 393
+          "line": 395
         }
       ],
       "confidence": "SourceDerived"
@@ -4395,7 +4372,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 428
+          "line": 430
         }
       ],
       "confidence": "SourceDerived"
@@ -4416,7 +4393,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 429
+          "line": 431
         }
       ],
       "confidence": "SourceDerived"
@@ -4437,7 +4414,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 430
+          "line": 432
         }
       ],
       "confidence": "SourceDerived"
@@ -4458,7 +4435,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 427
+          "line": 429
         }
       ],
       "confidence": "SourceDerived"
@@ -4479,7 +4456,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 423
+          "line": 425
         }
       ],
       "confidence": "SourceDerived"
@@ -4500,7 +4477,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 425
+          "line": 427
         }
       ],
       "confidence": "SourceDerived"
@@ -4521,7 +4498,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 426
+          "line": 428
         }
       ],
       "confidence": "SourceDerived"
@@ -4542,7 +4519,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 424
+          "line": 426
         }
       ],
       "confidence": "SourceDerived"
@@ -4564,7 +4541,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 422
+          "line": 424
         }
       ],
       "confidence": "SourceDerived"
@@ -4585,7 +4562,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 352
+          "line": 354
         }
       ],
       "confidence": "SourceDerived"
@@ -4631,7 +4608,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 358
+          "line": 360
         },
         {
           "kind": "curated",
@@ -5030,7 +5007,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 414
+          "line": 416
         }
       ],
       "confidence": "SourceDerived"
@@ -5240,7 +5217,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 448
+          "line": 450
         }
       ],
       "confidence": "SourceDerived"
@@ -5261,7 +5238,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 451
+          "line": 453
         }
       ],
       "confidence": "SourceDerived"
@@ -5282,7 +5259,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 450
+          "line": 452
         }
       ],
       "confidence": "SourceDerived"
@@ -5303,7 +5280,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 449
+          "line": 451
         }
       ],
       "confidence": "SourceDerived"
@@ -5368,7 +5345,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 363
+          "line": 365
         },
         {
           "kind": "curated",
@@ -5398,7 +5375,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 365
+          "line": 367
         },
         {
           "kind": "curated",
@@ -5424,7 +5401,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 386
+          "line": 388
         }
       ],
       "confidence": "SourceDerived"
@@ -6074,7 +6051,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 342
+          "line": 344
         },
         {
           "kind": "curated",
@@ -6102,7 +6079,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 349
+          "line": 351
         },
         {
           "kind": "curated",
@@ -6229,7 +6206,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 366
+          "line": 368
         }
       ],
       "confidence": "SourceDerived"
@@ -6469,7 +6446,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 339
+          "line": 341
         },
         {
           "kind": "curated",
@@ -6619,7 +6596,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 377
+          "line": 379
         }
       ],
       "confidence": "SourceDerived",
@@ -6677,7 +6654,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 364
+          "line": 366
         },
         {
           "kind": "curated",
@@ -6808,7 +6785,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 401
+          "line": 403
         }
       ],
       "confidence": "SourceDerived"
@@ -6829,7 +6806,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 402
+          "line": 404
         }
       ],
       "confidence": "SourceDerived"
@@ -6938,7 +6915,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2102
+          "line": 2127
         }
       ],
       "confidence": "SourceDerived"
@@ -7025,7 +7002,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 374
+          "line": 376
         }
       ],
       "confidence": "SourceDerived"
@@ -7068,7 +7045,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 395
+          "line": 397
         }
       ],
       "confidence": "SourceDerived"
@@ -7230,7 +7207,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 394
+          "line": 396
         }
       ],
       "confidence": "SourceDerived"
@@ -7251,7 +7228,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 381
+          "line": 383
         }
       ],
       "confidence": "SourceDerived"
@@ -7356,7 +7333,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 354
+          "line": 356
         }
       ],
       "confidence": "SourceDerived"
@@ -7717,7 +7694,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2079
+          "line": 2104
         }
       ],
       "confidence": "SourceDerived"
@@ -7899,7 +7876,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 382
+          "line": 384
         }
       ],
       "confidence": "SourceDerived",
@@ -7961,7 +7938,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 418
+          "line": 420
         }
       ],
       "confidence": "SourceDerived"
@@ -8489,7 +8466,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 434
+          "line": 436
         }
       ],
       "confidence": "SourceDerived",
@@ -8576,7 +8553,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 369
+          "line": 371
         }
       ],
       "confidence": "SourceDerived",
@@ -8660,7 +8637,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 375
+          "line": 377
         }
       ],
       "confidence": "SourceDerived"
@@ -8717,7 +8694,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 387
+          "line": 389
         }
       ],
       "confidence": "SourceDerived"
@@ -8756,7 +8733,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 372
+          "line": 374
         }
       ],
       "confidence": "SourceDerived",
@@ -9138,7 +9115,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 350
+          "line": 352
         }
       ],
       "confidence": "SourceDerived",
@@ -9162,7 +9139,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 351
+          "line": 353
         }
       ],
       "confidence": "SourceDerived",
@@ -9616,7 +9593,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 376
+          "line": 378
         }
       ],
       "confidence": "SourceDerived"
@@ -9903,7 +9880,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 396
+          "line": 398
         }
       ],
       "confidence": "SourceDerived"
@@ -10676,7 +10653,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 368
+          "line": 370
         }
       ],
       "confidence": "SourceDerived"
@@ -10857,7 +10834,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 385
+          "line": 387
         }
       ],
       "confidence": "SourceDerived"
@@ -11055,7 +11032,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 456
+          "line": 458
         }
       ],
       "confidence": "SourceDerived"
@@ -11387,7 +11364,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1701
+          "line": 1741
         }
       ],
       "confidence": "SourceDerived"
@@ -11399,7 +11376,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1703
+          "line": 1743
         }
       ],
       "confidence": "SourceDerived"
@@ -11411,7 +11388,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1709
+          "line": 1749
         }
       ],
       "confidence": "SourceDerived"
@@ -11423,7 +11400,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1715
+          "line": 1755
         }
       ],
       "confidence": "SourceDerived"
@@ -11435,7 +11412,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1716
+          "line": 1756
         }
       ],
       "confidence": "SourceDerived"
@@ -11447,7 +11424,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1717
+          "line": 1757
         }
       ],
       "confidence": "SourceDerived"
@@ -11459,7 +11436,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1719
+          "line": 1759
         }
       ],
       "confidence": "SourceDerived"
@@ -11471,7 +11448,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1720
+          "line": 1760
         }
       ],
       "confidence": "SourceDerived"
@@ -11483,7 +11460,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1722
+          "line": 1762
         }
       ],
       "confidence": "SourceDerived"
@@ -11495,7 +11472,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1724
+          "line": 1764
         }
       ],
       "confidence": "SourceDerived"
@@ -11519,7 +11496,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1726
+          "line": 1766
         }
       ],
       "confidence": "SourceDerived"
@@ -11531,7 +11508,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1727
+          "line": 1767
         }
       ],
       "confidence": "SourceDerived"
@@ -11543,7 +11520,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1728
+          "line": 1768
         }
       ],
       "confidence": "SourceDerived"
@@ -11555,7 +11532,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1729
+          "line": 1769
         }
       ],
       "confidence": "SourceDerived"
@@ -11567,7 +11544,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1731
+          "line": 1771
         }
       ],
       "confidence": "SourceDerived"
@@ -11747,7 +11724,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1732
+          "line": 1772
         }
       ],
       "confidence": "SourceDerived"
@@ -11785,7 +11762,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1733
+          "line": 1773
         }
       ],
       "confidence": "SourceDerived"
@@ -11887,7 +11864,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1735
+          "line": 1775
         }
       ],
       "confidence": "SourceDerived"
@@ -11899,7 +11876,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1736
+          "line": 1776
         }
       ],
       "confidence": "SourceDerived"
@@ -11975,7 +11952,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1737
+          "line": 1777
         }
       ],
       "confidence": "SourceDerived"
@@ -11987,7 +11964,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1738
+          "line": 1778
         }
       ],
       "confidence": "SourceDerived"
@@ -12037,7 +12014,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1739
+          "line": 1779
         }
       ],
       "confidence": "SourceDerived"
@@ -12049,7 +12026,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1740
+          "line": 1780
         }
       ],
       "confidence": "SourceDerived"
@@ -12165,7 +12142,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1742
+          "line": 1782
         }
       ],
       "confidence": "SourceDerived"
@@ -12177,7 +12154,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1744
+          "line": 1784
         }
       ],
       "confidence": "SourceDerived"
@@ -12215,7 +12192,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1746
+          "line": 1786
         }
       ],
       "confidence": "SourceDerived"
@@ -12305,7 +12282,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1748
+          "line": 1788
         }
       ],
       "confidence": "SourceDerived"
@@ -12343,7 +12320,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1751
+          "line": 1791
         }
       ],
       "confidence": "SourceDerived"
@@ -12355,7 +12332,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1755
+          "line": 1795
         }
       ],
       "confidence": "SourceDerived"
@@ -12367,7 +12344,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1757
+          "line": 1797
         }
       ],
       "confidence": "SourceDerived"
@@ -12379,7 +12356,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1759
+          "line": 1799
         }
       ],
       "confidence": "SourceDerived"
@@ -12391,7 +12368,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1761
+          "line": 1801
         }
       ],
       "confidence": "SourceDerived"
@@ -12403,7 +12380,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1762
+          "line": 1802
         }
       ],
       "confidence": "SourceDerived"
@@ -12428,7 +12405,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1763
+          "line": 1803
         }
       ],
       "confidence": "SourceDerived"
@@ -12440,7 +12417,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1764
+          "line": 1804
         }
       ],
       "confidence": "SourceDerived"
@@ -12452,7 +12429,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1766
+          "line": 1807
         }
       ],
       "confidence": "SourceDerived"
@@ -12464,7 +12441,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1767
+          "line": 1808
         }
       ],
       "confidence": "SourceDerived"
@@ -12476,7 +12453,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1769
+          "line": 1810
         }
       ],
       "confidence": "SourceDerived"
@@ -12565,7 +12542,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1771
+          "line": 1812
         }
       ],
       "confidence": "SourceDerived"
@@ -12577,7 +12554,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1772
+          "line": 1813
         }
       ],
       "confidence": "SourceDerived"
@@ -12862,7 +12839,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1773
+          "line": 1814
         }
       ],
       "confidence": "SourceDerived"
@@ -12874,7 +12851,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1774
+          "line": 1815
         }
       ],
       "confidence": "SourceDerived"
@@ -12886,7 +12863,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1775
+          "line": 1816
         }
       ],
       "confidence": "SourceDerived"
@@ -12898,7 +12875,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1777
+          "line": 1818
         }
       ],
       "confidence": "SourceDerived"
@@ -12910,7 +12887,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1778
+          "line": 1819
         }
       ],
       "confidence": "SourceDerived"
@@ -12935,7 +12912,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1780
+          "line": 1821
         }
       ],
       "confidence": "SourceDerived"
@@ -12947,7 +12924,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1781
+          "line": 1822
         }
       ],
       "confidence": "SourceDerived"
@@ -12959,7 +12936,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1782
+          "line": 1823
         }
       ],
       "confidence": "SourceDerived"
@@ -12971,7 +12948,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1783
+          "line": 1824
         }
       ],
       "confidence": "SourceDerived"
@@ -12998,6 +12975,18 @@
           "kind": "command",
           "file": "codemp/qcommon/cvar.cpp",
           "line": 1641
+        }
+      ],
+      "confidence": "SourceDerived"
+    },
+    {
+      "name": "use",
+      "module": "game",
+      "sources": [
+        {
+          "kind": "command",
+          "file": "codemp/game/g_svcmds.c",
+          "line": 1805
         }
       ],
       "confidence": "SourceDerived"

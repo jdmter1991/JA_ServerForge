@@ -311,5 +311,10 @@
       "type": "Bool",
       "category": "Force"
     }
-  }
+  },
+  "internalCvars": [
+    "g_campaignSpawnTarget",
+    "g_campaignPlayerModel",
+    "g_campaignLightSide"
+  ]
 }
