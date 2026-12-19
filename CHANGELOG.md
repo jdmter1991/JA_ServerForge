@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- NicJK option list from NicJK 0e735576e, with the new optional settings (all off by default): bots show a
+  believable ping (`g_botSimPing`, range `g_botSimPingMin`/`g_botSimPingMax`), the server list counts bots as
+  players (`g_botsAsPlayers`), and kills earn Force rank, a bot's as a human's (`g_forceExp`, starting rank
+  `g_minForceRank`, `g_forceExpPerKill`).
 - **One page:** the sidebar of separate pages is gone. The window is one long page for the selected server,
   with a top bar (server picker, New/Duplicate/Delete, Save cfg/Start/Stop, Tools menu) and a jump menu. Each
   section holds its choice drop-down and, when opened, its full editor.

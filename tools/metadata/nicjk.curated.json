@@ -228,6 +228,83 @@
     },
     "bot_minplayers": {
       "displayName": "Fill the server with bots up to"
+    },
+    "g_botSimPing": {
+      "displayName": "Bots show a believable ping",
+      "type": "Bool",
+      "description": "Every bot shows its own slowly varying ping (scoreboard, server browsers, rcon status) instead of BOT. Only for show: it changes nothing in how bots play."
+    },
+    "g_botSimPingMin": {
+      "displayName": "Lowest simulated bot ping (ms)",
+      "type": "Int",
+      "min": 1,
+      "max": 900
+    },
+    "g_botSimPingMax": {
+      "displayName": "Highest simulated bot ping (ms)",
+      "type": "Int",
+      "min": 1,
+      "max": 900
+    },
+    "g_botsAsPlayers": {
+      "displayName": "Server list counts bots as players",
+      "type": "Bool",
+      "description": "Server browsers that show the number of human players count the bots too (getinfo g_humanplayers)."
+    },
+    "g_forceExp": {
+      "displayName": "Kills earn Force rank (Force experience)",
+      "type": "Bool",
+      "description": "Everyone starts at the lowest Force rank and earns Force points for every kill of a player - human or bot alike - up to the highest Force rank. A new rank's powers come with the next spawn."
+    },
+    "g_minForceRank": {
+      "displayName": "Starting Force rank with Force experience",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Uninitiated"
+        },
+        {
+          "value": "1",
+          "label": "Initiate"
+        },
+        {
+          "value": "2",
+          "label": "Padawan"
+        },
+        {
+          "value": "3",
+          "label": "Jedi"
+        },
+        {
+          "value": "4",
+          "label": "Jedi Adept"
+        },
+        {
+          "value": "5",
+          "label": "Jedi Guardian"
+        },
+        {
+          "value": "6",
+          "label": "Jedi Knight"
+        },
+        {
+          "value": "7",
+          "label": "Jedi Master"
+        }
+      ]
+    },
+    "g_forceExpPerKill": {
+      "displayName": "Force points per kill",
+      "type": "Float",
+      "min": 0,
+      "max": 100,
+      "description": "Force points a kill earns with Force experience on, more for a higher-ranked victim, less for a lower one (x0.5 to x2)."
+    },
+    "g_fakeClients": {
+      "displayName": "Bots show a ping (old name)",
+      "type": "Bool",
+      "description": "The old name of 'Bots show a believable ping': 1 does the same as g_botSimPing 1."
     }
   }
 }

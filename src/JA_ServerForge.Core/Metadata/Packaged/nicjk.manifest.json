@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "gameId": "nicjk",
   "displayName": "NicJK",
-  "buildId": "NicJK 859ce71d7",
-  "sourceCommit": "859ce71d717793ec8eca21e89325f67edee01c8c",
-  "generatedUtc": "2026-12-18T16:48:53.0316283Z",
+  "buildId": "NicJK 0e735576e",
+  "sourceCommit": "0e735576ed0b038d1bdfcd92825d659f7f981e7d",
+  "generatedUtc": "2026-12-19T18:02:27.0850908Z",
   "generator": "JA_ServerForge SourceScanner",
   "cvars": [
     {
@@ -57,7 +57,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24101
+          "line": 24119
         }
       ],
       "confidence": "SourceDerived"
@@ -76,7 +76,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24103
+          "line": 24121
         }
       ],
       "confidence": "SourceDerived"
@@ -97,7 +97,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24097
+          "line": 24115
         }
       ],
       "confidence": "SourceDerived"
@@ -118,7 +118,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24096
+          "line": 24114
         }
       ],
       "confidence": "SourceDerived"
@@ -139,7 +139,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24094
+          "line": 24112
         }
       ],
       "confidence": "SourceDerived"
@@ -158,7 +158,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24095
+          "line": 24113
         }
       ],
       "confidence": "SourceDerived"
@@ -179,7 +179,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24098
+          "line": 24116
         }
       ],
       "confidence": "SourceDerived"
@@ -191,12 +191,14 @@
       "default": "1",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24112
+          "line": 24130
         }
       ],
       "confidence": "SourceDerived"
@@ -208,12 +210,14 @@
       "default": "1",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24113
+          "line": 24131
         }
       ],
       "confidence": "SourceDerived"
@@ -268,12 +272,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24083
+          "line": 24101
         }
       ],
       "confidence": "SourceDerived"
@@ -354,7 +360,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24102
+          "line": 24120
         }
       ],
       "confidence": "SourceDerived"
@@ -375,7 +381,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24100
+          "line": 24118
         }
       ],
       "confidence": "SourceDerived"
@@ -406,12 +412,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24072
+          "line": 24090
         }
       ],
       "confidence": "SourceDerived"
@@ -459,12 +467,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24074
+          "line": 24092
         }
       ],
       "confidence": "SourceDerived"
@@ -476,12 +486,14 @@
       "default": "0",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24078
+          "line": 24096
         }
       ],
       "confidence": "SourceDerived"
@@ -551,12 +563,14 @@
         "ARCHIVE"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24075
+          "line": 24093
         }
       ],
       "confidence": "SourceDerived"
@@ -651,7 +665,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24110
+          "line": 24128
         }
       ],
       "confidence": "SourceDerived"
@@ -670,7 +684,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24111
+          "line": 24129
         }
       ],
       "confidence": "SourceDerived"
@@ -691,7 +705,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 393
+          "line": 402
         }
       ],
       "confidence": "SourceDerived"
@@ -723,7 +737,9 @@
         "SERVERINFO"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
@@ -753,7 +769,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24089
+          "line": 24107
         }
       ],
       "confidence": "SourceDerived"
@@ -772,7 +788,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24091
+          "line": 24109
         }
       ],
       "confidence": "SourceDerived"
@@ -791,7 +807,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24090
+          "line": 24108
         }
       ],
       "confidence": "SourceDerived"
@@ -812,7 +828,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 389
+          "line": 398
         }
       ],
       "confidence": "SourceDerived"
@@ -826,12 +842,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24082
+          "line": 24100
         }
       ],
       "confidence": "SourceDerived"
@@ -845,7 +863,9 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
@@ -869,7 +889,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 8948
+          "line": 8966
         }
       ],
       "confidence": "SourceDerived"
@@ -909,7 +929,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24087
+          "line": 24105
         }
       ],
       "confidence": "SourceDerived"
@@ -928,7 +948,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24092
+          "line": 24110
         }
       ],
       "confidence": "SourceDerived"
@@ -947,7 +967,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24088
+          "line": 24106
         }
       ],
       "confidence": "SourceDerived"
@@ -966,7 +986,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24086
+          "line": 24104
         }
       ],
       "confidence": "SourceDerived"
@@ -985,7 +1005,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24099
+          "line": 24117
         }
       ],
       "confidence": "SourceDerived"
@@ -999,12 +1019,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24076
+          "line": 24094
         }
       ],
       "confidence": "SourceDerived"
@@ -1100,7 +1122,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 398
+          "line": 407
         }
       ],
       "confidence": "SourceDerived"
@@ -1121,7 +1143,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 399
+          "line": 408
         }
       ],
       "confidence": "SourceDerived"
@@ -1142,7 +1164,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 400
+          "line": 409
         }
       ],
       "confidence": "SourceDerived"
@@ -1163,7 +1185,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 401
+          "line": 410
         }
       ],
       "confidence": "SourceDerived"
@@ -1184,7 +1206,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 402
+          "line": 411
         }
       ],
       "confidence": "SourceDerived"
@@ -1205,7 +1227,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 403
+          "line": 412
         }
       ],
       "confidence": "SourceDerived"
@@ -1224,7 +1246,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24073
+          "line": 24091
         }
       ],
       "confidence": "SourceDerived"
@@ -1262,7 +1284,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24093
+          "line": 24111
         }
       ],
       "confidence": "SourceDerived"
@@ -1283,7 +1305,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 390
+          "line": 399
         }
       ],
       "confidence": "SourceDerived"
@@ -1304,7 +1326,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 394
+          "line": 403
         }
       ],
       "confidence": "SourceDerived"
@@ -1414,7 +1436,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24070
+          "line": 24088
         }
       ],
       "confidence": "SourceDerived"
@@ -1433,7 +1455,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24069
+          "line": 24087
         }
       ],
       "confidence": "SourceDerived"
@@ -1464,12 +1486,14 @@
       "default": "1",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24117
+          "line": 24135
         }
       ],
       "confidence": "SourceDerived"
@@ -1481,12 +1505,14 @@
       "default": "1",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24118
+          "line": 24136
         }
       ],
       "confidence": "SourceDerived"
@@ -1500,12 +1526,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24116
+          "line": 24134
         }
       ],
       "confidence": "SourceDerived"
@@ -1517,12 +1545,14 @@
       "default": "1",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24115
+          "line": 24133
         }
       ],
       "confidence": "SourceDerived"
@@ -1534,12 +1564,14 @@
       "default": "1",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/ai_main.c",
-          "line": 24119
+          "line": 24137
         }
       ],
       "confidence": "SourceDerived"
@@ -2354,7 +2386,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2001
+          "line": 2047
         }
       ],
       "confidence": "SourceDerived"
@@ -2378,7 +2410,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 1996
+          "line": 2042
         }
       ],
       "confidence": "SourceDerived"
@@ -2402,7 +2434,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 1999
+          "line": 2045
         }
       ],
       "confidence": "SourceDerived"
@@ -2426,7 +2458,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2000
+          "line": 2046
         }
       ],
       "confidence": "SourceDerived"
@@ -2467,7 +2499,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 1994
+          "line": 2040
         }
       ],
       "confidence": "SourceDerived"
@@ -2481,12 +2513,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2052
+          "line": 2098
         }
       ],
       "confidence": "SourceDerived"
@@ -2510,7 +2544,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 1997
+          "line": 2043
         }
       ],
       "confidence": "SourceDerived"
@@ -2534,7 +2568,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 1995
+          "line": 2041
         }
       ],
       "confidence": "SourceDerived"
@@ -2558,7 +2592,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 1998
+          "line": 2044
         }
       ],
       "confidence": "SourceDerived"
@@ -2694,7 +2728,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2013
+          "line": 2059
         }
       ],
       "confidence": "SourceDerived"
@@ -2820,12 +2854,14 @@
         "CHEAT"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2011
+          "line": 2057
         }
       ],
       "confidence": "SourceDerived"
@@ -3337,7 +3373,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 373
+          "line": 382
         }
       ],
       "confidence": "SourceDerived"
@@ -3358,7 +3394,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 374
+          "line": 383
         }
       ],
       "confidence": "SourceDerived"
@@ -3400,7 +3436,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 357
+          "line": 366
         }
       ],
       "confidence": "SourceDerived"
@@ -3421,7 +3457,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 360
+          "line": 369
         }
       ],
       "confidence": "SourceDerived"
@@ -3442,7 +3478,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 361
+          "line": 370
         }
       ],
       "confidence": "SourceDerived"
@@ -3524,7 +3560,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 363
+          "line": 372
         }
       ],
       "confidence": "SourceDerived"
@@ -3665,7 +3701,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 368
+          "line": 377
         }
       ],
       "confidence": "SourceDerived"
@@ -3778,6 +3814,34 @@
       "notes": "The description is a comment from the source code."
     },
     {
+      "name": "g_botsAsPlayers",
+      "displayName": "Server list counts bots as players",
+      "description": "Server browsers that show the number of human players count the bots too (getinfo g_humanplayers).",
+      "category": "Gameplay",
+      "type": "Bool",
+      "default": "0",
+      "flags": [
+        "ARCHIVE"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 361
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
+        }
+      ],
+      "confidence": "Confirmed",
+      "notes": "The description is a comment from the source code."
+    },
+    {
       "name": "g_botsFile",
       "category": "Gameplay",
       "type": "String",
@@ -3787,7 +3851,9 @@
         "ROM"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
@@ -3796,6 +3862,117 @@
         }
       ],
       "confidence": "SourceDerived"
+    },
+    {
+      "name": "g_botSimPing",
+      "displayName": "Bots show a believable ping",
+      "description": "Every bot shows its own slowly varying ping (scoreboard, server browsers, rcon status) instead of BOT. Only for show: it changes nothing in how bots play.",
+      "category": "Network",
+      "type": "Bool",
+      "default": "0",
+      "flags": [
+        "ARCHIVE"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 358
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
+        }
+      ],
+      "confidence": "Confirmed",
+      "notes": "The description is a comment from the source code."
+    },
+    {
+      "name": "g_botSimPingMax",
+      "displayName": "Highest simulated bot ping (ms)",
+      "description": "highest usual simulated bot ping (ms; short spikes can go up to 60 above it)",
+      "category": "Network",
+      "type": "Int",
+      "default": "110",
+      "min": 1,
+      "max": 900,
+      "flags": [
+        "ARCHIVE"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 360
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
+        }
+      ],
+      "confidence": "Confirmed",
+      "notes": "The description is a comment from the source code."
+    },
+    {
+      "name": "g_botSimPingMin",
+      "displayName": "Lowest simulated bot ping (ms)",
+      "description": "lowest simulated bot ping (ms)",
+      "category": "Network",
+      "type": "Int",
+      "default": "35",
+      "min": 1,
+      "max": 900,
+      "flags": [
+        "ARCHIVE"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 359
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
+        }
+      ],
+      "confidence": "Confirmed",
+      "notes": "The description is a comment from the source code."
+    },
+    {
+      "name": "g_campaignSpawnTarget",
+      "description": "Manual Block Button (docs/Manual_Block_Implementation): the server allows players\u0027 \u002Bblock (each player turns it on with cg_manualBlock 1). Not a saber system: it works with each system\u0027s own block rules. In the server info (njkx) so clients predict it. NicJK campaign (gametype 5): set by a campaign level change, read when the next map loads",
+      "category": "Gameplay",
+      "type": "Unknown",
+      "default": "",
+      "flags": [
+        "TEMP"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 337
+        }
+      ],
+      "confidence": "SourceDerived",
+      "notes": "The description is a comment from the source code."
     },
     {
       "name": "g_centerMOTD",
@@ -3813,7 +3990,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 354
+          "line": 356
         }
       ],
       "confidence": "SourceDerived"
@@ -3834,7 +4011,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 353
+          "line": 355
         }
       ],
       "confidence": "SourceDerived"
@@ -3874,7 +4051,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 352
+          "line": 354
         }
       ],
       "confidence": "SourceDerived"
@@ -3895,7 +4072,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 350
+          "line": 352
         }
       ],
       "confidence": "SourceDerived"
@@ -4140,7 +4317,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 383
+          "line": 392
         }
       ],
       "confidence": "SourceDerived"
@@ -4231,7 +4408,7 @@
         {
           "kind": "bit test (1 \u003C\u003C WP_BRYAR_OLD)",
           "file": "codemp/game/g_client.c",
-          "line": 4664
+          "line": 4668
         },
         {
           "kind": "curated",
@@ -4256,7 +4433,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 418
+          "line": 427
         }
       ],
       "confidence": "SourceDerived"
@@ -4277,7 +4454,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 419
+          "line": 428
         }
       ],
       "confidence": "SourceDerived"
@@ -4298,7 +4475,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 420
+          "line": 429
         }
       ],
       "confidence": "SourceDerived"
@@ -4319,7 +4496,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 417
+          "line": 426
         }
       ],
       "confidence": "SourceDerived"
@@ -4340,7 +4517,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 413
+          "line": 422
         }
       ],
       "confidence": "SourceDerived"
@@ -4361,7 +4538,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 415
+          "line": 424
         }
       ],
       "confidence": "SourceDerived"
@@ -4382,7 +4559,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 416
+          "line": 425
         }
       ],
       "confidence": "SourceDerived"
@@ -4403,7 +4580,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 414
+          "line": 423
         }
       ],
       "confidence": "SourceDerived"
@@ -4425,7 +4602,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 412
+          "line": 421
         }
       ],
       "confidence": "SourceDerived"
@@ -4446,7 +4623,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 349
+          "line": 351
         }
       ],
       "confidence": "SourceDerived"
@@ -4476,6 +4653,8 @@
     },
     {
       "name": "g_fakeClients",
+      "displayName": "Bots show a ping (old name)",
+      "description": "The old name of \u0027Bots show a believable ping\u0027: 1 does the same as g_botSimPing 1.",
       "category": "Gameplay",
       "type": "Bool",
       "default": "0",
@@ -4490,10 +4669,15 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 355
+          "line": 357
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
         }
       ],
-      "confidence": "SourceDerived"
+      "confidence": "Confirmed",
+      "notes": "The description is a comment from the source code."
     },
     {
       "name": "g_fastJPTrace",
@@ -4884,7 +5068,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 404
+          "line": 413
         }
       ],
       "confidence": "SourceDerived"
@@ -5065,7 +5249,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 438
+          "line": 447
         }
       ],
       "confidence": "SourceDerived"
@@ -5086,7 +5270,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 441
+          "line": 450
         }
       ],
       "confidence": "SourceDerived"
@@ -5107,7 +5291,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 440
+          "line": 449
         }
       ],
       "confidence": "SourceDerived"
@@ -5128,7 +5312,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 439
+          "line": 448
         }
       ],
       "confidence": "SourceDerived"
@@ -5176,6 +5360,64 @@
       "confidence": "SourceDerived"
     },
     {
+      "name": "g_forceExp",
+      "displayName": "Kills earn Force rank (Force experience)",
+      "description": "Everyone starts at the lowest Force rank and earns Force points for every kill of a player - human or bot alike - up to the highest Force rank. A new rank\u0027s powers come with the next spawn.",
+      "category": "Force",
+      "type": "Bool",
+      "default": "0",
+      "flags": [
+        "ARCHIVE"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 362
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
+        }
+      ],
+      "confidence": "Confirmed",
+      "notes": "The description is a comment from the source code."
+    },
+    {
+      "name": "g_forceExpPerKill",
+      "displayName": "Force points per kill",
+      "description": "Force points a kill earns with Force experience on, more for a higher-ranked victim, less for a lower one (x0.5 to x2).",
+      "category": "Force",
+      "type": "Float",
+      "default": "5",
+      "min": 0,
+      "max": 100,
+      "flags": [
+        "ARCHIVE"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 364
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
+        }
+      ],
+      "confidence": "Confirmed",
+      "notes": "The description is a comment from the source code."
+    },
+    {
       "name": "g_forceLogin",
       "category": "Force",
       "type": "Int",
@@ -5191,7 +5433,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 376
+          "line": 385
         }
       ],
       "confidence": "SourceDerived"
@@ -5522,7 +5764,7 @@
         {
           "kind": "compared with GT_TEAM (gametype)",
           "file": "codemp/game/ai_main.c",
-          "line": 19880
+          "line": 19898
         },
         {
           "kind": "curated",
@@ -5841,7 +6083,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 339
+          "line": 341
         },
         {
           "kind": "curated",
@@ -5869,7 +6111,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 346
+          "line": 348
         },
         {
           "kind": "curated",
@@ -5996,7 +6238,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 356
+          "line": 365
         }
       ],
       "confidence": "SourceDerived"
@@ -6223,7 +6465,7 @@
     {
       "name": "g_manualBlock",
       "displayName": "Allow the Manual Block Button",
-      "description": "Manual Block Button (docs/Manual_Block_Implementation): the server allows players\u0027 \u002Bblock (each player turns it on with cg_manualBlock 1). Not a saber system: it works with each system\u0027s own block rules. In the server info (njkx) so clients predict it. experimental: off unless the host turns it on (never saved)",
+      "description": "experimental: off unless the host turns it on (never saved)",
       "category": "Saber combat",
       "type": "Bool",
       "default": "0",
@@ -6236,7 +6478,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 336
+          "line": 338
         },
         {
           "kind": "curated",
@@ -6386,10 +6628,72 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 367
+          "line": 376
         }
       ],
       "confidence": "SourceDerived",
+      "notes": "The description is a comment from the source code."
+    },
+    {
+      "name": "g_minForceRank",
+      "displayName": "Starting Force rank with Force experience",
+      "description": "the Force rank everyone starts at with g_forceExp (0 Uninitiated .. 7 Jedi Master)",
+      "category": "Force",
+      "type": "Enum",
+      "default": "1",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Uninitiated"
+        },
+        {
+          "value": "1",
+          "label": "Initiate"
+        },
+        {
+          "value": "2",
+          "label": "Padawan"
+        },
+        {
+          "value": "3",
+          "label": "Jedi"
+        },
+        {
+          "value": "4",
+          "label": "Jedi Adept"
+        },
+        {
+          "value": "5",
+          "label": "Jedi Guardian"
+        },
+        {
+          "value": "6",
+          "label": "Jedi Knight"
+        },
+        {
+          "value": "7",
+          "label": "Jedi Master"
+        }
+      ],
+      "flags": [
+        "ARCHIVE"
+      ],
+      "module": "game",
+      "tags": [
+        "nicjk"
+      ],
+      "sources": [
+        {
+          "kind": "XCVAR_DEF",
+          "file": "codemp/game/g_xcvar.h",
+          "line": 363
+        },
+        {
+          "kind": "curated",
+          "file": "nicjk.curated.json"
+        }
+      ],
+      "confidence": "Confirmed",
       "notes": "The description is a comment from the source code."
     },
     {
@@ -6513,7 +6817,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 391
+          "line": 400
         }
       ],
       "confidence": "SourceDerived"
@@ -6534,7 +6838,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 392
+          "line": 401
         }
       ],
       "confidence": "SourceDerived"
@@ -6643,7 +6947,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 2015
+          "line": 2061
         }
       ],
       "confidence": "SourceDerived"
@@ -6730,7 +7034,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 364
+          "line": 373
         }
       ],
       "confidence": "SourceDerived"
@@ -6773,7 +7077,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 385
+          "line": 394
         }
       ],
       "confidence": "SourceDerived"
@@ -6935,7 +7239,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 384
+          "line": 393
         }
       ],
       "confidence": "SourceDerived"
@@ -6956,7 +7260,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 371
+          "line": 380
         }
       ],
       "confidence": "SourceDerived"
@@ -7061,7 +7365,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 351
+          "line": 353
         }
       ],
       "confidence": "SourceDerived"
@@ -7422,7 +7726,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/NPC.c",
-          "line": 1992
+          "line": 2038
         }
       ],
       "confidence": "SourceDerived"
@@ -7604,7 +7908,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 372
+          "line": 381
         }
       ],
       "confidence": "SourceDerived",
@@ -7666,7 +7970,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 408
+          "line": 417
         }
       ],
       "confidence": "SourceDerived"
@@ -8194,7 +8498,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 424
+          "line": 433
         }
       ],
       "confidence": "SourceDerived",
@@ -8281,7 +8585,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 359
+          "line": 368
         }
       ],
       "confidence": "SourceDerived",
@@ -8365,7 +8669,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 365
+          "line": 374
         }
       ],
       "confidence": "SourceDerived"
@@ -8422,7 +8726,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 377
+          "line": 386
         }
       ],
       "confidence": "SourceDerived"
@@ -8461,7 +8765,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 362
+          "line": 371
         }
       ],
       "confidence": "SourceDerived",
@@ -8530,7 +8834,7 @@
         {
           "kind": "bit test (1 \u003C\u003C WP_BRYAR_OLD)",
           "file": "codemp/game/g_client.c",
-          "line": 4664
+          "line": 4668
         },
         {
           "kind": "curated",
@@ -8843,7 +9147,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 347
+          "line": 349
         }
       ],
       "confidence": "SourceDerived",
@@ -8867,7 +9171,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 348
+          "line": 350
         }
       ],
       "confidence": "SourceDerived",
@@ -8921,7 +9225,9 @@
         "ROM"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
@@ -8946,7 +9252,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/g_main.c",
-          "line": 3383
+          "line": 3392
         },
         {
           "kind": "Cvar_Register",
@@ -9321,7 +9627,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 366
+          "line": 375
         }
       ],
       "confidence": "SourceDerived"
@@ -9445,7 +9751,9 @@
       "default": "0",
       "flags": [],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
@@ -9608,7 +9916,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 386
+          "line": 395
         }
       ],
       "confidence": "SourceDerived"
@@ -9668,7 +9976,7 @@
         {
           "kind": "Cvar_Get",
           "file": "codemp/server/sv_snapshot.cpp",
-          "line": 975
+          "line": 983
         }
       ],
       "confidence": "SourceDerived"
@@ -9676,7 +9984,7 @@
     {
       "name": "sv_cheats",
       "category": "Debug and cheats",
-      "type": "Bool",
+      "type": "Int",
       "default": "1",
       "flags": [],
       "module": "game",
@@ -9725,7 +10033,7 @@
         {
           "kind": "Cvar_Get",
           "file": "codemp/server/sv_main.cpp",
-          "line": 1764
+          "line": 1769
         }
       ],
       "confidence": "SourceDerived"
@@ -9983,7 +10291,7 @@
         {
           "kind": "Cvar_Get",
           "file": "codemp/server/sv_main.cpp",
-          "line": 1760
+          "line": 1765
         }
       ],
       "confidence": "SourceDerived"
@@ -10172,7 +10480,7 @@
         {
           "kind": "Cvar_Get",
           "file": "codemp/server/sv_main.cpp",
-          "line": 1702
+          "line": 1707
         }
       ],
       "confidence": "SourceDerived"
@@ -10186,7 +10494,9 @@
         "ROM"
       ],
       "module": "game",
-      "tags": [],
+      "tags": [
+        "nicjk"
+      ],
       "sources": [
         {
           "kind": "Cvar_Register",
@@ -10196,7 +10506,7 @@
         {
           "kind": "Cvar_Register",
           "file": "codemp/game/g_main.c",
-          "line": 3384
+          "line": 3393
         }
       ],
       "confidence": "SourceDerived"
@@ -10381,7 +10691,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 358
+          "line": 367
         }
       ],
       "confidence": "SourceDerived"
@@ -10562,7 +10872,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 375
+          "line": 384
         }
       ],
       "confidence": "SourceDerived"
@@ -10621,7 +10931,7 @@
         {
           "kind": "Cvar_Get",
           "file": "codemp/server/sv_main.cpp",
-          "line": 1752
+          "line": 1757
         }
       ],
       "confidence": "SourceDerived"
@@ -10760,7 +11070,7 @@
         {
           "kind": "XCVAR_DEF",
           "file": "codemp/game/g_xcvar.h",
-          "line": 446
+          "line": 455
         }
       ],
       "confidence": "SourceDerived"
@@ -11092,7 +11402,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1666
+          "line": 1701
         }
       ],
       "confidence": "SourceDerived"
@@ -11104,7 +11414,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1668
+          "line": 1703
         }
       ],
       "confidence": "SourceDerived"
@@ -11116,7 +11426,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1674
+          "line": 1709
         }
       ],
       "confidence": "SourceDerived"
@@ -11128,7 +11438,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1680
+          "line": 1715
         }
       ],
       "confidence": "SourceDerived"
@@ -11140,7 +11450,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1681
+          "line": 1716
         }
       ],
       "confidence": "SourceDerived"
@@ -11152,7 +11462,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1682
+          "line": 1717
         }
       ],
       "confidence": "SourceDerived"
@@ -11164,7 +11474,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1684
+          "line": 1719
         }
       ],
       "confidence": "SourceDerived"
@@ -11176,7 +11486,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1685
+          "line": 1720
         }
       ],
       "confidence": "SourceDerived"
@@ -11188,7 +11498,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1687
+          "line": 1722
         }
       ],
       "confidence": "SourceDerived"
@@ -11200,7 +11510,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1689
+          "line": 1724
         }
       ],
       "confidence": "SourceDerived"
@@ -11224,7 +11534,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1691
+          "line": 1726
         }
       ],
       "confidence": "SourceDerived"
@@ -11236,7 +11546,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1692
+          "line": 1727
         }
       ],
       "confidence": "SourceDerived"
@@ -11248,7 +11558,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1693
+          "line": 1728
         }
       ],
       "confidence": "SourceDerived"
@@ -11260,7 +11570,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1694
+          "line": 1729
         }
       ],
       "confidence": "SourceDerived"
@@ -11272,7 +11582,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1696
+          "line": 1731
         }
       ],
       "confidence": "SourceDerived"
@@ -11452,7 +11762,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1697
+          "line": 1732
         }
       ],
       "confidence": "SourceDerived"
@@ -11490,7 +11800,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1698
+          "line": 1733
         }
       ],
       "confidence": "SourceDerived"
@@ -11592,7 +11902,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1700
+          "line": 1735
         }
       ],
       "confidence": "SourceDerived"
@@ -11604,7 +11914,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1701
+          "line": 1736
         }
       ],
       "confidence": "SourceDerived"
@@ -11680,7 +11990,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1702
+          "line": 1737
         }
       ],
       "confidence": "SourceDerived"
@@ -11692,7 +12002,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1703
+          "line": 1738
         }
       ],
       "confidence": "SourceDerived"
@@ -11742,7 +12052,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1704
+          "line": 1739
         }
       ],
       "confidence": "SourceDerived"
@@ -11754,7 +12064,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1705
+          "line": 1740
         }
       ],
       "confidence": "SourceDerived"
@@ -11870,7 +12180,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1707
+          "line": 1742
         }
       ],
       "confidence": "SourceDerived"
@@ -11882,7 +12192,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1709
+          "line": 1744
         }
       ],
       "confidence": "SourceDerived"
@@ -11920,7 +12230,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1711
+          "line": 1746
         }
       ],
       "confidence": "SourceDerived"
@@ -12010,7 +12320,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1713
+          "line": 1748
         }
       ],
       "confidence": "SourceDerived"
@@ -12048,7 +12358,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1716
+          "line": 1751
         }
       ],
       "confidence": "SourceDerived"
@@ -12060,7 +12370,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1720
+          "line": 1755
         }
       ],
       "confidence": "SourceDerived"
@@ -12072,7 +12382,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1722
+          "line": 1757
         }
       ],
       "confidence": "SourceDerived"
@@ -12084,7 +12394,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1724
+          "line": 1759
         }
       ],
       "confidence": "SourceDerived"
@@ -12096,7 +12406,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1726
+          "line": 1761
         }
       ],
       "confidence": "SourceDerived"
@@ -12108,7 +12418,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1727
+          "line": 1762
         }
       ],
       "confidence": "SourceDerived"
@@ -12133,7 +12443,19 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1728
+          "line": 1763
+        }
+      ],
+      "confidence": "SourceDerived"
+    },
+    {
+      "name": "runscript",
+      "module": "game",
+      "sources": [
+        {
+          "kind": "command",
+          "file": "codemp/game/g_svcmds.c",
+          "line": 1764
         }
       ],
       "confidence": "SourceDerived"
@@ -12145,7 +12467,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1730
+          "line": 1766
         }
       ],
       "confidence": "SourceDerived"
@@ -12157,7 +12479,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1731
+          "line": 1767
         }
       ],
       "confidence": "SourceDerived"
@@ -12169,7 +12491,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1733
+          "line": 1769
         }
       ],
       "confidence": "SourceDerived"
@@ -12258,7 +12580,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1735
+          "line": 1771
         }
       ],
       "confidence": "SourceDerived"
@@ -12270,7 +12592,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1736
+          "line": 1772
         }
       ],
       "confidence": "SourceDerived"
@@ -12555,7 +12877,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1737
+          "line": 1773
         }
       ],
       "confidence": "SourceDerived"
@@ -12567,7 +12889,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1738
+          "line": 1774
         }
       ],
       "confidence": "SourceDerived"
@@ -12579,7 +12901,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1739
+          "line": 1775
         }
       ],
       "confidence": "SourceDerived"
@@ -12591,7 +12913,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1741
+          "line": 1777
         }
       ],
       "confidence": "SourceDerived"
@@ -12603,7 +12925,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1742
+          "line": 1778
         }
       ],
       "confidence": "SourceDerived"
@@ -12628,7 +12950,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1744
+          "line": 1780
         }
       ],
       "confidence": "SourceDerived"
@@ -12640,7 +12962,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1745
+          "line": 1781
         }
       ],
       "confidence": "SourceDerived"
@@ -12652,7 +12974,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1746
+          "line": 1782
         }
       ],
       "confidence": "SourceDerived"
@@ -12664,7 +12986,7 @@
         {
           "kind": "command",
           "file": "codemp/game/g_svcmds.c",
-          "line": 1747
+          "line": 1783
         }
       ],
       "confidence": "SourceDerived"
