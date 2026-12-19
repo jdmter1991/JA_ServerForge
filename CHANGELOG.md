@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Force sides** rule choice (NicJK b5cfce6e0): one side as in base JKA, or light and dark powers together as in
+  single player (`g_forceBothSides`; the campaign game mode always works this way). Settings whose name contains
+  "Both" are no longer filed under Bots, and the weapon list for `g_weaponDisable` stops at the player weapons (NicJK
+  now has single player's NPC-only weapons after them).
 - NicJK option list from NicJK 0e735576e, with the new optional settings (all off by default): bots show a
   believable ping (`g_botSimPing`, range `g_botSimPingMin`/`g_botSimPingMax`), the server list counts bots as
   players (`g_botsAsPlayers`), and kills earn Force rank, a bot's as a human's (`g_forceExp`, starting rank

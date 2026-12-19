@@ -111,6 +111,12 @@ public sealed partial class SourceScanner
             {
                 if (match.Groups["name"].Value != enumName) continue;
                 var values = ParseEnumBody(match.Groups["body"].Value, out var markers);
+                if (key == "weapons")
+                {   // NicJK appends single player's NPC-only weapons after WP_TURRET: players can't have them, so
+                    // g_weaponDisable never covers them
+                    int last = values.FindIndex(v => v.Symbol == "WP_TURRET");
+                    if (last >= 0) values.RemoveRange(last + 1, values.Count - last - 1);
+                }
                 if (!commentLabels) foreach (var v in values) v.Label = Prettify(v.Symbol!);
                 m.Enums[key] = values;
                 foreach (var mk in markers) _countMarkers[mk] = key;

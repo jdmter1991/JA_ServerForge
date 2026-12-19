@@ -36,7 +36,7 @@ public static class Categorizer
     [
         (n => n is "sv_hostname" or "g_motd" or "g_consoleMOTD" or "g_centerMOTD" or "g_centerMOTDTime", Identity),
         (n => n.Contains("password", StringComparison.OrdinalIgnoreCase) || n.StartsWith("rcon") || n.Contains("ban", StringComparison.OrdinalIgnoreCase) || n.Contains("whitelist", StringComparison.OrdinalIgnoreCase) || n.Contains("antiFake", StringComparison.OrdinalIgnoreCase), Access),
-        (n => n.StartsWith("bot_") || n.StartsWith("d_bot") || n.Contains("Bot", StringComparison.Ordinal) || n.StartsWith("bot") || n == "minimumPlayers", Bots),
+        (n => n.StartsWith("bot_") || n.StartsWith("d_bot") || (n.Contains("Bot", StringComparison.Ordinal) && !n.Contains("Both", StringComparison.Ordinal)) || n.StartsWith("bot") || n == "minimumPlayers", Bots),
         (n => n.Contains("vote", StringComparison.OrdinalIgnoreCase), Voting),
         (n => n.Contains("saber", StringComparison.OrdinalIgnoreCase) || n.Contains("Block", StringComparison.Ordinal) || n.StartsWith("japp_saber") || n.Contains("sabersystem", StringComparison.OrdinalIgnoreCase) || n.Contains("lightsaber", StringComparison.OrdinalIgnoreCase), Saber),
         (n => n.Contains("force", StringComparison.OrdinalIgnoreCase) || n.Contains("grip", StringComparison.OrdinalIgnoreCase) || n.Contains("Absorb", StringComparison.Ordinal), Force),

@@ -447,6 +447,35 @@
    ]
   },
   {
+   "id": "forcesides",
+   "title": "Force sides",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "One side (base JKA)",
+     "description": "Each player picks the light or the dark side and can only rank that side's powers, as in base JKA.",
+     "set": [
+      {
+       "name": "g_forceBothSides",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "both",
+     "title": "Light and dark together (single player style)",
+     "description": "Players can rank light and dark powers at the same time, as in single player. The chosen side still decides team colours and side-based features. The campaign game mode always works this way.",
+     "source": "NicJK g_xcvar.h (g_forceBothSides)",
+     "set": [
+      {
+       "name": "g_forceBothSides",
+       "value": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "weapons",
    "title": "Weapons",
    "modules": [

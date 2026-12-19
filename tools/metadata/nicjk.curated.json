@@ -305,6 +305,11 @@
       "displayName": "Bots show a ping (old name)",
       "type": "Bool",
       "description": "The old name of 'Bots show a believable ping': 1 does the same as g_botSimPing 1."
+    },
+    "g_forceBothSides": {
+      "displayName": "Light and dark powers together",
+      "type": "Bool",
+      "category": "Force"
     }
   }
 }

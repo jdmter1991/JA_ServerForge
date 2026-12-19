@@ -223,7 +223,7 @@ public class ServerTests
     {
         var (inst, cat) = NicJKInstall();
         var lib = Metadata.RuleLibrary.Load(cat);
-        Assert.Equal(["gamemode", "limits", "saber", "blocking", "lightning", "force", "weapons", "rules", "server"], lib.Categories.Select(c => c.Id));
+        Assert.Equal(["gamemode", "limits", "saber", "blocking", "lightning", "force", "forcesides", "weapons", "rules", "server"], lib.Categories.Select(c => c.Id));
         // no setting belongs to two categories
         var all = lib.Categories.SelectMany(c => c.CvarNames).ToList();
         Assert.Equal(all.Count, all.Distinct(StringComparer.OrdinalIgnoreCase).Count());

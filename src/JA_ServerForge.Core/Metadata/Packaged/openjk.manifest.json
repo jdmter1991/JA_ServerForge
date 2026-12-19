@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "gameId": "openjk",
   "displayName": "OpenJK",
-  "buildId": "OpenJK e0d2d8e",
-  "sourceCommit": "e0d2d8ed1901bd274dfff43bfd8ec293e069714b",
-  "generatedUtc": "2026-12-18T16:48:15.6851738Z",
+  "buildId": "OpenJK 8c1a50c0",
+  "sourceCommit": "8c1a50c03419723dc3811a3d9a2e22ac6f7398c7",
+  "generatedUtc": "2026-12-19T19:36:32.4766523Z",
   "generator": "JA_ServerForge SourceScanner",
   "cvars": [
     {
