@@ -579,7 +579,7 @@
     "server": "nicjk_public_25k"
    },
    "bots": "bots_eu.cfg",
-   "rotation": "JK2 1.02 server FFA",
+   "rotation": "NicJK FFA",
    "mode": "Internet",
    "maxClients": "32"
   },
