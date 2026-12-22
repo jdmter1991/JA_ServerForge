@@ -20,6 +20,7 @@ public sealed class AppServices
     public ConcurrentDictionary<string, ServerProcess> Processes { get; } = new();
     public List<string> Activity { get; } = [];
     public event Action? Changed;
+    public event Action<ServerInstance, ServerState>? ServerStateChanged;
     public event Action<string>? ActivityAdded;
     public event Action? CurrentServerChanged;
 
@@ -38,7 +39,27 @@ public sealed class AppServices
             State = new AppState();
             Log($"Couldn't read the saved data ({ex.Message}); starting empty. The old file is kept as state.json.");
         }
-        _current = LastUsedServer ?? State.Servers.FirstOrDefault();
+        // A saved NicJK detection can outlive an uninstall or binary replacement.
+        foreach (var inst in State.Installations)
+        {
+            try
+            {
+                var old = inst.DetectedAdapterId;
+                var detection = InstallationDetector.Detect(inst);
+                _evidence[inst.Id] = detection.evidence;
+                if (old != inst.DetectedAdapterId || (File.Exists(inst.DedicatedExe) && inst.RuntimeCvarListUtc < File.GetLastWriteTimeUtc(inst.DedicatedExe))
+                    || (detection.evidence.GameModulePath is string dll && inst.RuntimeCvarListUtc < File.GetLastWriteTimeUtc(dll)))
+                    inst.RuntimeCvarListPath = null;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                inst.DetectedAdapterId = BaseJKAAdapter.AdapterId;
+                inst.RuntimeCvarListPath = null;
+            }
+            if (inst.AdapterOverride == NicJKAdapter.AdapterId && inst.DetectedAdapterId != NicJKAdapter.AdapterId)
+                inst.AdapterOverride = null;
+        }
+        _current = LastUsedServer is { } last && IsOffered(last) ? last : State.Servers.FirstOrDefault(IsOffered);
     }
 
     private ServerInstance? _current;
@@ -105,12 +126,36 @@ public sealed class AppServices
             var cat = Catalog(inst);
             var s = ServerPresetLibrary.Create(p, file, inst, cat, RuleLibrary.Load(cat, UserRulesetsPath, out _));
             s.Port = NextFreePort(29071);
-            State.Servers.Add(s);
+            int afterNicJK = State.Servers.FindLastIndex(existing => existing.RequiresNicJK) + 1;
+            if (p.RequiresNicJK && afterNicJK > 0) State.Servers.Insert(afterNicJK, s);
+            else State.Servers.Add(s);
             State.CreatedPresets.Add(p.Id);
             if (s.MapCycle != null && !State.MapCycles.Any(c => c.Name == s.MapCycle.Name))
                 State.MapCycles.Add(Profiles.AppStorage.CloneServer(new ServerInstance { MapCycle = s.MapCycle }).MapCycle!);
             Log($"Added the preset \"{s.Name}\" on port {s.Port}.");
         }
+    }
+
+    public ServerInstance SelectInstallation(ServerInstance server, GameInstallation installation)
+    {
+        if (!State.Installations.Contains(installation)) State.Installations.Add(installation);
+        if (server.RequiresNicJK && installation.AdapterId != NicJKAdapter.AdapterId)
+        {
+            // Keep the built-in NicJK server and its rotation intact.
+            server = State.Servers.FirstOrDefault(s => !s.RequiresNicJK && s.InstallationId == installation.Id)
+                ?? ServerPresets.Vanilla(installation, Catalog(installation));
+            if (!State.Servers.Contains(server))
+            {
+                server.Name = $"Base JKA ({Path.GetFileName(installation.DedicatedExe)})";
+                server.Port = NextFreePort(29070);
+                State.Servers.Add(server);
+            }
+            Log($"Kept the NicJK preset and switched to {server.Name}.");
+        }
+        else server.InstallationId = installation.Id;
+        EnsurePresets();
+        Save();
+        return server;
     }
 
     private int NextFreePort(int from)
@@ -167,7 +212,18 @@ public sealed class AppServices
     public Task<BotScanner.Result> Bots(GameInstallation inst) =>
         _bots.GetOrAdd(inst.Id, _ => Task.Run(() => BotScanner.Scan(FileSystem(inst))));
 
-    public ServerProcess ProcessFor(ServerInstance s) => Processes.GetOrAdd(s.Id, _ => new ServerProcess());
+    public ServerProcess ProcessFor(ServerInstance s) => Processes.GetOrAdd(s.Id, _ =>
+    {
+        var process = new ServerProcess();
+        process.StateChanged += state => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (state != process.State) return;
+            ServerStateChanged?.Invoke(s, state);
+            if (state == ServerState.FailedToStart) Log($"Could not start {s.Name}. See Tools → Server Console.");
+            Changed?.Invoke();
+        });
+        return process;
+    });
 
     public string? Secret(ServerInstance s, string name) => Storage.Secrets.Get(s.Id, name);
 

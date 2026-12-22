@@ -82,7 +82,34 @@ public partial class SetupViewModel : PageViewModel
     public override bool NeedsServer => true;
 
     public ServerInstance? Server => Services.CurrentServer;
+    [ObservableProperty] private ConsoleViewModel? _dockedConsole;
+    [ObservableProperty] private bool _consoleExpanded;
+
+    // The console is pinned above the setup scroll area. A new selection gets
+    // a fresh command line so a partial command cannot go to another server.
+    public void UpdateConsole()
+    {
+        DockedConsole?.Detach();
+        DockedConsole = null;
+        ConsoleExpanded = false;
+        if (Server is not { } server || !Services.Processes.TryGetValue(server.Id, out var process)
+            || process.State != ServerState.Running) return;
+        var console = new ConsoleViewModel(Services, server) { Dialogs = Dialogs };
+        console.Refresh();
+        DockedConsole = console;
+        ConsoleExpanded = true;
+    }
+
+    [RelayCommand]
+    private void ToggleConsole()
+    {
+        if (DockedConsole != null) ConsoleExpanded = !ConsoleExpanded;
+    }
+
     public ObservableCollection<GameInstallation> Installations { get; } = [];
+    public ObservableCollection<AddOnChoice> Executables { get; } = [];
+    [ObservableProperty] private AddOnChoice? _executable;
+    [ObservableProperty] private string _engine = "";
     public HostingMode[] Modes { get; } = [HostingMode.Lan, HostingMode.Internet];
     public ObservableCollection<RuleRowViewModel> Rules { get; } = [];
     public ObservableCollection<AddOnChoice> BotLists { get; } = [];
@@ -127,6 +154,7 @@ public partial class SetupViewModel : PageViewModel
     [ObservableProperty] private RuleRowViewModel? _saberRow;
     [ObservableProperty] private RuleRowViewModel? _blockingRow;
     [ObservableProperty] private RuleRowViewModel? _forceRow;
+    [ObservableProperty] private RuleRowViewModel? _forceSidesRow;
     [ObservableProperty] private RuleRowViewModel? _weaponsRow;
     [ObservableProperty] private RuleRowViewModel? _rulesRow;
     [ObservableProperty] private RuleRowViewModel? _serverRow;
@@ -158,6 +186,8 @@ public partial class SetupViewModel : PageViewModel
                 _reloadQueued = false;
                 if (Server is { } s && Services.CurrentInstallation is { } i)
                     foreach (var r in Rules) if (!r.IsLoading) r.Load(s, n => Services.Catalog(i).Find(n)?.Default);
+                foreach (var page in new CvarPageViewModel[] { General, NicJK, Saber, Force, Weapons, Advanced })
+                    foreach (var editor in page.Groups.SelectMany(g => g.Items)) editor.SyncValue();
                 Describe();
             }, Avalonia.Threading.DispatcherPriority.Background);
         };
@@ -170,7 +200,7 @@ public partial class SetupViewModel : PageViewModel
         nameof(BlockViewModel) => "blocking",
         nameof(ForceViewModel) => "force",
         nameof(WeaponsViewModel) => "weapons",
-        nameof(NicJKConfigViewModel) => "rules",
+        nameof(NicJKConfigViewModel) => "nicjk",
         nameof(BotManagerViewModel) => "bots",
         nameof(MapCyclesViewModel) => "mapcycle",
         nameof(AdvancedViewModel) => "advanced",
@@ -192,9 +222,22 @@ public partial class SetupViewModel : PageViewModel
     {
         _loading = true;
         Rules.Clear(); BotLists.Clear(); Cycles.Clear();
-        GameModeRow = LimitsRow = LightningRow = SaberRow = BlockingRow = ForceRow = WeaponsRow = RulesRow = ServerRow = null;
+        GameModeRow = LimitsRow = LightningRow = SaberRow = BlockingRow = ForceRow = ForceSidesRow = WeaponsRow = RulesRow = ServerRow = null;
         HasServer = Server != null && Services.CurrentInstallation != null;
-        IsNicJK = Services.CurrentInstallation?.AdapterId == NicJKAdapter.AdapterId;
+        IsNicJK = HasServer && NicJK.IsAvailable;
+        Executables.Clear();
+        Engine = "";
+        if (Services.CurrentInstallation is { } game)
+        {
+            var paths = new List<string> { game.DedicatedExe };
+            paths.AddRange(Services.State.Installations.Where(i => i.RootPath == game.RootPath).Select(i => i.DedicatedExe));
+            try { paths.AddRange(InstallationDetector.FindDedicatedExecutables(game.RootPath)); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Status = ex.Message; }
+            foreach (var path in paths.Where(p => p.Length > 0).Distinct(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal))
+                Executables.Add(new AddOnChoice(Path.GetFileName(path), path));
+            Executable = Executables.FirstOrDefault(x => x.Value == game.DedicatedExe);
+            Engine = IsNicJK ? "NicJK" : "Base JKA settings";
+        }
         foreach (var p in new PageViewModel[] { General, NicJK, Saber, Block, Force, Weapons, Bots, MapCycles, Advanced })
         {
             if (!HasServer) break;
@@ -230,6 +273,7 @@ public partial class SetupViewModel : PageViewModel
                     case "saber": SaberRow = row; break;
                     case "blocking": BlockingRow = row; break;
                     case "force": ForceRow = row; break;
+                    case "forcesides": ForceSidesRow = row; break;
                     case "weapons": WeaponsRow = row; break;
                     case "rules": RulesRow = row; break;
                     case "server": ServerRow = row; break;
@@ -260,6 +304,7 @@ public partial class SetupViewModel : PageViewModel
         try
         {
             var r = await Services.Maps(inst);
+            if (inst != Services.CurrentInstallation) return;
             Maps.Clear();
             foreach (var m in r.Maps.Where(m => m.Types.Count > 0).Select(m => m.Name)) Maps.Add(m);
             if (Server is { } s) { bool was = _loading; _loading = true; LoadStartMap(s); _loading = was; }
@@ -411,10 +456,66 @@ public partial class SetupViewModel : PageViewModel
     partial void OnInstallationChanged(GameInstallation? value)
     {
         if (_loading || value == null || Server is not { } s || s.InstallationId == value.Id) return;
-        s.InstallationId = value.Id;
-        Services.Save();
-        _main.UpdateNavVisibility();
-        Refresh();
+        SwitchGame(s, value);
+    }
+
+    partial void OnExecutableChanged(AddOnChoice? value)
+    {
+        if (!_loading && value?.Value is string path) ChooseExecutable(path);
+    }
+
+    [RelayCommand]
+    private async Task BrowseExecutable()
+    {
+        var path = await Dialogs.PickFileAsync("Select a dedicated server", Services.CurrentInstallation?.RootPath,
+            ("Dedicated server", OperatingSystem.IsWindows() ? ["*.exe"] : ["*"]));
+        if (path != null) ChooseExecutable(path);
+    }
+
+    private void ChooseExecutable(string path)
+    {
+        try
+        {
+            var game = Services.CurrentInstallation ?? new GameInstallation { RootPath = Path.GetDirectoryName(path)! };
+            var next = InstallationDetector.ForExecutable(game, path, Services.State.Installations);
+            if (Server is { } s)
+            {
+                if (next != game) SwitchGame(s, next);
+                return;
+            }
+            if (!Directory.Exists(next.BasePath))
+            {
+                Status = "Choose a server beside the base folder or add the game in Tools → Game Installations.";
+                return;
+            }
+            if (!Services.State.Installations.Contains(next)) Services.State.Installations.Add(next);
+            var first = ServerPresets.Vanilla(next, Services.Catalog(next));
+            Services.State.Servers.Add(first);
+            Services.EnsurePresets();
+            Services.Save();
+            _main.ReloadServers();
+            _main.CurrentServer = first;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            Status = ex.Message;
+            Refresh();
+        }
+    }
+
+    private void SwitchGame(ServerInstance server, GameInstallation game)
+    {
+        if (Services.Processes.TryGetValue(server.Id, out var proc) && proc.Pid != null)
+        {
+            Status = "Stop this server before changing its executable.";
+            Refresh();
+            return;
+        }
+        var selected = Services.SelectInstallation(server, game);
+        _main.ReloadServers();
+        if (_main.CurrentServer == selected) Refresh();
+        else _main.CurrentServer = selected;
+        Services.Log($"Dedicated server selected for {selected.Name} — {game.DedicatedExe}");
     }
 
     partial void OnBotListChanged(AddOnChoice? value) =>

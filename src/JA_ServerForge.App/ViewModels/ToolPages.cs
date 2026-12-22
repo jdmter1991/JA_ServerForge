@@ -178,7 +178,7 @@ public partial class AdvancedViewModel : CvarPageViewModel
     }
 }
 
-/// <summary>Live console of a running server, with RCON commands.</summary>
+/// <summary>Local console with an optional RCON fallback.</summary>
 public partial class ConsoleViewModel : PageViewModel
 {
     public override string Title => "Server Console";
@@ -193,8 +193,19 @@ public partial class ConsoleViewModel : PageViewModel
     private ServerProcess? _attached;
     private readonly DispatcherTimer _timer;
 
-    public ConsoleViewModel(AppServices services) : base(services)
+    private readonly ServerInstance? _pinned;
+    private ServerInstance? Target => _pinned ?? Services.CurrentServer;
+
+    public void Detach()
     {
+        _timer.Stop();
+        if (_attached != null) _attached.LineReceived -= OnLine;
+        _attached = null;
+    }
+
+    public ConsoleViewModel(AppServices services, ServerInstance? pinned = null) : base(services)
+    {
+        _pinned = pinned;
         _timer = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, (_, _) => UpdateHeader());
         _timer.Start();
     }
@@ -204,7 +215,7 @@ public partial class ConsoleViewModel : PageViewModel
     public override void Refresh()
     {
         if (_attached != null) _attached.LineReceived -= OnLine;
-        _attached = Services.CurrentServer is { } s ? Services.ProcessFor(s) : null;
+        _attached = Target is { } s ? Services.ProcessFor(s) : null;
         Reload();
         if (_attached != null) _attached.LineReceived += OnLine;
         UpdateHeader();
@@ -233,7 +244,7 @@ public partial class ConsoleViewModel : PageViewModel
 
     private void UpdateHeader()
     {
-        if (Services.CurrentServer is not { } s || _attached == null) { Header = ""; return; }
+        if (Target is not { } s || _attached == null) { Header = ""; return; }
         Header = $"{s.Name}: {_attached.State}" + (_attached.Pid is int pid ? $", PID {pid}" : "") + (_attached.CurrentMap is { } m ? $", map {m}" : "") +
                  (_attached.Uptime > TimeSpan.Zero ? $", up {(int)_attached.Uptime.TotalHours:00}:{_attached.Uptime.Minutes:00}:{_attached.Uptime.Seconds:00}" : "") +
                  (_attached.LogFile != null ? $"  ·  log: {_attached.LogFile}" : "");
@@ -244,9 +255,11 @@ public partial class ConsoleViewModel : PageViewModel
     [RelayCommand]
     private async Task Send()
     {
-        if (Services.CurrentServer is not { } s || _attached == null || string.IsNullOrWhiteSpace(Command)) return;
+        if (Target is not { } s || _attached == null || string.IsNullOrWhiteSpace(Command)) return;
         string cmd = Command.Trim();
         Command = "";
+        if (_attached.Pid == null) { OnLine(new ConsoleLine(DateTime.Now, "Start the server before sending a command.", true)); return; }
+        if (_attached.TrySendLocal(cmd)) return;
         string? pw = Services.Secret(s, "rconpassword");
         if (s.UseRcon && !string.IsNullOrEmpty(pw))
         {
@@ -258,8 +271,7 @@ public partial class ConsoleViewModel : PageViewModel
             }
             catch (Exception ex) { OnLine(new ConsoleLine(DateTime.Now, "rcon failed: " + ex.Message, true)); }
         }
-        else if (_attached.TrySendStdin(cmd)) OnLine(new ConsoleLine(DateTime.Now, "> " + cmd, false));
-        else OnLine(new ConsoleLine(DateTime.Now, "Commands need an rcon password for this server (General Server Settings > Access). On Windows the server's console only reads typed input from its own window.", true));
+        else OnLine(new ConsoleLine(DateTime.Now, "Local input unavailable. Check that the server is running. Use a single command of up to 254 ASCII characters on Windows.", true));
     }
 
     [RelayCommand]

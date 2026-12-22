@@ -306,6 +306,150 @@
       "type": "Bool",
       "description": "The old name of 'Bots show a believable ping': 1 does the same as g_botSimPing 1."
     },
+    "g_gripSpeedScale": {
+      "displayName": "Movement speed during Grip",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Default"
+        },
+        {
+          "value": "0.4",
+          "label": "40%"
+        },
+        {
+          "value": "0.6",
+          "label": "60%"
+        },
+        {
+          "value": "0.8",
+          "label": "80%"
+        },
+        {
+          "value": "1",
+          "label": "100%"
+        }
+      ]
+    },
+    "g_absorbScale": {
+      "displayName": "Force returned by Absorb",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Default"
+        },
+        {
+          "value": "1",
+          "label": "1x"
+        },
+        {
+          "value": "1.5",
+          "label": "1.5x"
+        },
+        {
+          "value": "2",
+          "label": "2x"
+        }
+      ]
+    },
+    "g_ledgeGrab": {
+      "displayName": "Ledge grab",
+      "type": "Bool"
+    },
+    "g_debugMelee": {
+      "displayName": "Melee grabs",
+      "type": "Bool",
+      "description": "Enables the melee grabs required for extended melee animations."
+    },
+    "g_expandedMelee": {
+      "displayName": "Extended melee animations",
+      "type": "Bool",
+      "description": "Adds left throws and a third hold with no direction. Turning this on also enables melee grabs."
+    },
+    "g_bossMelee": {
+      "displayName": "Single-player boss melee",
+      "type": "Bool"
+    },
+    "g_acrobaticAttacks": {
+      "displayName": "Acrobatic attacks",
+      "type": "Bool"
+    },
+    "g_spAttacks": {
+      "displayName": "Single-player saber attacks",
+      "type": "Bool"
+    },
+    "g_ownSkeletons": {
+      "displayName": "Custom player skeletons",
+      "type": "Bool"
+    },
+    "g_permodelanims": {
+      "displayName": "Per-model animations",
+      "type": "Bool"
+    },
+    "g_forceCombo": {
+      "displayName": "Force combos",
+      "type": "Bool"
+    },
+    "g_pushPullKnockDown": {
+      "displayName": "Push and pull downed players",
+      "type": "Bool"
+    },
+    "g_spForces": {
+      "displayName": "Single-player Force moves",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Off"
+        },
+        {
+          "value": "1",
+          "label": "SP animations"
+        },
+        {
+          "value": "2",
+          "label": "SP animations and powers"
+        }
+      ]
+    },
+    "g_gripOpenSaber": {
+      "displayName": "Saber while gripped",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Default"
+        },
+        {
+          "value": "1",
+          "label": "Stay lit"
+        },
+        {
+          "value": "2",
+          "label": "Disarm below 35% Force"
+        }
+      ]
+    },
+    "g_saberNoForceDrain": {
+      "displayName": "Free saber attacks",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Off"
+        },
+        {
+          "value": "1",
+          "label": "Special moves"
+        },
+        {
+          "value": "2",
+          "label": "Special moves and katas"
+        }
+      ]
+    },
     "g_forceBothSides": {
       "displayName": "Light and dark powers together",
       "type": "Bool",

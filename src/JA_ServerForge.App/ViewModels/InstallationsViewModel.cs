@@ -77,15 +77,32 @@ public partial class InstallationsViewModel : PageViewModel
     {
         if (_loading || Selected == null) return;
         a(Selected);
-        if (redetect) InstallationDetector.Detect(Selected);
+        if (redetect)
+        {
+            Selected.RuntimeCvarListPath = null;
+            Selected.RuntimeCvarListUtc = null;
+            InstallationDetector.Detect(Selected);
+        }
+        if (Selected.AdapterOverride == NicJKAdapter.AdapterId && Selected.DetectedAdapterId != NicJKAdapter.AdapterId)
+        {
+            Selected.AdapterOverride = null;
+            Status = "Select an installed NicJK dedicated server to use NicJK settings.";
+        }
         Services.InvalidateInstallation(Selected);
+        Services.EnsurePresets();
         Services.Save();
-        _main.UpdateNavVisibility();
+        _main.ReloadServers();
         Load();
     }
 
     partial void OnNameChanged(string value) { if (!_loading && Selected != null) { Selected.Name = value; Services.Save(); } }
-    partial void OnExeChanged(string? value) => Changed(i => i.DedicatedExe = value ?? "", redetect: true);
+    partial void OnExeChanged(string? value) => Changed(i =>
+    {
+        i.DedicatedExe = value ?? "";
+        i.AdapterOverride = null;
+        if (i.ModDir == null || string.Equals(i.ModDir, "nicjk", StringComparison.OrdinalIgnoreCase))
+            i.ModDir = InstallationDetector.FromFolder(i.RootPath, i.DedicatedExe).ModDir;
+    }, redetect: true);
     partial void OnModDirChanged(string? value) => Changed(i => i.ModDir = value == null || value.StartsWith('(') ? null : value, redetect: true);
     partial void OnAdapterChanged(AdapterChoice? value) => Changed(i => i.AdapterOverride = value?.Id);
 

@@ -373,6 +373,30 @@
      ]
     },
     {
+     "id": "neutral",
+     "title": "Neutral powers only",
+     "description": "Allows Jump, Speed, Push, Pull, Sense and saber skills. Blocks all light and dark powers even when both sides are enabled.",
+     "source": "bg_misc.c forcePowerDarkLight",
+     "set": [
+      {
+       "name": "g_forcePowerDisable",
+       "value": "16353"
+      },
+      {
+       "name": "g_forcePowerDisableFFA",
+       "value": "16353"
+      },
+      {
+       "name": "g_forceRegenTime",
+       "value": "200"
+      },
+      {
+       "name": "g_forceBasedTeams",
+       "value": "0"
+      }
+     ]
+    },
+    {
      "id": "esl_duel",
      "title": "ESL Duel force (163837)",
      "description": "The ESL duel power set, no force regeneration.",

@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:v="using:JA_ServerForge.App.Views"
              xmlns:ga="using:JA_ServerForge.GameAdapters"
              xmlns:meta="using:JA_ServerForge.Metadata"
              x:Class="JA_ServerForge.App.Views.SetupView"
@@ -16,6 +17,7 @@
             <WrapPanel>
                 <TextBlock Text="Jump to:" Classes="muted" VerticalAlignment="Center" Margin="0,0,8,0" />
                 <Button Content="Server" Classes="small" Command="{Binding JumpCommand}" CommandParameter="server" Margin="0,0,6,0" />
+                <Button Content="NicJK" Classes="small" Command="{Binding JumpCommand}" CommandParameter="nicjk" Margin="0,0,6,0" IsVisible="{Binding IsNicJK}" />
                 <Button Content="Game mode" Classes="small" Command="{Binding JumpCommand}" CommandParameter="gamemode" Margin="0,0,6,0" />
                 <Button Content="Limits" Classes="small" Command="{Binding JumpCommand}" CommandParameter="limits" Margin="0,0,6,0" />
                 <Button Content="Saber" Classes="small" Command="{Binding JumpCommand}" CommandParameter="saber" Margin="0,0,6,0" IsVisible="{Binding SaberRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
@@ -27,43 +29,69 @@
                 <Button Content="Bots" Classes="small" Command="{Binding JumpCommand}" CommandParameter="bots" Margin="0,0,6,0" />
                 <Button Content="Map rotation" Classes="small" Command="{Binding JumpCommand}" CommandParameter="mapcycle" Margin="0,0,6,0" />
                 <Button Content="All settings" Classes="small" Command="{Binding JumpCommand}" CommandParameter="advanced" Margin="0,0,6,0" />
+                <Button Content="Dedicated server console" Classes="small" Classes.primary="{Binding ConsoleExpanded}"
+                        Command="{Binding ToggleConsoleCommand}" IsEnabled="{Binding DockedConsole, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        ToolTip.Tip="Show or hide the running server's console" Margin="0,0,6,0" />
                 <TextBlock Text="{Binding Status}" Classes="muted" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis" />
             </WrapPanel>
+        </Border>
+        <Border DockPanel.Dock="Top" IsVisible="{Binding ConsoleExpanded}" BorderBrush="{DynamicResource SfCardBorder}"
+                BorderThickness="0,0,0,1" Padding="4,4">
+            <v:ConsoleView Height="330" DataContext="{Binding DockedConsole}" />
         </Border>
         <Panel>
             <Border Classes="card" IsVisible="{Binding !HasServer}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
                 <StackPanel Spacing="10">
                     <TextBlock Text="No server yet" Classes="h2" />
-                    <TextBlock TextWrapping="Wrap" Text="Click New at the top to create a server with base JKA's settings. If no game is found, add one with Tools, Game Installations." />
+                    <TextBlock TextWrapping="Wrap" Text="Choose the dedicated server beside your base folder to create a server with Base JKA settings." />
+                    <Button Content="Browse for dedicated server…" Command="{Binding BrowseExecutableCommand}" />
                 </StackPanel>
             </Border>
             <ScrollViewer x:Name="PageScroll" IsVisible="{Binding HasServer}">
                 <StackPanel Margin="16" Spacing="0">
                 <Expander x:Name="sec_server" HorizontalAlignment="Stretch" IsExpanded="True">
                     <Expander.Header><TextBlock Text="Server" Classes="h2" /></Expander.Header>
-                    <Grid ColumnDefinitions="150,*,24,150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" MaxWidth="1200" HorizontalAlignment="Left">
+                    <Grid ColumnDefinitions="150,*,24,150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" MaxWidth="1200">
                         <TextBlock Grid.Row="0" Text="Name" VerticalAlignment="Center" />
                         <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Name}" Margin="0,3" />
                         <TextBlock Grid.Row="0" Grid.Column="3" Text="Game" VerticalAlignment="Center" />
                         <ComboBox Grid.Row="0" Grid.Column="4" ItemsSource="{Binding Installations}" SelectedItem="{Binding Installation}" HorizontalAlignment="Stretch" Margin="0,3">
                             <ComboBox.ItemTemplate><DataTemplate x:DataType="ga:GameInstallation"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
                         </ComboBox>
-                        <TextBlock Grid.Row="1" Text="Name in server list" VerticalAlignment="Center" />
-                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Hostname}" Margin="0,3" />
-                        <TextBlock Grid.Row="1" Grid.Column="3" Text="LAN or Internet" VerticalAlignment="Center" />
-                        <ComboBox Grid.Row="1" Grid.Column="4" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" ItemTemplate="{StaticResource ModeTemplate}" HorizontalAlignment="Stretch" Margin="0,3" />
-                        <TextBlock Grid.Row="2" Text="Max players" VerticalAlignment="Center" />
-                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding MaxPlayers}" Width="90" HorizontalAlignment="Left" Margin="0,3" />
-                        <TextBlock Grid.Row="2" Grid.Column="3" Text="UDP port" VerticalAlignment="Center" />
-                        <NumericUpDown Grid.Row="2" Grid.Column="4" Value="{Binding Port}" Minimum="1024" Maximum="65535" FormatString="0" Width="150" HorizontalAlignment="Left" Margin="0,3" />
-                        <TextBlock Grid.Row="3" Text="Join password" VerticalAlignment="Center" />
-                        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding JoinPassword}" PasswordChar="●" PlaceholderText="none" Margin="0,3" />
-                        <TextBlock Grid.Row="3" Grid.Column="3" Text="Rcon password" VerticalAlignment="Center" />
-                        <TextBox Grid.Row="3" Grid.Column="4" Text="{Binding RconPassword}" PasswordChar="●" PlaceholderText="none (no remote control)" Margin="0,3" />
-                        <TextBlock Grid.Row="4" Text="Start map" VerticalAlignment="Center" />
-                        <AutoCompleteBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding StartMapChoices}" Text="{Binding StartMap}" FilterMode="Contains" MinimumPrefixLength="0" Margin="0,3" />
-                        <TextBlock Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Classes="muted" FontSize="12" Text="{Binding StartMapNote}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Text="Dedicated server" VerticalAlignment="Center" />
+                        <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" ColumnDefinitions="*,Auto,Auto" Margin="0,3">
+                            <ComboBox ItemsSource="{Binding Executables}" SelectedItem="{Binding Executable}" HorizontalAlignment="Stretch"
+                                      PlaceholderText="Select a dedicated server executable" ToolTip.Tip="{Binding Executable.Value}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:AddOnChoice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Button Grid.Column="1" Content="Browse…" Command="{Binding BrowseExecutableCommand}" Margin="8,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding Engine}" VerticalAlignment="Center" Classes="muted" />
+                        </Grid>
+                        <TextBlock Grid.Row="2" Text="Name in server list" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Hostname}" Margin="0,3" />
+                        <TextBlock Grid.Row="2" Grid.Column="3" Text="LAN or Internet" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="2" Grid.Column="4" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" ItemTemplate="{StaticResource ModeTemplate}" HorizontalAlignment="Stretch" Margin="0,3" />
+                        <TextBlock Grid.Row="3" Text="Max players" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding MaxPlayers}" Width="90" HorizontalAlignment="Left" Margin="0,3" />
+                        <TextBlock Grid.Row="3" Grid.Column="3" Text="UDP port" VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Row="3" Grid.Column="4" Value="{Binding Port}" Minimum="1024" Maximum="65535" FormatString="0" Width="150" HorizontalAlignment="Left" Margin="0,3" />
+                        <TextBlock Grid.Row="4" Text="Join password" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding JoinPassword}" PasswordChar="●" PlaceholderText="none" Margin="0,3" />
+                        <TextBlock Grid.Row="4" Grid.Column="3" Text="Rcon password" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="4" Grid.Column="4" Text="{Binding RconPassword}" PasswordChar="●" PlaceholderText="none (no remote control)" Margin="0,3" />
+                        <TextBlock Grid.Row="5" Text="Start map" VerticalAlignment="Center" />
+                        <AutoCompleteBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding StartMapChoices}" Text="{Binding StartMap}" FilterMode="Contains" MinimumPrefixLength="0" Margin="0,3" />
+                        <TextBlock Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="2" Classes="muted" FontSize="12" Text="{Binding StartMapNote}" TextWrapping="Wrap" VerticalAlignment="Center" />
                     </Grid>
+                </Expander>
+                <Expander x:Name="sec_nicjk" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding IsNicJK}">
+                    <Expander.Header>
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Text="NicJK" Classes="h2" />
+                            <TextBlock Text="Ledge grab, extended melee, Force powers and more" Classes="muted" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding NicJK}" />
                 </Expander>
                 <Expander x:Name="sec_gamemode" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding GameModeRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Expander.Header>
@@ -159,7 +187,16 @@
                             <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
                         </Grid>
                     </Expander.Header>
-                    <ContentControl Content="{Binding Force}" />
+                    <StackPanel>
+                        <Grid ColumnDefinitions="200,Auto,*" Margin="16,8" IsVisible="{Binding ForceSidesRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <TextBlock Text="Force sides" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding ForceSidesRow.Modules}" SelectedItem="{Binding ForceSidesRow.Selected}" PlaceholderText="Custom" Width="360">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Grid.Column="2" Margin="14,0,0,0" Text="{Binding ForceSidesRow.Description}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </Grid>
+                        <ContentControl Content="{Binding Force}" />
+                    </StackPanel>
                 </Expander>
                 <Expander x:Name="sec_weapons" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding WeaponsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Expander.Header>
@@ -191,10 +228,7 @@
                             <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
                         </Grid>
                     </Expander.Header>
-                    <Panel>
-                        <ContentControl Content="{Binding NicJK}" IsVisible="{Binding IsNicJK}" />
-                        <TextBlock Text="{Binding RulesRow.Values}" Classes="mono muted" FontSize="11" Margin="16,4" TextWrapping="Wrap" IsVisible="{Binding !IsNicJK}" />
-                    </Panel>
+                    <TextBlock Text="{Binding RulesRow.Values}" Classes="mono muted" FontSize="11" Margin="16,4" TextWrapping="Wrap" />
                 </Expander>
                 <Expander x:Name="sec_serverbehaviour" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding ServerRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Expander.Header>

@@ -122,7 +122,7 @@ public class ServerTests
         var states = new List<ServerState>();
         p.StateChanged += states.Add;
         // prints the line the engine prints when a map has loaded, then a quoted argument with spaces, then waits
-        p.Start(Shell, ["/c", "echo ------ Server Initialization ------ & echo Server: mp/ffa1 & echo \"two words\" & ping -n 30 127.0.0.1 >nul"], dir, Path.Combine(dir, "log.txt"));
+        p.Start(Shell, ["/c", "echo ------ Server Initialization ------ & echo Server: mp/ffa1 & echo \"two words\" & powershell.exe -NoProfile -NonInteractive -Command Start-Sleep -Seconds 30"], dir, Path.Combine(dir, "log.txt"));
         for (int i = 0; i < 50 && p.State != ServerState.Running; i++) await Task.Delay(100);
         Assert.Equal(ServerState.Running, p.State);
         Assert.Equal("mp/ffa1", p.CurrentMap);
@@ -161,8 +161,8 @@ public class ServerTests
         string dir = Directory.CreateTempSubdirectory("jasf").FullName;
         using var a = new ServerProcess();
         using var b = new ServerProcess();
-        a.Start(Shell, ["/c", "echo Server: mp/ffa1 & ping -n 30 127.0.0.1 >nul"], dir, null);
-        b.Start(Shell, ["/c", "echo Server: mp/duel1 & ping -n 30 127.0.0.1 >nul"], dir, null);
+        a.Start(Shell, ["/c", "echo Server: mp/ffa1 & powershell.exe -NoProfile -NonInteractive -Command Start-Sleep -Seconds 30"], dir, null);
+        b.Start(Shell, ["/c", "echo Server: mp/duel1 & powershell.exe -NoProfile -NonInteractive -Command Start-Sleep -Seconds 30"], dir, null);
         for (int i = 0; i < 50 && (a.State != ServerState.Running || b.State != ServerState.Running); i++) await Task.Delay(100);
         Assert.Equal("mp/ffa1", a.CurrentMap);
         Assert.Equal("mp/duel1", b.CurrentMap);
@@ -297,7 +297,7 @@ public class ServerTests
         var file = ServerPresetLibrary.Load();
         var (nicjk, cat) = NicJKInstall();
         var basejka = new GameInstallation { RootPath = nicjk.RootPath, DetectedAdapterId = "basejka" };
-        Assert.Equal(3, file.Presets.Count(p => p.RequiresNicJK));
+        Assert.Equal(4, file.Presets.Count(p => p.RequiresNicJK));
         Assert.All(file.Presets, p => Assert.True(ServerPresetLibrary.Fits(p, nicjk)));
         Assert.All(file.Presets.Where(p => p.RequiresNicJK), p => Assert.False(ServerPresetLibrary.Fits(p, basejka)));
         var s = ServerPresetLibrary.Create(file.Presets.First(p => p.Id == "nicjk_jka_jk2_102_ffa"), file, nicjk, cat, Metadata.RuleLibrary.Load(cat));
@@ -306,6 +306,96 @@ public class ServerTests
         Assert.Equal("524275", s.Cvars["g_weaponDisable"]);
         Assert.Null(s.BotListFile);   // the bot list file isn't in this test install
         Assert.NotNull(s.MapCycle);
+    }
+
+    [Fact]
+    public void ExpandedFfaKeepsBaseSaberAndUsesTunedBlock()
+    {
+        var file = ServerPresetLibrary.Load();
+        var (inst, cat) = NicJKInstall();
+        var preset = file.Presets.Single(p => p.Id == "nicjk_basejka_expanded_ffa");
+        var rules = Metadata.RuleLibrary.Load(cat);
+        var server = ServerPresetLibrary.Create(preset, file, inst, cat, rules);
+        Assert.True(server.RequiresNicJK);
+        Assert.Equal(26, server.MapCycle!.Entries.Count);
+        Assert.Equal("ninpib_classic", server.MapCycle.Entries[20].Map);
+        Assert.DoesNotContain(server.MapCycle.Entries, x => x.Map == "vjun3");
+        Assert.All(file.Presets.Where(p => p.RequiresNicJK), p => Assert.Equal("NicJK FFA", p.Rotation));
+        Assert.Equal("524275", server.Cvars["g_weaponDisable"]);
+        Assert.Equal("200", server.Cvars["g_forceRegenTime"]);
+        foreach (var name in new[] { "g_jk2_102sabersystem", "g_jka_jk2_102sabersystem", "g_manualBlock", "g_tweakForce", "g_tweakSaber" })
+            Assert.Equal("0", server.Cvars[name]);
+        foreach (var name in new[] { "g_ledgeGrab", "g_debugMelee", "g_expandedMelee", "g_bossMelee",
+            "g_acrobaticAttacks", "g_spAttacks", "g_forceBothSides", "g_forceCombo", "g_pushPullKnockDown",
+            "g_saberAlwaysBlock", "japp_saberTweaks", "g_lightningBlockEnabled", "g_forceExp", "g_permodelanims" })
+            Assert.Equal("1", server.Cvars[name]);
+        foreach (var name in new[] { "g_spForces", "g_gripOpenSaber", "g_saberNoForceDrain" })
+            Assert.Equal("2", server.Cvars[name]);
+        Assert.Equal("0.95", server.Cvars["japp_saberBlockChanceMin"]);
+        Assert.Equal("0.95", server.Cvars["japp_saberBlockChanceMax"]);
+        Assert.Equal("999.0", server.Cvars["japp_saberBlockStanceParity"]);
+        Assert.Equal("5", server.Cvars["g_lightningBlockCost"]);
+        Assert.Equal("0.7", server.Cvars["g_lightningBlockReduction"]);
+        Assert.DoesNotContain(server.Cvars.Keys, ServerInstance.IsSecret);
+        var plan = ServerConfigBuilder.Plan(server, inst, cat, _ => null);
+        Assert.Empty(plan.Errors);
+        foreach (var (name, value) in preset.Cvars)
+            Assert.Equal(value, plan.Document.EffectiveValues()[name]);
+        var force = rules.Category("force")!;
+        Metadata.RuleLibrary.Apply(server, force, force.Find("neutral")!);
+        var values = ServerConfigBuilder.Plan(server, inst, cat, _ => null).Document.EffectiveValues();
+        var mask = int.Parse(values["g_forcePowerDisable"]);
+        Assert.Equal(values["g_forcePowerDisable"], values["g_forcePowerDisableFFA"]);
+        Assert.Equal(new[] { 1, 2, 3, 4, 14, 15, 16, 17 },
+            Enumerable.Range(0, 18).Where(i => (mask & (1 << i)) == 0).ToArray());
+        Assert.Equal("1", values["g_forceBothSides"]);
+        Metadata.RuleLibrary.Apply(server, force, force.Find("all")!);
+        Assert.Equal("0", server.Cvars["g_forcePowerDisable"]);
+        Assert.Equal("0", server.Cvars["g_forcePowerDisableFFA"]);
+        cat.PresenceByName["g_ledgeGrab"] = Presence.NotInBuild;
+        var older = ServerPresetLibrary.Create(preset, file, inst, cat, rules);
+        Assert.False(older.Cvars.ContainsKey("g_ledgeGrab"));
+    }
+
+    [Fact]
+    public void SwitchingExecutableIsolatesBuildAndCfg()
+    {
+        var (inst, nic) = NicJKInstall();
+        inst.RuntimeCvarListPath = "old-list.txt";
+        string exe = Path.Combine(inst.RootPath, "jampDed.exe");
+        File.WriteAllText(exe, "original server");
+        var other = InstallationDetector.ForExecutable(inst, exe, [inst]);
+        Assert.NotEqual(inst.Id, other.Id);
+        Assert.Equal("nicjk", inst.ModDir);
+        Assert.Null(other.ModDir);
+        Assert.Null(other.RuntimeCvarListPath);
+        Assert.Equal("basejka", other.AdapterId);
+        Assert.Same(other, InstallationDetector.ForExecutable(inst, exe, [inst, other]));
+        var cat = GameCatalog.Build(other);
+        Assert.DoesNotContain(cat.AvailableCvars, x => cat.IsNicJKSetting(x));
+        Assert.Contains(nic.AvailableCvars, x => x.Name == "g_ledgeGrab" && nic.IsNicJKSetting(x) && x.Type == Metadata.CvarType.Bool);
+        var server = new ServerInstance { ConfigFolder = "base" };
+        server.Cvars["g_ledgeGrab"] = "1";
+        server.Cvars["sv_maxRate"] = "25000";
+        File.WriteAllText(ServerConfigBuilder.ConfigPath(server, other), "set g_forceBothSides 1; set custom_user 42\ng_expandedMelee 1\n");
+        var plan = ServerConfigBuilder.Plan(server, other, cat, _ => null);
+        var text = plan.Document.ToString();
+        Assert.DoesNotContain("g_forceBothSides", text);
+        Assert.DoesNotContain("g_expandedMelee", text);
+        Assert.DoesNotContain("g_ledgeGrab", text);
+        Assert.Contains("custom_user", text);
+        Assert.Contains("sv_maxRate", text);
+        Assert.Equal("1", server.Cvars["g_ledgeGrab"]);
+        Assert.DoesNotContain("nicjk", ServerConfigBuilder.LaunchArguments(server, other, null));
+    }
+
+    [Fact]
+    public void MissingNicJkBinaryDoesNotUnlockModSettings()
+    {
+        var (inst, _) = NicJKInstall();
+        InstallationDetector.Detect(inst);
+        Assert.NotEqual(NicJKAdapter.AdapterId, inst.AdapterId);
+        Assert.Throws<FileNotFoundException>(() => InstallationDetector.ForExecutable(inst, inst.DedicatedExe, [inst]));
     }
 
     [Fact]

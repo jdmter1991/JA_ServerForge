@@ -6,7 +6,7 @@
              x:DataType="vm:NicJKConfigViewModel">
     <ScrollViewer>
         <StackPanel Margin="20" Spacing="12">
-            <TextBlock TextWrapping="Wrap" Classes="muted" Text="Every option NicJK adds on top of OpenJK, as found in this build, grouped by area. Saber systems, blocking, Force and weapon rules also have their own sections. Hover an option to see where it comes from in the source." />
+            <TextBlock TextWrapping="Wrap" Classes="muted" Text="Filter by setting or cvar name. Extended melee enables melee grabs automatically. Hover over a setting for its source and default." />
             <c:CvarGroupsView />
         </StackPanel>
     </ScrollViewer>

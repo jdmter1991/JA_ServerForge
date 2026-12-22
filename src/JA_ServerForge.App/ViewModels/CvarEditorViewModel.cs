@@ -127,15 +127,32 @@ public partial class CvarEditorViewModel : ViewModelBase
             if (Kind == EditorKind.Secret) _secretSet?.Invoke(Info.Name, value);
             else if (value == null) _server.Cvars.Remove(Info.Name);
             else _server.Cvars[Info.Name] = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(IsSet));
-            OnPropertyChanged(nameof(BoolValue));
-            OnPropertyChanged(nameof(NumberValue));
-            OnPropertyChanged(nameof(SelectedChoice));
-            OnPropertyChanged(nameof(Display));
-            OnPropertyChanged(nameof(TextValue));
+            if (IsNicJK && Name == "g_expandedMelee" && BoolValue)
+                _server.Cvars["g_debugMelee"] = "1";
+            if (Name == "g_debugMelee" && !BoolValue && _server.Cvars.GetValueOrDefault("g_expandedMelee") == "1")
+                _server.Cvars["g_expandedMelee"] = "0";
+            NotifyValueChanged();
             _changed?.Invoke();
         }
+    }
+
+    // One setting can have editors on multiple sections of the same page.
+    public void SyncValue()
+    {
+        if (Kind == EditorKind.Secret || CurrentRaw() == _value) return;
+        _value = CurrentRaw();
+        NotifyValueChanged();
+    }
+
+    private void NotifyValueChanged()
+    {
+        OnPropertyChanged(nameof(Value));
+        OnPropertyChanged(nameof(IsSet));
+        OnPropertyChanged(nameof(BoolValue));
+        OnPropertyChanged(nameof(NumberValue));
+        OnPropertyChanged(nameof(SelectedChoice));
+        OnPropertyChanged(nameof(Display));
+        OnPropertyChanged(nameof(TextValue));
     }
 
     /// <summary>What the game will use: the value set here, or the default.</summary>

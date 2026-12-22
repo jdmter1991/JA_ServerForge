@@ -86,6 +86,7 @@ public static partial class InstallationDetector
             string n = Path.GetFileName(f).ToLowerInvariant();
             if (n.EndsWith(".bat") || n.EndsWith(".cmd") || n.EndsWith(".dll") || n.EndsWith(".so") || n.EndsWith(".txt")) return false;
             bool ded = n.Contains("ded");
+            if (IsWindows) return ded && n.EndsWith(".exe");
             bool exe = n.EndsWith(".exe") || n.EndsWith(".x86_64") || n.EndsWith(".i386") || n.EndsWith(".x86") || !n.Contains('.');
             return ded && exe;
         }).ToList();
@@ -149,6 +150,23 @@ public static partial class InstallationDetector
         if (ev.GameModulePath != null) inst.DetectionEvidence.Add($"Game module: {ev.GameModulePath}");
         else inst.DetectionEvidence.Add("No game module was found in the base or mod folder (it may be inside a pk3, or the build runs another layout).");
         return (best, results, ev);
+    }
+
+    /// <summary>Keep metadata, mod paths and runtime captures scoped to one executable.</summary>
+    public static GameInstallation ForExecutable(GameInstallation current, string path, IEnumerable<GameInstallation> known)
+    {
+        path = Path.GetFullPath(path);
+        if (!File.Exists(path)) throw new FileNotFoundException("The selected dedicated server is missing.", path);
+        if (OperatingSystem.IsWindows() && !path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Select a dedicated server .exe file.");
+        var comparison = IsWindows ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var folder = Path.GetDirectoryName(path)!;
+        // A standalone binary can use the current GameData folder. A different installation brings its own base.
+        var root = Directory.Exists(Path.Combine(folder, "base")) ? folder : current.RootPath;
+        var saved = known.FirstOrDefault(i => string.Equals(i.DedicatedExe, path, comparison)
+            && string.Equals(i.RootPath, root, comparison));
+        if (saved != null) return saved;
+        return FromFolder(root, path);
     }
 
     /// <summary>Builds an installation from a folder, picking the first dedicated executable and the most likely mod.</summary>

@@ -24,6 +24,13 @@ The program remembers the server you used last (selected or started) and opens o
 settings. Your own setups stay optional: keep them as profiles (for example with **Make a profile from a server
 cfg**) and pick them when you create a server.
 
+## Selecting the dedicated server
+
+Choose **Dedicated server** on the main page or use **Browse** for another executable. The selected
+server remembers that choice. Stop a running server before switching. Each executable has a separate
+game installation entry with its own mod folder and discovery results. Selecting a different engine
+while editing a NicJK-only preset switches to a compatible server and keeps the original preset.
+
 ## Sections
 
 The whole server on one page:
@@ -39,6 +46,7 @@ The whole server on one page:
   | Blocking | Base JKA blocking, Manual Block Button, tuned automatic blocking |
   | Lightning blocking | off (base JKA), on (each blocked hit costs 5 force) |
   | Force powers | Base JKA defaults, all powers, all powers with fast regeneration, ESL Duel force, ESL Team FFA force |
+  | Force sides | One side or light and dark together, on supported NicJK builds |
   | Weapons | Base JKA defaults, sabers only, sabers and melee |
   | Gameplay rules | game defaults, Vanilla Base JKA enforcement, ESL enforcement, JK2 1.02 server rules |
   | Server behaviour | Base JKA defaults, public NicJK server, public NicJK server with rate 25000 |
@@ -46,9 +54,9 @@ The whole server on one page:
   The values come from real server cfgs (each choice names its file). Settings the selected build doesn't have
   are left out. A line whose values were changed in a detailed editor shows *Custom*; picking a choice replaces
   them. **Details** opens the full editor for that line.
-- **Built-in presets** appear in the Server list: NicJK Base JKA FFA, NicJK JK2 1.02 FFA and NicJK jka_jk2_1.02
-  FFA (only when a NicJK installation is found), and ESL Duel, ESL FFA and ESL Team FFA. Each is made once; a
-  deleted preset doesn't come back. A preset's bot list is only used when the file is in the game folders.
+- With NicJK installed, the server list includes **NicJK Base JKA FFA**, **NicJK JK2 1.02 FFA**,
+  **NicJK jka_jk2_1.02 FFA** and **NicJK Base JKA Expanded FFA**. ESL Duel, ESL FFA and ESL Team FFA
+  are also available. ServerForge creates each preset once and uses its bot list if present.
 - NicJK-only choices and sections are hidden when the selected game isn't NicJK.
 - **Add-ons:** a bot list (or no bots) and a map rotation (or none, or **Automatic**: the game cycles through every
   installed map that supports the game mode, g_autoMapCycle). Rotation maps that aren't installed are skipped
@@ -108,7 +116,7 @@ For the selected server:
 | Bot list file | A bot list cfg run after the map loads (`exec`). |
 | Cfg file name / folder | Where the server cfg is written: the mod folder, `base`, or **home** (the server's own home folder, so nothing goes into the game folder). |
 | Own home folder | Runs the server with its own `fs_homepath`. Recommended: archived settings, logs and ban lists stay with this server, and its console can be shown on Windows. |
-| Console commands | Send commands and the stop request over RCON (needs an rcon password). |
+| Console commands | Allow RCON as a fallback when a password is configured. Local access works independently. |
 | Extra command-line arguments | Added to the command line, for example `+set com_hunkmegs 512`. |
 
 **What will run** shows the exact command line and cfg path.
@@ -199,10 +207,17 @@ other Force and weapon settings follow below the bit lists.
 
 ## Server Console
 
-The live console of the selected server, with search, an errors-only filter, follow, clear and save. Commands go
-over RCON when the server has an rcon password. On Linux they can also go to the server's standard input.
+Press **Start** and confirm the configuration preview. After the server reports a running map,
+its console opens just below the top navigation row. Enter commands such as `status` there.
+Click **Dedicated server console** next to **All settings** to collapse it or show it again. The panel follows the selected
+running server, and closes when the server stops. Discovery and
+configuration previews keep the console closed. The local operator has full game-console control
+under the current Windows account. No RCON password is required.
 
-On Windows the dedicated server writes its console into its own window, so the program reads it from the
+**Tools → Server Console** provides search, filtering, follow and save. It tries local input first
+and can fall back to RCON if you have enabled it and supplied the server password.
+
+On Windows the dedicated process runs with a hidden console. ServerForge reads its output from the
 engine's log in the server's own home folder. Leave **Own home folder** on to see it.
 
 ## Profiles and Presets

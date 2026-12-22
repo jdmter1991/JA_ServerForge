@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- NicJK FFA now runs `ninpib_classic` between `mustafar_duel` and `kor2` in slot 21.
+
+- Select a dedicated server from the main setup page. Build-specific options follow the selected game.
+- Show a collapsible local console inside ServerForge after successful startup. The main window keeps
+  its size and position. Tools → Server Console remains available for full-height logs.
+- Add the NicJK section, expose the Force sides selector and update the option list from NicJK afb559084.
+- Add NicJK Base JKA Expanded FFA with tuned blocking, the 26-map rotation and expanded game settings.
+
 - NicJK option list from NicJK 14f7baed0 (campaign bosses, player persistence, the `use` command). The curated
   metadata can now list `internalCvars` - values the game sets for itself, such as a campaign level change's
   `g_campaignSpawnTarget` - which are left out of the option list, and set a cvar's `category`.

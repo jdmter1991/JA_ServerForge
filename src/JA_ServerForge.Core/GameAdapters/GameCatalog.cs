@@ -38,6 +38,18 @@ public sealed class GameCatalog
         var p = PresenceOf(name);
         return c.Tags.Contains("legacy") ? p is Presence.InBuildRuntime or Presence.InBuildBinary : p != Presence.NotInBuild;
     }
+    // The generator tags game-module additions. Also include server/engine settings
+    // absent from the upstream table, without hiding shared cvars such as sv_maxRate.
+    public static bool NicJKOnly(string name) =>
+        PackagedManifests.Load(PackagedManifests.NicJK)?.HasCvar(name) == true &&
+        PackagedManifests.Load(PackagedManifests.OpenJK)?.HasCvar(name) == false;
+
+    public bool IsNicJKSetting(CvarInfo c) => Adapter.Id == NicJKAdapter.AdapterId &&
+        !c.IsReadOnly && IsAvailable(c.Name) &&
+        (c.Tags.Contains("nicjk") || NicJKOnly(c.Name) || c.Name.Equals("g_debugMelee", StringComparison.OrdinalIgnoreCase) ||
+         (PresenceOf(c.Name) == Presence.InBuildRuntime && c.Name.StartsWith("g_", StringComparison.OrdinalIgnoreCase)
+            && PackagedManifests.Load(PackagedManifests.OpenJK)?.HasCvar(c.Name) == false));
+
     public CvarInfo? Find(string name) => Manifest.Find(name);
 
     /// <summary>Cvars the interface should list (hides those the build doesn't have).</summary>

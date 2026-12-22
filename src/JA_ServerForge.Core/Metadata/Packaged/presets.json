@@ -106,7 +106,7 @@
      "Settings": []
     },
     {
-     "Map": "vjun3",
+     "Map": "ninpib_classic",
      "GameType": "0",
      "Settings": []
     },
@@ -582,6 +582,57 @@
    "rotation": "NicJK FFA",
    "mode": "Internet",
    "maxClients": "32"
+  },
+  {
+   "id": "nicjk_basejka_expanded_ffa",
+   "name": "NicJK Base JKA Expanded FFA",
+   "requiresNicJK": true,
+   "source": "Base JKA FFA with NicJK expanded game settings and tuned automatic blocking",
+   "hostname": "NicJK Base JKA Expanded FFA",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "ffa",
+    "saber": "jka",
+    "blocking": "jk2_style_auto",
+    "lightning": "on",
+    "force": "all",
+    "weapons": "sabers_melee",
+    "rules": "basejka_enforce",
+    "server": "nicjk_public",
+    "forcesides": "both"
+   },
+   "bots": "bots_tested.cfg",
+   "rotation": "NicJK FFA",
+   "mode": "Internet",
+   "maxClients": "32",
+   "cvars": {
+    "g_ledgeGrab": "1",
+    "g_debugMelee": "1",
+    "g_expandedMelee": "1",
+    "g_bossMelee": "1",
+    "g_acrobaticAttacks": "1",
+    "g_spAttacks": "1",
+    "g_forceCombo": "1",
+    "g_pushPullKnockDown": "1",
+    "g_ownSkeletons": "1",
+    "g_permodelanims": "1",
+    "g_forceBothSides": "1",
+    "g_forceExp": "1",
+    "g_botSimPing": "1",
+    "g_botsAsPlayers": "1",
+    "g_npcSmart": "1",
+    "g_fixRunWalkAnims": "1",
+    "g_fixWeaponAttackAnim": "1",
+    "g_spForces": "2",
+    "g_gripSpeedScale": "1",
+    "g_gripOpenSaber": "2",
+    "g_saberNoForceDrain": "2",
+    "g_absorbScale": "2",
+    "g_minForceRank": "1",
+    "g_forceExpPerKill": "5",
+    "g_botSimPingMin": "35",
+    "g_botSimPingMax": "110"
+   }
   },
   {
    "id": "esl_duel",

@@ -26,9 +26,10 @@ server's state still comes from status queries.
 
 ## Commands from the console do nothing
 
-Commands go over RCON. Set an rcon password (General Server Settings, Access), save the cfg, and restart the
-server. "Bad rconpassword" means the running server has a different password than the one stored. Restart it
-after changing the password.
+Wait for the server to report a running map. Try `status` in the **Dedicated server console** next to **All settings**.
+Leave **Own home folder** enabled for the Windows log and local startup check. When launching on
+Windows, open ServerForge directly without redirecting its standard streams. If using the optional
+RCON fallback, check the password and restart after changing it.
 
 ## An option I know about isn't listed
 

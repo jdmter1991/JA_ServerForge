@@ -72,11 +72,15 @@ the program refuses to start one whose port another running server, or another p
 
 ## Stopping
 
-**Stop** sends `quit` over RCON when the server has an rcon password and RCON is on, so the server shuts down
-cleanly. Otherwise, or if the server doesn't quit within a few seconds, the process is ended.
+**Stop** requests `quit` through the local console or configured RCON. If the server cannot be
+reached or does not respond within a few seconds, ServerForge ends its process.
 
 ## Passwords
 
 Join, rcon and private passwords are kept in the program's secret store (encrypted on Windows). They are only
 written into the server's cfg file, never into profiles, logs or the program's own state. The console view and
 logs hide them if the server echoes them.
+
+## Neutral Force powers
+
+Choose **Force → Neutral powers only** to keep Jump, Speed, Push, Pull, Sense and the three saber skills. Both light and dark powers stay disabled even with both sides enabled. Select **All powers** to clear both masks. The fourth NicJK preset starts with all powers available.

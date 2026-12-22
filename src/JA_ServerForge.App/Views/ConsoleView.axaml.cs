@@ -16,6 +16,7 @@ public partial class ConsoleView : UserControl
             if (_vm != null) _vm.Appended -= ScrollToEnd;
             _vm = DataContext as ConsoleViewModel;
             if (_vm != null) _vm.Appended += ScrollToEnd;
+            Avalonia.Threading.Dispatcher.UIThread.Post(ScrollToEnd);
         };
     }
 

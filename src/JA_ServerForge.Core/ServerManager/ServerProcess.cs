@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using JA_ServerForge.Configuration;
 
 namespace JA_ServerForge.ServerManager;
@@ -33,6 +32,10 @@ public sealed class ServerProcess : IDisposable
     public int? Bots { get; private set; }
     private CancellationTokenSource? _watch;
     private int? _queryPort;
+    private string? _statusMarker;
+    private bool _awaitingMap;
+    private static readonly System.Text.RegularExpressions.Regex StatusMap = new(
+        @"^(?:\d{4}-\d\d-\d\d \d\d:\d\d:\d\d )?map\s*:\s*([\w./-]+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     public event Action<ConsoleLine>? LineReceived;
     public event Action<ServerState>? StateChanged;
@@ -48,21 +51,31 @@ public sealed class ServerProcess : IDisposable
     /// file is how its output is read. <paramref name="queryPort"/> is polled with "getstatus" to know when the
     /// server is really up and which map it is on.
     /// </summary>
-    public void Start(string exe, IEnumerable<string> args, string workingDirectory, string? logFile, string? consoleLog = null, int? queryPort = null)
+    public void Start(string exe, IEnumerable<string> args, string workingDirectory, string? logFile, string? consoleLog = null, int? queryPort = null, bool interactive = false)
     {
         if (State is ServerState.Starting or ServerState.Running or ServerState.Stopping)
             throw new InvalidOperationException("The server is already running.");
+        // The Windows engine reads real console input events. Redirecting even one
+        // stream replaces its startup handles. Background probes still use pipes.
+        bool native = interactive && OperatingSystem.IsWindows();
         var psi = new ProcessStartInfo
         {
             FileName = exe,
             WorkingDirectory = workingDirectory,
             UseShellExecute = false,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            RedirectStandardInput = !RuntimeInformation.IsOSPlatform(OSPlatform.Windows),
-            CreateNoWindow = true,
+            RedirectStandardOutput = !native,
+            RedirectStandardError = !native,
+            RedirectStandardInput = !OperatingSystem.IsWindows(),
+            CreateNoWindow = !native,
+            WindowStyle = native ? ProcessWindowStyle.Hidden : ProcessWindowStyle.Normal,
         };
         foreach (var a in args) psi.ArgumentList.Add(a);
+        // A fresh local status reply also works when the firewall blocks UDP
+        // queries. Don't mistake initialization lines or a previous log for a map.
+        _awaitingMap = false;
+        _statusMarker = interactive && (!native || consoleLog != null) ? $"jasf_{Guid.NewGuid():N}" : null;
+        if (_statusMarker != null)
+            foreach (var a in new[] { "+echo", _statusMarker, "+status" }) psi.ArgumentList.Add(a);
         lock (_lock) _lines.Clear();
         ExitCode = null; CurrentMap = null; LastError = null; Players = null; Bots = null;
         _queryPort = queryPort;
@@ -76,18 +89,22 @@ public sealed class ServerProcess : IDisposable
         Add($"Starting {Path.GetFileName(exe)} in {workingDirectory}", false);
         try
         {
-            var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
+            var p = new Process { StartInfo = psi };
             p.OutputDataReceived += (_, e) => { if (e.Data != null) OnOutput(e.Data, false); };
             p.ErrorDataReceived += (_, e) => { if (e.Data != null) OnOutput(e.Data, false); };
-            p.Exited += (_, _) => OnExited();
+            p.Exited += (_, _) => { if (_process == p) OnExited(); };
             if (!p.Start()) throw new InvalidOperationException("The process didn't start.");
             _process = p;
             StartedUtc = DateTime.UtcNow;
-            p.BeginOutputReadLine();
-            p.BeginErrorReadLine();
+            if (!native)
+            {
+                p.BeginOutputReadLine();
+                p.BeginErrorReadLine();
+            }
             _watch = new CancellationTokenSource();
             if (consoleLog != null) _ = TailAsync(consoleLog, _watch.Token);
             if (queryPort is int port) _ = PollAsync(port, _watch.Token);
+            p.EnableRaisingEvents = true;
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
         {
@@ -138,7 +155,7 @@ public sealed class ServerProcess : IDisposable
         while (!ct.IsCancellationRequested)
         {
             var st = await ServerQuery.GetStatusAsync("127.0.0.1", port, TimeSpan.FromMilliseconds(800), ct);
-            if (st != null)
+            if (st != null && !string.IsNullOrWhiteSpace(st.Map) && !ct.IsCancellationRequested)
             {
                 if (st.Map != null && !string.Equals(st.Map, CurrentMap, StringComparison.OrdinalIgnoreCase))
                 {
@@ -160,8 +177,17 @@ public sealed class ServerProcess : IDisposable
         bool err = isError || text.Contains("ERROR", StringComparison.OrdinalIgnoreCase) || text.StartsWith("WARNING", StringComparison.OrdinalIgnoreCase);
         // "------ Server Initialization ------" then "Server: <map>" (codemp/server/sv_init.cpp, SV_SpawnServer)
         if (text.StartsWith("Server: ", StringComparison.Ordinal)) CurrentMap = text[8..].Trim();
+        if (State == ServerState.Starting && _statusMarker != null)
+        {
+            if (text.EndsWith(_statusMarker, StringComparison.Ordinal)) _awaitingMap = true;
+            else if (_awaitingMap && StatusMap.Match(text) is { Success: true } match)
+            {
+                CurrentMap = match.Groups[1].Value;
+                SetState(ServerState.Running);
+            }
+        }
         // without a status query port, fall back to the engine's console lines
-        if (State == ServerState.Starting && _queryPort == null && (text.StartsWith("Server: ") || text.Contains("Game Initialization")))
+        if (State == ServerState.Starting && _queryPort == null && _statusMarker == null && (text.StartsWith("Server: ") || text.Contains("Game Initialization")))
             SetState(ServerState.Running);
         if (text.Contains("Couldn't load", StringComparison.OrdinalIgnoreCase) || text.Contains("Can't find map", StringComparison.OrdinalIgnoreCase) || text.Contains("couldn't exec", StringComparison.OrdinalIgnoreCase))
         {
@@ -202,8 +228,16 @@ public sealed class ServerProcess : IDisposable
         StateChanged?.Invoke(s);
     }
 
+    public bool TrySendLocal(string command)
+    {
+        if (_process is not { HasExited: false } p || command.Any(char.IsControl)) return false;
+        if (OperatingSystem.IsWindows())
+            return !p.StartInfo.CreateNoWindow && WindowsServerConsole.Send(p, command);
+        return TrySendStdin(command);
+    }
+
     /// <summary>Sends a console command over stdin (Linux and macOS terminals read it; the Windows console
-    /// reads only from a real console window, so use RCON there).</summary>
+    /// uses input events through TrySendLocal).</summary>
     public bool TrySendStdin(string command)
     {
         if (_process is not { HasExited: false } p || !p.StartInfo.RedirectStandardInput) return false;
@@ -220,7 +254,8 @@ public sealed class ServerProcess : IDisposable
         if (p == null || p.HasExited) { SetState(ServerState.Stopped); return; }
         SetState(ServerState.Stopping);
         bool asked = false;
-        if (quit != null) { try { asked = await quit(); } catch (Exception ex) { Add("Couldn't ask the server to quit: " + ex.Message, true); } }
+        if (!p.StartInfo.CreateNoWindow) asked = TrySendLocal("quit");
+        if (!asked && quit != null) { try { asked = await quit(); } catch (Exception ex) { Add("Couldn't ask the server to quit: " + ex.Message, true); } }
         if (!asked) asked = TrySendStdin("quit");
         if (asked)
         {

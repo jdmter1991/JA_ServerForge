@@ -4,8 +4,8 @@
              xmlns:sm="using:JA_ServerForge.ServerManager"
              x:Class="JA_ServerForge.App.Views.ConsoleView"
              x:DataType="vm:ConsoleViewModel">
-    <DockPanel Margin="20">
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,220,Auto,Auto,Auto,Auto" Margin="0,0,0,8">
+    <DockPanel Margin="12,4,12,8">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,200,Auto,Auto,Auto,Auto" Margin="0,0,0,8">
             <TextBlock Text="{Binding Header}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <TextBox Grid.Column="1" Text="{Binding Search}" PlaceholderText="Search the console" />
             <CheckBox Grid.Column="2" Content="Errors only" IsChecked="{Binding ErrorsOnly}" Margin="8,0" />
@@ -14,7 +14,7 @@
             <Button Grid.Column="5" Content="Save log..." Command="{Binding SaveLogCommand}" />
         </Grid>
         <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
-            <TextBox Text="{Binding Command}" PlaceholderText="Command (sent over RCON; for example: status, map mp/ffa3, addbot Kyle)" KeyDown="OnCommandKeyDown" Classes="mono" />
+            <TextBox Text="{Binding Command}" PlaceholderText="Server command (status, map mp/ffa3, addbot Kyle)" KeyDown="OnCommandKeyDown" Classes="mono" />
             <Button Grid.Column="1" Content="Send" Command="{Binding SendCommand}" Classes="primary" Margin="8,0,0,0" />
         </Grid>
         <Border Background="{DynamicResource SfCode}" CornerRadius="6" Padding="6">

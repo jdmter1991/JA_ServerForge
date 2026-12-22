@@ -136,6 +136,7 @@ public sealed class ServerActions(AppServices services)
         if (services.State.LastServerId != s.Id) { services.State.LastServerId = s.Id; services.Save(); }
         var proc = services.ProcessFor(s);
         if (proc.State is ServerState.Running or ServerState.Starting) return true;
+        if (proc.State == ServerState.Stopping) return false;
         if (!PortChecker.IsValidPort(s.Port)) { await dialogs.MessageAsync("Port", $"Port {s.Port} isn't usable. Pick one from 1024 to 65535."); return false; }
         var clash = services.State.Servers.FirstOrDefault(o => o != s && o.Port == s.Port && services.Processes.TryGetValue(o.Id, out var p) && p.State is ServerState.Running or ServerState.Starting);
         if (clash != null) { await dialogs.MessageAsync("Port in use", $"Server \"{clash.Name}\" already uses port {s.Port}."); return false; }
@@ -148,7 +149,7 @@ public sealed class ServerActions(AppServices services)
         proc.Redactions.Clear();
         foreach (var name in ServerInstance.SecretNames) if (services.Secret(s, name) is { Length: > 0 } v) proc.Redactions.Add(v);
         proc.Start(inst.DedicatedExe, args, Path.GetDirectoryName(inst.DedicatedExe)!, services.Storage.InstanceLog(s),
-            home != null ? ServerConfigBuilder.ConsoleLogPath(inst, home) : null, s.Port);
+            home != null ? ServerConfigBuilder.ConsoleLogPath(inst, home) : null, s.Port, interactive: true);
         if (home == null) services.Log($"\"{s.Name}\" has no own home folder, so on Windows its console text can't be shown here; its state comes from status queries.");
         services.Log($"Starting \"{s.Name}\": {ServerConfigBuilder.DisplayCommandLine(Path.GetFileName(inst.DedicatedExe), args)}");
         if (s.Mode == HostingMode.Internet)

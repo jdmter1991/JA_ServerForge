@@ -58,6 +58,14 @@ public static class ServerConfigBuilder
             values.Remove(name);
         foreach (var name in ServerInstance.SecretNames)
             if (secret(name) is string v) values[name] = v;
+        if (catalog.Adapter.Id is BaseJKAAdapter.AdapterId or OpenJKAdapter.AdapterId or GenericAdapter.AdapterId)
+        {
+            // Keep the profile intact for switching back. Suppress stale assignments in a reused cfg too.
+            bool Excluded(string name) => GameCatalog.NicJKOnly(name) && !catalog.IsAvailable(name);
+            foreach (var name in values.Keys.Where(Excluded).ToList()) values.Remove(name);
+            foreach (var a in doc.Assignments(Excluded).Where(a => Excluded(a.name)).ToList())
+                doc.RemoveStatement(a.statement);
+        }
         // the game's own map cycle runs only when there is no rotation of ours
         bool hasRotation = s.MapCycle is { Entries.Count: > 0 };
         if (catalog.IsAvailable("g_autoMapCycle")) values["g_autoMapCycle"] = s.AutoMapCycle && !hasRotation ? "1" : "0";
@@ -159,8 +167,13 @@ public static class ServerConfigBuilder
     public static List<string> LaunchArguments(ServerInstance s, GameInstallation inst, string? isolatedHome)
     {
         var args = new List<string> { "+set", "dedicated", ((int)s.Mode).ToString(), "+set", "net_port", s.Port.ToString() };
+        if (Path.GetDirectoryName(inst.DedicatedExe) is { Length: > 0 } dir && inst.RootPath.Length > 0 &&
+            !string.Equals(Path.GetFullPath(dir), Path.GetFullPath(inst.RootPath), OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
+            args.AddRange(["+set", "fs_basepath", inst.RootPath]);
         // with its own home folder the server also writes its console to qconsole.log there ("logfile 2"
         // flushes every line), which is how JA_ServerForge reads the console of a Windows dedicated server
+        if (isolatedHome != null && inst.AdapterId == NicJKAdapter.AdapterId)
+            args.AddRange(["+set", "fs_portable", "0"]);
         if (isolatedHome != null) { args.AddRange(["+set", "fs_homepath", isolatedHome, "+set", "logfile", "2"]); }
         if (!string.IsNullOrEmpty(inst.ModDir) && !inst.ModDir.Equals(inst.BaseDir, StringComparison.OrdinalIgnoreCase))
             args.AddRange(["+set", "fs_game", inst.ModDir]);

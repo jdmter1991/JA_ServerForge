@@ -86,9 +86,14 @@ public partial class MainViewModel : ViewModelBase
         Nav.Add(new NavItem(Setup));
         foreach (var p in sections) Nav.Add(new NavItem(p));
         foreach (var p in tools) { var n = new NavItem(p); Nav.Add(n); Tools.Add(n); }
-        ReloadServers();
         _currentServer = services.CurrentServer;
+        ReloadServers();
+        Setup.Refresh();
         services.ActivityAdded += l => StatusText = l;
+        services.ServerStateChanged += (server, state) =>
+        {
+            if (server == CurrentServer) Setup.UpdateConsole();
+        };
         SelectedNav = Nav[0];
     }
 
@@ -118,6 +123,7 @@ public partial class MainViewModel : ViewModelBase
     partial void OnCurrentServerChanged(ServerInstance? value)
     {
         Services.CurrentServer = value;
+        Setup.UpdateConsole();
         UpdateNavVisibility();
         if (IsToolOpen) RefreshPage();
         Setup.Refresh();

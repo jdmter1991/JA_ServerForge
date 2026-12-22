@@ -50,7 +50,7 @@ public sealed class ServerInstance
     public bool UseRcon { get; set; } = true;
 
     /// <summary>Cvars whose values are secrets: kept in the secret store, never in profiles or logs.</summary>
-    public static readonly string[] SecretNames = ["rconpassword", "g_password", "sv_privatePassword", "g_adminPassword", "rconPassword"];
+    public static readonly string[] SecretNames = ["rconpassword", "g_password", "sv_privatePassword", "g_adminPassword", "g_fullAdminPass", "g_juniorAdminPass"];
     public static bool IsSecret(string cvar) => SecretNames.Contains(cvar, StringComparer.OrdinalIgnoreCase) || cvar.Contains("password", StringComparison.OrdinalIgnoreCase);
 
     public string EffectiveConfigFileName => string.IsNullOrWhiteSpace(ConfigFileName) ? $"jasf_{SafeFilePart(Name)}_{Id[..6]}.cfg" : ConfigFileName;

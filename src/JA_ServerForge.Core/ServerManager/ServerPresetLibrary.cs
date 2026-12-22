@@ -17,6 +17,8 @@ public sealed class ServerPresetDef
     public string Mode { get; set; } = "Lan";
     public string? MaxClients { get; set; }
     public Dictionary<string, string> Rules { get; set; } = [];
+    /// <summary>Individual build-supported overrides applied after the base rule choices.</summary>
+    public Dictionary<string, string> Cvars { get; set; } = [];
     public string? Bots { get; set; }
     public string? Rotation { get; set; }
 }
@@ -59,6 +61,9 @@ public static class ServerPresetLibrary
         if (p.MaxClients != null) s.Cvars["sv_maxclients"] = p.MaxClients;
         foreach (var (category, module) in p.Rules)
             if (rules.Category(category) is { } c && c.Find(module) is { } mod) RuleLibrary.Apply(s, c, mod);
+        foreach (var (name, value) in p.Cvars)
+            if (catalog.IsAvailable(name) && catalog.Find(name) is { IsReadOnly: false } && !ServerInstance.IsSecret(name))
+                s.Cvars[name] = value;
         if (p.Bots != null && inst.SearchFolders.Any(f => File.Exists(Path.Combine(f, p.Bots)))) s.BotListFile = p.Bots;
         else s.BotListFile = null;
         if (p.Rotation != null && file.Rotations.FirstOrDefault(r => r.Name == p.Rotation) is { } rot)

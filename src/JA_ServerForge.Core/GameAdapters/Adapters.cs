@@ -43,6 +43,9 @@ public sealed class NicJKAdapter : IGameAdapter
     {
         var e = new List<string>();
         double score = 0;
+        if (ev.ExeStrings.Count == 0 || !(ev.AnyContains("NicJK") ||
+            ev.HasCvarString("g_jka_jk2_102sabersystem") || ev.HasCvarString("g_forceBothSides")))
+            return new DetectionResult(Id, 0, e);
         if (ev.ExeName.StartsWith("nicjk", StringComparison.OrdinalIgnoreCase)) { score += 0.4; e.Add($"The executable is named {ev.ExeName}."); }
         if (ev.AnyContains("NicJK")) { score += 0.3; e.Add("The binaries contain the text \"NicJK\"."); }
         if (string.Equals(inst.ModDir, "nicjk", StringComparison.OrdinalIgnoreCase)) { score += 0.1; e.Add("The mod folder is \"nicjk\"."); }

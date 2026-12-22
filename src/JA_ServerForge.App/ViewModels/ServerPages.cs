@@ -81,7 +81,17 @@ public partial class DashboardViewModel : PageViewModel
         if (value != null && _main.CurrentServer != value.Server) _main.CurrentServer = value.Server;
     }
 
-    [RelayCommand] private async Task Start(ServerRowViewModel? row) { if ((row ?? Selected) is { } r) { await _actions.StartAsync(r.Server, Dialogs); r.Tick(); } }
+    [RelayCommand]
+    private async Task Start(ServerRowViewModel? row)
+    {
+        if ((row ?? Selected) is not { } target) return;
+        if (await _actions.StartAsync(target.Server, Dialogs))
+        {
+            _main.CurrentServer = target.Server;
+            _main.JumpTo("server");
+        }
+        target.Tick();
+    }
     [RelayCommand] private async Task Stop(ServerRowViewModel? row) { if ((row ?? Selected) is { } r) { await _actions.StopAsync(r.Server); r.Tick(); } }
     [RelayCommand] private async Task Restart(ServerRowViewModel? row) { if ((row ?? Selected) is { } r) { await _actions.RestartAsync(r.Server, Dialogs); r.Tick(); } }
     [RelayCommand] private void OpenFolder(ServerRowViewModel? row) { if ((row ?? Selected)?.Installation is { } i) AppServices.OpenFolder(i.ModPath ?? i.BasePath); }

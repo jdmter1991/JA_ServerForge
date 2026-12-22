@@ -26,7 +26,8 @@ Point it at a Jedi Academy installation, set the server up in its windows, save,
   - **Saber Combat:** pick the saber system. JKA, the direct JK2 1.02 port and jka_jk2_1.02 are listed
     separately, from the build's own list.
   - **Manual Blocking:** the Manual Block Button and block tuning.
-  - **NicJK Configuration:** every NicJK-only option.
+  - **NicJK** groups the installed build's custom options, starting with movement, melee and Force powers.
+  - **NicJK Base JKA Expanded FFA** combines Base JKA sabers, expanded moves and tuned automatic blocking.
 - **Force and weapon rules**: checkbox lists for `g_forcePowerDisable`, `g_weaponDisable` and similar
   settings. The bit positions come from the game's own enums.
 - **Bot Manager**:
@@ -39,7 +40,8 @@ Point it at a Jedi Academy installation, set the server up in its windows, save,
 - **Servers**:
   - Run several servers at once, each with its own port, cfg, bot list, rotation, own home folder and log.
   - Start, stop and restart them, and see when each one is really up and which map it runs.
-  - Live console, with commands sent over RCON.
+  - Select the dedicated executable on the setup screen. Start opens a local console inside ServerForge
+    once the server is running. Local commands work without an RCON password or Windows elevation.
 - **Safe config files**:
   - Every save shows a preview of what changes.
   - The old file is backed up first.

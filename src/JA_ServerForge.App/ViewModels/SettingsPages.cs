@@ -129,14 +129,25 @@ public partial class NicJKConfigViewModel(AppServices services) : CvarPageViewMo
 {
     public override string Title => "NicJK Configuration";
     public override string Glyph => "✦";
-    public override bool IsAvailable => Catalog?.Manifest.Cvars.Any(c => c.Tags.Contains("nicjk")) ?? false;
+    public override bool IsAvailable => Catalog is { } cat && cat.Manifest.Cvars.Any(cat.IsNicJKSetting);
     public override string? UnavailableReason => "The selected server's game isn't NicJK, or its NicJK build couldn't be identified.";
 
-    protected override IEnumerable<(string group, IEnumerable<CvarInfo> cvars)> Select(GameCatalog cat) =>
-        cat.Manifest.Cvars.Where(c => c.Tags.Contains("nicjk") && !c.IsReadOnly)
-            .GroupBy(c => c.Category)
-            .OrderBy(g => Array.IndexOf(Categorizer.Order, g.Key))
-            .Select(g => (g.Key, (IEnumerable<CvarInfo>)g.OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase)));
+    private static readonly string[] Moves =
+    [
+        "g_ledgeGrab", "g_debugMelee", "g_expandedMelee", "g_forceBothSides", "g_bossMelee",
+        "g_acrobaticAttacks", "g_spAttacks", "g_spForces", "g_forceCombo", "g_gripOpenSaber",
+        "g_saberNoForceDrain", "g_pushPullKnockDown", "g_gripSpeedScale", "g_absorbScale", "g_ownSkeletons", "g_permodelanims"
+    ];
+
+    protected override IEnumerable<(string group, IEnumerable<CvarInfo> cvars)> Select(GameCatalog cat)
+    {
+        var settings = cat.Manifest.Cvars.Where(cat.IsNicJKSetting).ToList();
+        yield return ("Movement, melee and Force powers", settings.Where(c => Moves.Contains(c.Name))
+            .OrderBy(c => Array.IndexOf(Moves, c.Name)));
+        foreach (var group in settings.Where(c => !Moves.Contains(c.Name)).GroupBy(c => c.Category)
+                     .OrderBy(g => Array.IndexOf(Categorizer.Order, g.Key)))
+            yield return (group.Key, group.OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase));
+    }
 }
 
 /// <summary>Saber combat: pick the saber system (from the build's verified list) and tune saber settings.</summary>

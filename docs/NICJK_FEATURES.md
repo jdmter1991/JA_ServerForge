@@ -44,6 +44,22 @@ Blocking is separate from the saber system. The page shows each blocking mode th
     blocking.
   - jka_jk2_1.02 overrides most of them while it is on.
 
+## NicJK Base JKA Expanded FFA
+
+Choose this fourth NicJK preset from the Server list. It keeps Base JKA sabers, standard Force regeneration,
+sabers and melee, 32 slots, Internet hosting, `bots_tested.cfg` when installed and the 26-map NicJK FFA rotation.
+Both JK2 saber switches and manual blocking are off.
+
+- Automatic blocking uses `g_saberAlwaysBlock 1` and `japp_saberTweaks 1`. Minimum and maximum chance
+  are 0.95, scale is 1.0 and stance parity is 999.0. Lightning blocking uses cost 5 and reduction 0.7.
+- The expanded game options enable ledge grabbing, acrobatics, extended grabs, boss melee, single-player
+  attacks and Force powers, Force combos, Grip disarm, full Grip movement, free specials and katas,
+  Push and Pull on downed players and double Absorb.
+- Light and dark powers can be ranked together. Force experience starts at rank 1 with 5 base points
+  per kill. Custom skeletons, per-model animations, smart NPCs and animation fixes are enabled.
+- Simulated bot pings use 35–110 ms. The server browser counts bots as players. Turn these features
+  off in the NicJK section if you want the browser to report only human players.
+
 ## NicJK Configuration
 
 Every option the NicJK source has and upstream OpenJK doesn't, grouped by area. A setting's tooltip shows:
