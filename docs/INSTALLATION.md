@@ -28,10 +28,9 @@ unzip JA_ServerForge-<version>-linux-x64.zip
 
 ## Where JA_ServerForge keeps its data
 
-| System | Folder |
-|---|---|
-| Windows | `%APPDATA%\JA_ServerForge` |
-| Linux | `$XDG_CONFIG_HOME/JA_ServerForge` (usually `~/.config/JA_ServerForge`) |
+The default is the writable `Data` folder beside the executable. Copy the whole JA_ServerForge folder to move it. If the game path changes, select its installation again. Windows passwords remain tied to your user account.
+
+When upgrading, close the program and copy your existing data from `%APPDATA%\JA_ServerForge` or `~/.config/JA_ServerForge` into an empty `Data` folder. Existing profiles keep their saved folder choices. New servers use **Own home folder** and **Cfg folder → home**.
 
 To keep the data somewhere else, for example on a USB stick, set the environment variable `JA_SERVERFORGE_HOME`
 to a folder before starting the program.

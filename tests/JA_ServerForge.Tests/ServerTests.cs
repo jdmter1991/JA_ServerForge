@@ -287,6 +287,7 @@ public class ServerTests
         var openjk = new GameCatalog { Adapter = new OpenJKAdapter(), Manifest = new OpenJKAdapter().LoadManifest() };
         var lib = Metadata.RuleLibrary.Load(openjk);
         Assert.DoesNotContain(lib.Categories, c => c.Id is "saber" or "blocking" or "lightning");
+        Assert.Null(lib.Category("rules")?.Find("nicjk_extended"));
         Assert.All(lib.Categories.SelectMany(c => c.Modules).SelectMany(m => m.Set), a => Assert.True(openjk.IsAvailable(a.Name)));
         Assert.Contains(lib.Categories, c => c.Id == "gamemode");
     }
@@ -316,6 +317,27 @@ public class ServerTests
         var preset = file.Presets.Single(p => p.Id == "nicjk_basejka_expanded_ffa");
         var rules = Metadata.RuleLibrary.Load(cat);
         var server = ServerPresetLibrary.Create(preset, file, inst, cat, rules);
+        var gameplay = rules.Category("rules")!;
+        var extended = gameplay.Find("nicjk_extended")!;
+        Assert.Equal("NicJK extended rules", extended.Title);
+        Assert.Equal(extended.Id, server.Rules["rules"]);
+        server.Rules["rules"] = "basejka_enforce"; // Existing installations
+        Assert.Same(extended, Metadata.RuleLibrary.Matching(server, gameplay));
+        var target = new ServerInstance { BotListFile = "bots_mixed.cfg" };
+        target.Cvars["g_forceBothSides"] = "0";
+        target.Cvars["g_permodelanims"] = "0";
+        target.Cvars["g_forcePowerDisable"] = "16353";
+        Metadata.RuleLibrary.Apply(target, gameplay, extended);
+        foreach (var (name, value) in preset.Cvars)
+            if (name is not ("g_forceBothSides" or "g_permodelanims"))
+                Assert.Equal(value, target.Cvars[name]);
+        Assert.Equal("0", target.Cvars["g_forceBothSides"]);
+        Assert.Equal("0", target.Cvars["g_permodelanims"]);
+        Assert.Equal("16353", target.Cvars["g_forcePowerDisable"]);
+        Assert.Equal("bots_mixed.cfg", target.BotListFile);
+        Metadata.RuleLibrary.Apply(target, gameplay, gameplay.Find("basejka_enforce")!);
+        Assert.False(target.Cvars.ContainsKey("g_ledgeGrab"));
+        Assert.Equal("0", target.Cvars["g_fixWeaponAttackAnim"]);
         Assert.True(server.RequiresNicJK);
         Assert.Equal(26, server.MapCycle!.Entries.Count);
         Assert.Equal("ninpib_classic", server.MapCycle.Entries[20].Map);

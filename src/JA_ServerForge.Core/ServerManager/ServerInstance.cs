@@ -24,7 +24,7 @@ public sealed class ServerInstance
     public string ConfigFileName { get; set; } = "";
     /// <summary>"mod" (the mod folder), "base", or "home" (this server's own fs_homepath, so nothing is written
     /// into the game folder). The game finds the file in any of them.</summary>
-    public string ConfigFolder { get; set; } = "mod";
+    public string ConfigFolder { get; set; } = "home";
     /// <summary>Run the server with its own fs_homepath under the program's data folder. Archived cvars,
     /// logs and ban lists then stay with this server and can't leak into another one.</summary>
     public bool IsolatedHome { get; set; } = true;

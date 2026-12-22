@@ -85,3 +85,7 @@ existing cfg** reads one into a server:
 - its settings;
 - its `set mN "map ...; set nextmap vstr ..."` rotation;
 - its `exec bots_*.cfg` line.
+
+## NicJK extended rules
+
+Choose **Gameplay rules → NicJK extended rules** for the gameplay settings from NicJK Base JKA Expanded FFA, including ledge grab, expanded melee, Force progression and bot settings. The Force, saber, blocking, lightning and server menus keep their own selections. Bot lists and map rotations stay unchanged.

@@ -597,7 +597,7 @@
     "lightning": "on",
     "force": "all",
     "weapons": "sabers_melee",
-    "rules": "basejka_enforce",
+    "rules": "nicjk_extended",
     "server": "nicjk_public",
     "forcesides": "both"
    },

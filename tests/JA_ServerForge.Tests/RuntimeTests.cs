@@ -37,6 +37,19 @@ public class RuntimeTests
     }
 
     [Fact]
+    public void Portable_servers_default_to_isolated_configs()
+    {
+        Assert.Equal(Environment.GetEnvironmentVariable("JA_SERVERFORGE_HOME") is { Length: > 0 } env
+            ? env : Path.Combine(AppContext.BaseDirectory, "Data"), Profiles.AppStorage.DefaultRoot());
+        var server = ServerPresets.Vanilla(null, null);
+        Assert.True(server.IsolatedHome);
+        Assert.Equal("home", server.ConfigFolder);
+        Assert.Equal("home", new ServerInstance().ConfigFolder);
+        Assert.Equal(Path.Combine("portable", "base", server.EffectiveConfigFileName),
+            ServerConfigBuilder.ConfigPath(server, new GameInstallation(), "portable"));
+    }
+
+    [Fact]
     public void Cfg_can_live_in_the_servers_own_home()
     {
         var inst = new GameInstallation { RootPath = Path.GetTempPath(), ModDir = "nicjk" };

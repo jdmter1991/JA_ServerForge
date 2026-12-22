@@ -50,7 +50,7 @@ public sealed class ServerProfile
 
 /// <summary>
 /// The program's own data folder (settings, servers, profiles, bot lists, backups, logs), separate from the game.
-/// Windows: %APPDATA%\JA_ServerForge. Linux/macOS: $XDG_CONFIG_HOME/JA_ServerForge or ~/.config/JA_ServerForge.
+/// Portable Data folder beside the executable unless JA_SERVERFORGE_HOME overrides it.
 /// </summary>
 public sealed class AppStorage
 {
@@ -78,10 +78,7 @@ public sealed class AppStorage
     public static string DefaultRoot()
     {
         if (Environment.GetEnvironmentVariable("JA_SERVERFORGE_HOME") is { Length: > 0 } env) return env;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "JA_ServerForge");
-        string xdg = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config");
-        return Path.Combine(xdg, "JA_ServerForge");
+        return Path.Combine(AppContext.BaseDirectory, "Data");
     }
 
     public string InstanceHome(ServerInstance s) => Path.Combine(InstancesDir, s.Id, "home");

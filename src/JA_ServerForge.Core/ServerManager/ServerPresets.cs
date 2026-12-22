@@ -31,7 +31,7 @@ public static class ServerPresets
             InstallationId = inst?.Id ?? "",
             Mode = HostingMode.Lan,
             StartMap = "mp/ffa1",
-            ConfigFolder = inst?.ModDir != null ? "mod" : "base",
+            ConfigFolder = "home",
             ProfileName = VanillaName,
         };
         var baseManifest = PackagedManifests.Load(PackagedManifests.OpenJK);

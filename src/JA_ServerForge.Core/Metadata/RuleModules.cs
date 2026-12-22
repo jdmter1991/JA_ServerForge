@@ -128,6 +128,23 @@ public sealed class RuleLibrary
                     cat.Modules.Add(m);
                     if (vanilla) vanillaIds.Add(m);
                 }
+                // Share the fourth preset's gameplay settings without taking over other selectors.
+                if (cat.Id == "rules" && catalog?.Adapter.Id == NicJKAdapter.AdapterId &&
+                    cat.Find("basejka_enforce") is { } baseline && cat.Find("nicjk_extended") == null)
+                {
+                    var preset = ServerPresetLibrary.Load().Presets.Single(p => p.Id == "nicjk_basejka_expanded_ffa");
+                    var values = baseline.Set.ToDictionary(a => a.Name, a => a.Value, StringComparer.OrdinalIgnoreCase);
+                    foreach (var (name, value) in preset.Cvars)
+                        if (name is not ("g_forceBothSides" or "g_permodelanims"))
+                            values[name] = value;
+                    cat.Modules.Insert(cat.Modules.IndexOf(baseline) + 1, new RuleModule
+                    {
+                        Id = "nicjk_extended", Title = "NicJK extended rules",
+                        Description = "Base JKA with ledge grab, expanded melee, Force progression, movement fixes and enhanced bots. Force sides and blocking stay as selected.",
+                        Source = preset.Name,
+                        Set = values.Select(pair => new CvarAssignment { Name = pair.Key, Value = pair.Value }).ToList()
+                    });
+                }
                 foreach (var m in cat.Modules) foreach (var a in m.Set) cat.CvarNames.Add(a.Name);
                 // "vanilla": base JKA's own default for each setting of the category, from the OpenJK source
                 foreach (var m in vanillaIds)

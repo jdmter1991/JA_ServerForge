@@ -64,6 +64,8 @@ public static class ServerPresetLibrary
         foreach (var (name, value) in p.Cvars)
             if (catalog.IsAvailable(name) && catalog.Find(name) is { IsReadOnly: false } && !ServerInstance.IsSecret(name))
                 s.Cvars[name] = value;
+            else
+                s.Cvars.Remove(name); // Runtime detection can supersede an earlier rule catalog.
         if (p.Bots != null && inst.SearchFolders.Any(f => File.Exists(Path.Combine(f, p.Bots)))) s.BotListFile = p.Bots;
         else s.BotListFile = null;
         if (p.Rotation != null && file.Rotations.FirstOrDefault(r => r.Name == p.Rotation) is { } rot)

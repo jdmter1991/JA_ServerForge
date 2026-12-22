@@ -40,7 +40,7 @@ passes arguments directly, never through a shell, so paths with spaces are safe.
 With **Own home folder** on (the default), each server runs with `fs_homepath` set to
 `<data folder>/instances/<id>/home`. In that folder:
 - the engine writes this server's archived settings, its `qconsole.log`, ban lists and similar files;
-- the cfg can be kept, with **Cfg folder: home**, so nothing at all is written into the game folder.
+- new servers use **Cfg folder → home** and write their CFG under the isolated home in the active mod folder or `base`.
 
 The engine still reads maps, models and the rest from the game folder. Only files you put in your normal home
 folder (for example `Documents\My Games\OpenJK`) are not seen by such a server.

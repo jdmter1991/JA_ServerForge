@@ -160,7 +160,7 @@ public partial class ServersViewModel : PageViewModel
     [ObservableProperty] private HostingMode _mode = HostingMode.Lan;
     [ObservableProperty] private decimal _port = 29070;
     [ObservableProperty] private string _configFileName = "";
-    [ObservableProperty] private string _configFolder = "mod";
+    [ObservableProperty] private string _configFolder = "home";
     [ObservableProperty] private bool _isolatedHome = true;
     [ObservableProperty] private string _startMap = "";
     [ObservableProperty] private string _botListFile = "";
@@ -361,7 +361,7 @@ public partial class ServersViewModel : PageViewModel
         s.Port = DashboardViewModel.NextFreePort(Services, 29070);
         s.StartMap = string.IsNullOrWhiteSpace(WizMap) ? null : WizMap;
         if (s.MapCycle?.Entries.FirstOrDefault()?.Map is { } first && !string.Equals(first, s.StartMap, StringComparison.OrdinalIgnoreCase)) s.MapCycle = null;
-        s.ConfigFolder = WizInstallation.ModDir != null ? "mod" : "base";
+        s.ConfigFolder = "home";
         // settings the chosen game doesn't have are dropped, not written
         foreach (var k in s.Cvars.Keys.Where(k => !cat.IsAvailable(k)).ToList()) s.Cvars.Remove(k);
         void Set(string n, string? v) { if (v != null && cat.IsAvailable(n)) s.Cvars[n] = v; }
