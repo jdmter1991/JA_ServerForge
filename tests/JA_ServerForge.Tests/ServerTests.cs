@@ -298,7 +298,7 @@ public class ServerTests
         var file = ServerPresetLibrary.Load();
         var (nicjk, cat) = NicJKInstall();
         var basejka = new GameInstallation { RootPath = nicjk.RootPath, DetectedAdapterId = "basejka" };
-        Assert.Equal(4, file.Presets.Count(p => p.RequiresNicJK));
+        Assert.Equal(7, file.Presets.Count(p => p.RequiresNicJK));
         Assert.All(file.Presets, p => Assert.True(ServerPresetLibrary.Fits(p, nicjk)));
         Assert.All(file.Presets.Where(p => p.RequiresNicJK), p => Assert.False(ServerPresetLibrary.Fits(p, basejka)));
         var s = ServerPresetLibrary.Create(file.Presets.First(p => p.Id == "nicjk_jka_jk2_102_ffa"), file, nicjk, cat, Metadata.RuleLibrary.Load(cat));
@@ -307,6 +307,33 @@ public class ServerTests
         Assert.Equal("524275", s.Cvars["g_weaponDisable"]);
         Assert.Null(s.BotListFile);   // the bot list file isn't in this test install
         Assert.NotNull(s.MapCycle);
+    }
+
+    [Theory]
+    [InlineData("nicjk_rots_ffa", "1", "0", "bots_rots.cfg")]
+    [InlineData("nicjk_rots_swtor_ffa", "1", "1", "bots_rots_swtor.cfg")]
+    [InlineData("nicjk_basejka_expanded_swtor_ffa", "0", "1", "bots_tested.cfg")]
+    public void RotsAndSwtorPresetsSwitchTheirSystems(string id, string rots, string powers, string bots)
+    {
+        var file = ServerPresetLibrary.Load();
+        var (inst, cat) = NicJKInstall();
+        var preset = file.Presets.Single(p => p.Id == id);
+        var server = ServerPresetLibrary.Create(preset, file, inst, cat, Metadata.RuleLibrary.Load(cat));
+        var plan = ServerConfigBuilder.Plan(server, inst, cat, _ => null);
+        Assert.Empty(plan.Errors);
+        var values = plan.Document.EffectiveValues();
+        foreach (var (name, value) in preset.Cvars)
+        {
+            Assert.True(cat.IsAvailable(name), name);   // every option of the preset is one this build has
+            Assert.Equal(value, values[name]);
+        }
+        Assert.Equal(rots, values["g_rotsCombat"]);
+        Assert.Equal(powers, values["g_expandedforcepowers"]);
+        Assert.Equal("0", values["g_jk2_102sabersystem"]);
+        Assert.Equal("0", values["g_jka_jk2_102sabersystem"]);
+        Assert.Equal("0", values["g_manualBlock"]);
+        Assert.Equal(bots, preset.Bots);
+        Assert.NotNull(server.MapCycle);
     }
 
     [Fact]
@@ -342,7 +369,7 @@ public class ServerTests
         Assert.Equal(26, server.MapCycle!.Entries.Count);
         Assert.Equal("ninpib_classic", server.MapCycle.Entries[20].Map);
         Assert.DoesNotContain(server.MapCycle.Entries, x => x.Map == "vjun3");
-        Assert.All(file.Presets.Where(p => p.RequiresNicJK), p => Assert.Equal("NicJK FFA", p.Rotation));
+        Assert.All(file.Presets.Where(p => p.RequiresNicJK), p => Assert.Equal(p.Id.StartsWith("nicjk_rots") ? "NicJK Prequels FFA" : "NicJK FFA", p.Rotation));
         Assert.Equal("524275", server.Cvars["g_weaponDisable"]);
         Assert.Equal("200", server.Cvars["g_forceRegenTime"]);
         foreach (var name in new[] { "g_jk2_102sabersystem", "g_jka_jk2_102sabersystem", "g_manualBlock", "g_tweakForce", "g_tweakSaber" })

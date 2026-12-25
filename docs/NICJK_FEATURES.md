@@ -46,7 +46,7 @@ Blocking is separate from the saber system. The page shows each blocking mode th
 
 ## NicJK Base JKA Expanded FFA
 
-Choose this fourth NicJK preset from the Server list. It keeps Base JKA sabers, standard Force regeneration,
+Choose this NicJK preset from the Server list. It keeps Base JKA sabers, standard Force regeneration,
 sabers and melee, 32 slots, Internet hosting, `bots_tested.cfg` when installed and the 26-map NicJK FFA rotation.
 Both JK2 saber switches and manual blocking are off.
 
@@ -89,3 +89,16 @@ existing cfg** reads one into a server:
 ## NicJK extended rules
 
 Choose **Gameplay rules → NicJK extended rules** for the gameplay settings from NicJK Base JKA Expanded FFA, including ledge grab, expanded melee, Force progression and bot settings. The Force, saber, blocking, lightning and server menus keep their own selections. Bot lists and map rotations stay unchanged.
+
+## Revenge of the Sith and SWTOR Force powers
+
+Three presets switch on what NicJK took from these games:
+
+| Preset | Saber combat | SWTOR Force powers |
+|---|---|---|
+| NicJK Revenge of the Sith FFA | Fighters by the rules of that game | Off |
+| NicJK Revenge of the Sith + SWTOR Force powers FFA | Both: those fighters, and characters with the Base JKA saber | On, for the characters with the Base JKA saber |
+| NicJK Base JKA Expanded + SWTOR Force powers FFA | Base JKA | On |
+
+Fighters under the Revenge of the Sith rules have Force powers of their own and cannot use the SWTOR ones. Their bodies and animations are
+not included: NicJK's `tools/rots` makes them from your own copy of the game. The server cfgs and bot lists are in `server-configs/nicjk`.

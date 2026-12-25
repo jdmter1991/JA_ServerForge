@@ -140,6 +140,39 @@
    "StartIndex": 0
   },
   {
+   "Name": "NicJK Prequels FFA",
+   "Prefix": "p",
+   "Entries": [
+    {
+     "Map": "mustafar_duel",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "sjc_senate",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "mace_tarishorizons",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "ffa_bespin",
+     "GameType": "0",
+     "Settings": []
+    },
+    {
+     "Map": "naboo_theed",
+     "GameType": "0",
+     "Settings": []
+    }
+   ],
+   "End": 0,
+   "StartIndex": 0
+  },
+  {
    "Name": "JK2 1.02 server FFA",
    "Prefix": "m",
    "Entries": [
@@ -632,6 +665,135 @@
     "g_forceExpPerKill": "5",
     "g_botSimPingMin": "35",
     "g_botSimPingMax": "110"
+   }
+  },
+  {
+   "id": "nicjk_rots_ffa",
+   "name": "NicJK Revenge of the Sith FFA",
+   "requiresNicJK": true,
+   "source": "server_nicjk_rots_FFA_bots_rots.cfg: fighters with the rules of \"Revenge of the Sith\"; needs the packs made by NicJK's tools/rots from your own copy of that game",
+   "hostname": "NicJK Unlimited (Revenge of the Sith fighters)",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "ffa",
+    "saber": "jka",
+    "blocking": "vanilla",
+    "lightning": "vanilla",
+    "force": "all",
+    "weapons": "sabers_melee",
+    "rules": "basejka_enforce",
+    "server": "nicjk_public"
+   },
+   "bots": "bots_rots.cfg",
+   "rotation": "NicJK Prequels FFA",
+   "mode": "Internet",
+   "maxClients": "32",
+   "cvars": {
+    "g_permodelanims": "1",
+    "g_ownSkeletons": "1",
+    "g_rootMotion": "1",
+    "g_rotsCombat": "1",
+    "g_rotsRating": "1",
+    "g_rotsDamageToOthers": "5",
+    "g_rotsDamageFromOthers": "0.5",
+    "g_expandedforcepowers": "0"
+   }
+  },
+  {
+   "id": "nicjk_rots_swtor_ffa",
+   "name": "NicJK Revenge of the Sith + SWTOR Force powers FFA",
+   "requiresNicJK": true,
+   "source": "server_nicjk_rots_swtor_FFA_bots_rots_swtor.cfg: Jedi Academy characters on the ROTS animation sets with the SWTOR Force powers, beside fighters under the ROTS rules, who keep their own Force powers",
+   "hostname": "NicJK Unlimited (Revenge of the Sith + SWTOR Force powers)",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "ffa",
+    "saber": "jka",
+    "blocking": "vanilla",
+    "lightning": "vanilla",
+    "force": "all",
+    "weapons": "sabers_melee",
+    "rules": "basejka_enforce",
+    "server": "nicjk_public"
+   },
+   "bots": "bots_rots_swtor.cfg",
+   "rotation": "NicJK Prequels FFA",
+   "mode": "Internet",
+   "maxClients": "32",
+   "cvars": {
+    "g_permodelanims": "1",
+    "g_ownSkeletons": "1",
+    "g_rootMotion": "1",
+    "g_rotsCombat": "1",
+    "g_rotsRating": "1",
+    "g_rotsDamageToOthers": "5",
+    "g_rotsDamageFromOthers": "0.5",
+    "g_expandedforcepowers": "1",
+    "g_expandedforcepowers_mode": "0",
+    "g_expandedforcepowers_profile": "default",
+    "g_expandedforcepowers_bots": "1",
+    "g_expandedforcepowers_npcs": "1",
+    "g_expandedforcepowers_control": "1",
+    "g_expandedforcepowers_alignment": "1"
+   }
+  },
+  {
+   "id": "nicjk_basejka_expanded_swtor_ffa",
+   "name": "NicJK Base JKA Expanded + SWTOR Force powers FFA",
+   "requiresNicJK": true,
+   "source": "server_nicjk_basejka_expanded_swtor_FFA_bots_tested.cfg: NicJK Base JKA Expanded FFA with the SWTOR Force powers",
+   "hostname": "NicJK Base JKA Expanded + SWTOR Force powers FFA",
+   "rules": {
+    "gamemode": "GT_FFA",
+    "limits": "ffa",
+    "saber": "jka",
+    "blocking": "jk2_style_auto",
+    "lightning": "on",
+    "force": "all",
+    "weapons": "sabers_melee",
+    "rules": "nicjk_extended",
+    "server": "nicjk_public",
+    "forcesides": "both"
+   },
+   "bots": "bots_tested.cfg",
+   "rotation": "NicJK FFA",
+   "mode": "Internet",
+   "maxClients": "32",
+   "cvars": {
+    "g_ledgeGrab": "1",
+    "g_debugMelee": "1",
+    "g_expandedMelee": "1",
+    "g_bossMelee": "1",
+    "g_acrobaticAttacks": "1",
+    "g_spAttacks": "1",
+    "g_forceCombo": "1",
+    "g_pushPullKnockDown": "1",
+    "g_ownSkeletons": "1",
+    "g_permodelanims": "1",
+    "g_forceBothSides": "1",
+    "g_forceExp": "1",
+    "g_botSimPing": "1",
+    "g_botsAsPlayers": "1",
+    "g_npcSmart": "1",
+    "g_fixRunWalkAnims": "1",
+    "g_fixWeaponAttackAnim": "1",
+    "g_spForces": "2",
+    "g_gripSpeedScale": "1",
+    "g_gripOpenSaber": "2",
+    "g_saberNoForceDrain": "2",
+    "g_absorbScale": "2",
+    "g_minForceRank": "1",
+    "g_forceExpPerKill": "5",
+    "g_botSimPingMin": "35",
+    "g_botSimPingMax": "110",
+    "g_rotsCombat": "0",
+    "g_expandedforcepowers": "1",
+    "g_expandedforcepowers_mode": "0",
+    "g_expandedforcepowers_profile": "default",
+    "g_expandedforcepowers_bots": "1",
+    "g_expandedforcepowers_npcs": "1",
+    "g_expandedforcepowers_control": "1",
+    "g_expandedforcepowers_alignment": "1"
    }
   },
   {

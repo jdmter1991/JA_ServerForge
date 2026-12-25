@@ -454,6 +454,118 @@
       "displayName": "Light and dark powers together",
       "type": "Bool",
       "category": "Force"
+    },
+    "g_rotsCombat": {
+      "displayName": "Revenge of the Sith fighters",
+      "type": "Bool",
+      "description": "Bodies with the skeleton of that game fight by its rules. Only where the packs made by tools/rots are installed. Off: they are shown as an ordinary character."
+    },
+    "g_rotsRating": {
+      "displayName": "ROTS combat rating",
+      "type": "Bool",
+      "description": "Hits fill the combat rating; who has it full breaks every block for 20 seconds."
+    },
+    "g_rotsDamageToOthers": {
+      "displayName": "ROTS fighters: damage to others",
+      "description": "Their blows against players of the other saber systems are multiplied by this."
+    },
+    "g_rotsDamageFromOthers": {
+      "displayName": "ROTS fighters: damage from others",
+      "description": "Blows of the other saber systems against them are multiplied by this."
+    },
+    "g_rootMotion": {
+      "displayName": "Animations move the player",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Off"
+        },
+        {
+          "value": "1",
+          "label": "As far as the animation goes"
+        },
+        {
+          "value": "2",
+          "label": "As 1, but Jedi Academy's own distance in jump attacks, rolls, lunges and katas"
+        }
+      ]
+    },
+    "g_expandedforcepowers": {
+      "displayName": "Expanded Force powers (SWTOR)",
+      "type": "Bool",
+      "description": "More Force powers beside the game's own, chosen from a wheel. Fighters under the ROTS rules keep their own powers."
+    },
+    "g_expandedforcepowers_mode": {
+      "displayName": "Expanded Force powers: balance",
+      "type": "Enum",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Jedi Academy's balance"
+        },
+        {
+          "value": "1",
+          "label": "Closer to the source"
+        },
+        {
+          "value": "2",
+          "label": "The profile's own values"
+        }
+      ]
+    },
+    "g_expandedforcepowers_profile": {
+      "displayName": "Expanded Force powers: profile",
+      "description": "Which powers are allowed (ext_data/forceabilities/profiles.ability); default allows all."
+    },
+    "g_expandedforcepowers_bots": {
+      "displayName": "Expanded Force powers: bots use them",
+      "type": "Bool"
+    },
+    "g_expandedforcepowers_npcs": {
+      "displayName": "Expanded Force powers: NPCs use them",
+      "type": "Bool"
+    },
+    "g_expandedforcepowers_control": {
+      "displayName": "Expanded Force powers: stuns and roots on players",
+      "type": "Bool",
+      "description": "Off: only NPCs are stunned or rooted."
+    },
+    "g_expandedforcepowers_alignment": {
+      "displayName": "Expanded Force powers: by Force side",
+      "type": "Bool",
+      "description": "Dark powers for the dark side, light ones for the light side."
+    },
+    "g_expandedforcepowers_classrestrictions": {
+      "displayName": "Expanded Force powers: class restrictions",
+      "type": "Bool"
+    },
+    "g_expandedforcepowers_bossabilities": {
+      "displayName": "Expanded Force powers: players may use those of bosses",
+      "type": "Bool"
+    },
+    "g_expandedforcepowers_globalCooldown": {
+      "displayName": "Expanded Force powers: shared pause (ms)"
+    },
+    "g_expandedforcepowers_friendlyfire": {
+      "displayName": "Expanded Force powers: friendly fire",
+      "type": "Bool",
+      "description": "Only together with friendly fire (g_friendlyFire)."
+    },
+    "g_expandedforcepowers_damageScale": {
+      "displayName": "Expanded Force powers: damage scale"
+    },
+    "g_expandedforcepowers_healingScale": {
+      "displayName": "Expanded Force powers: healing scale"
+    },
+    "g_expandedforcepowers_costScale": {
+      "displayName": "Expanded Force powers: cost scale"
+    },
+    "g_expandedforcepowers_cooldownScale": {
+      "displayName": "Expanded Force powers: cooldown scale"
+    },
+    "g_expandedforcepowers_rangeScale": {
+      "displayName": "Expanded Force powers: range scale"
     }
   },
   "internalCvars": [

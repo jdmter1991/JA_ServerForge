@@ -1,0 +1,13 @@
+# NicJK server files
+
+Ready to use without JA_ServerForge as well: copy them into the `base` or `nicjk` folder and start
+`nicjkded.x86_64.exe +set fs_game nicjk +set dedicated 2 +exec <file>`.
+
+| Server | Bots | What it is |
+|---|---|---|
+| `server_nicjk_rots_FFA_bots_rots.cfg` | `bots_rots.cfg` | Fighters by the rules of "Revenge of the Sith" |
+| `server_nicjk_rots_swtor_FFA_bots_rots_swtor.cfg` | `bots_rots_swtor.cfg` | Characters on the ROTS animation sets with the SWTOR Force powers, beside ROTS fighters |
+| `server_nicjk_basejka_expanded_swtor_FFA_bots_tested.cfg` | `bots_tested.cfg` (your own) | NicJK's extended Base JKA rules with the SWTOR Force powers |
+
+The bodies and animations of "Revenge of the Sith" are not included. NicJK's `tools/rots` makes them from your own copy of the game;
+bots whose files are missing do not join. Fighters under the ROTS rules cannot use the SWTOR Force powers.
