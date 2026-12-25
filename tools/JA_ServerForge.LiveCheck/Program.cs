@@ -11,6 +11,7 @@ using JA_ServerForge.ServerManager;
 string work = Path.GetFullPath(args[0]);
 var inst = InstallationDetector.FromFolder(args[1], Path.Combine(args[1], args[3]), args[2]);
 Directory.CreateDirectory(work);
+if (args.Length > 4 && args[4] == "packs") return await PacksCheck.Run(work, inst, args.Length > 5 ? int.Parse(args[5]) : 30, args.Length > 6 ? args[6] : "");
 int fails = 0;
 void Check(bool ok, string what) { Console.WriteLine((ok ? "PASS  " : "FAIL  ") + what); if (!ok) fails++; }
 
