@@ -19,6 +19,8 @@ public sealed class ServerPresetDef
     public Dictionary<string, string> Rules { get; set; } = [];
     /// <summary>Individual build-supported overrides applied after the base rule choices.</summary>
     public Dictionary<string, string> Cvars { get; set; } = [];
+    /// <summary>Packages from other games without which this preset makes no sense (GamePacks).</summary>
+    public List<string> Needs { get; set; } = [];
     public string? Bots { get; set; }
     public string? Rotation { get; set; }
 }

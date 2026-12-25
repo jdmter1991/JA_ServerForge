@@ -34,6 +34,7 @@
                 <Button Content="Dedicated server console" Classes="small" Classes.primary="{Binding ConsoleExpanded}"
                         Command="{Binding ToggleConsoleCommand}" IsEnabled="{Binding DockedConsole, Converter={x:Static ObjectConverters.IsNotNull}}"
                         ToolTip.Tip="Show or hide the running server's console" Margin="0,0,6,0" />
+                <TextBlock Text="{Binding PacksHint}" IsVisible="{Binding !CanStart}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <TextBlock Text="{Binding Status}" Classes="muted" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis" />
             </WrapPanel>
         </Border>
@@ -147,17 +148,18 @@
                     <Expander.Header>
                         <Grid ColumnDefinitions="200,Auto,*,Auto">
                             <TextBlock Text="ROTS saber fighting" Classes="h2" VerticalAlignment="Center" />
-                            <ComboBox Grid.Column="1" ItemsSource="{Binding RotsRow.Modules}" SelectedItem="{Binding RotsRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding RotsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding RotsRow.Modules}" SelectedItem="{Binding RotsRow.Selected}" IsEnabled="{Binding RotsReady}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding RotsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                                 <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
                             </ComboBox>
                             <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding RotsRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding RotsHint}" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding !RotsReady}" />
+                                <TextBlock Text="{Binding RotsRow.Description}" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding RotsReady}" />
                                 <TextBlock Text="{Binding RotsRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
                         </Grid>
                     </Expander.Header>
-                    <ContentControl Content="{Binding Rots}" />
+                    <ContentControl Content="{Binding Rots}" IsEnabled="{Binding RotsReady}" />
                 </Expander>
                 <Expander x:Name="sec_blocking" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding BlockingRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Expander.Header>
@@ -220,17 +222,18 @@
                     <Expander.Header>
                         <Grid ColumnDefinitions="200,Auto,*,Auto">
                             <TextBlock Text="SWTOR Force powers" Classes="h2" VerticalAlignment="Center" />
-                            <ComboBox Grid.Column="1" ItemsSource="{Binding SwtorRow.Modules}" SelectedItem="{Binding SwtorRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding SwtorRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding SwtorRow.Modules}" SelectedItem="{Binding SwtorRow.Selected}" IsEnabled="{Binding SwtorReady}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding SwtorRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                                 <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
                             </ComboBox>
                             <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding SwtorRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding SwtorHint}" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding !SwtorReady}" />
+                                <TextBlock Text="{Binding SwtorRow.Description}" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding SwtorReady}" />
                                 <TextBlock Text="{Binding SwtorRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
                         </Grid>
                     </Expander.Header>
-                    <ContentControl Content="{Binding Swtor}" />
+                    <ContentControl Content="{Binding Swtor}" IsEnabled="{Binding SwtorReady}" />
                 </Expander>
                 <Expander x:Name="sec_weapons" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding WeaponsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Expander.Header>

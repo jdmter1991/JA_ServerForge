@@ -487,4 +487,34 @@ public class ServerTests
         s.MapCycle = null; s.AutoMapCycle = true;
         Assert.Contains("set g_autoMapCycle \"1\"", ServerConfigBuilder.Plan(s, inst, cat, _ => null, maps).Document.ToString());
     }
+
+    [Fact]
+    public void PresetsKnowWhichPacksOfOtherGamesTheyNeed()
+    {
+        string root = Directory.CreateTempSubdirectory("sf_packs").FullName;
+        try
+        {
+            string nicjk = Path.Combine(root, "nicjk"), ja = Path.Combine(root, "base", "ja_ROTS");
+            Directory.CreateDirectory(nicjk); Directory.CreateDirectory(ja);
+            string[] folders = [Path.Combine(root, "base"), nicjk];
+            void Pack(string path, string entry)
+            {
+                using var zip = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Create);
+                zip.CreateEntry(entry);
+            }
+            Pack(Path.Combine(nicjk, "karlach_rots.pk3"), "models/players/karlach_rots/model.glm");   // a character alone is not enough
+            Assert.False(Assets.GamePacks.Has(folders, "rots"));
+            Pack(Path.Combine(ja, "zz_rots_anims.pk3"), "ext_data/rots/rots.dat");
+            Assert.True(Assets.GamePacks.Has(folders, "rots"));
+            Assert.False(Assets.GamePacks.Has(folders, "swtor"));
+            Pack(Path.Combine(nicjk, "zz_swtorfx_all.pk3"), "ext_data/swtorfx.cfg");
+            Assert.True(Assets.GamePacks.Has(folders, "swtor"));
+        }
+        finally { Directory.Delete(root, true); }
+        var file = ServerPresetLibrary.Load();
+        Assert.Equal(["rots", "swtor"], Assets.GamePacks.NeededBy(new ServerInstance { PresetId = "nicjk_rots_swtor_ffa" }, file));
+        Assert.Empty(Assets.GamePacks.NeededBy(new ServerInstance(), file));
+        Assert.All(file.Presets, p => Assert.Equal(p.Rules.GetValueOrDefault("rots") is "on" or "on_norating" || p.Bots?.Contains("rots") == true, p.Needs.Contains("rots")));
+        Assert.Null(Assets.GamePacks.Hint([]));
+    }
 }

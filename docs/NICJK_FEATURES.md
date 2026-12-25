@@ -101,4 +101,6 @@ Three presets switch on what NicJK took from these games:
 | NicJK Base JKA Expanded + SWTOR Force powers FFA | Base JKA | On |
 
 Fighters under the Revenge of the Sith rules have Force powers of their own and cannot use the SWTOR ones. Their bodies and animations are
-not included: NicJK's `tools/rots` makes them from your own copy of the game. The server cfgs and bot lists are in `server-configs/nicjk`.
+not included, and neither are the effects of the SWTOR powers: `NicJK_Pack_Builder.bat` in `nicjk/tools` makes the packs from your own
+copies of the two games. As long as the packs are missing, the two sections, their choices and the presets that need them are grey, as the
+options are in the game. The server cfgs and bot lists are in `server-configs/nicjk`.

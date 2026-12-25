@@ -17,7 +17,7 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="sm:ServerInstance">
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Opacity="{Binding Converter={x:Static vm:Conv.ServerOpacity}}" ToolTip.Tip="{Binding Converter={x:Static vm:Conv.ServerHint}}" />
                                 <TextBlock Classes="muted" FontSize="12"><Run Text="{Binding Mode}" /><Run Text=", port " /><Run Text="{Binding Port}" /></TextBlock>
                             </StackPanel>
                         </DataTemplate>

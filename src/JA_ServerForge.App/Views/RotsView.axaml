@@ -6,7 +6,7 @@
              x:DataType="vm:RotsViewModel">
     <ScrollViewer>
         <StackPanel Margin="20" Spacing="12">
-            <TextBlock TextWrapping="Wrap" Classes="muted" Text="Only characters whose model has the skeleton of that game (the rots_ models) fight by these rules. Everybody else keeps the saber system chosen above. The players and the server need the ROTS packs made with NicJK's tools/rots." />
+            <TextBlock TextWrapping="Wrap" Classes="muted" Text="Only characters whose model has the skeleton of that game (the rots_ models) fight by these rules. Everybody else keeps the saber system chosen above. The players and the server need the ROTS packs, which NicJK_Pack_Builder.bat in nicjk/tools makes from your own copy of the game (Xbox)." />
             <c:CvarGroupsView />
         </StackPanel>
     </ScrollViewer>

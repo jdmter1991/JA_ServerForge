@@ -9,5 +9,6 @@ Ready to use without JA_ServerForge as well: copy them into the `base` or `nicjk
 | `server_nicjk_rots_swtor_FFA_bots_rots_swtor.cfg` | `bots_rots_swtor.cfg` | Characters on the ROTS animation sets with the SWTOR Force powers, beside ROTS fighters |
 | `server_nicjk_basejka_expanded_swtor_FFA_bots_tested.cfg` | `bots_tested.cfg` (your own) | NicJK's extended Base JKA rules with the SWTOR Force powers |
 
-The bodies and animations of "Revenge of the Sith" are not included. NicJK's `tools/rots` makes them from your own copy of the game;
+The bodies and animations of "Revenge of the Sith" and the effects of The Old Republic are not included. `NicJK_Pack_Builder.bat` in
+`nicjk/tools` makes the packs from your own copies of the games;
 bots whose files are missing do not join. Fighters under the ROTS rules cannot use the SWTOR Force powers.

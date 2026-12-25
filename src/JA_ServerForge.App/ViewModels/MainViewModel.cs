@@ -88,6 +88,7 @@ public partial class MainViewModel : ViewModelBase
         Nav.Add(new NavItem(Setup));
         foreach (var p in sections) Nav.Add(new NavItem(p));
         foreach (var p in tools) { var n = new NavItem(p); Nav.Add(n); Tools.Add(n); }
+        Conv.PacksOf = services.MissingPacks;
         _currentServer = services.CurrentServer;
         ReloadServers();
         Setup.Refresh();

@@ -669,6 +669,7 @@
   },
   {
    "id": "nicjk_rots_ffa",
+   "needs": ["rots"],
    "name": "NicJK Revenge of the Sith FFA",
    "requiresNicJK": true,
    "source": "server_nicjk_rots_FFA_bots_rots.cfg: fighters with the rules of \"Revenge of the Sith\"; needs the packs made by NicJK's tools/rots from your own copy of that game",
@@ -703,6 +704,7 @@
   },
   {
    "id": "nicjk_rots_swtor_ffa",
+   "needs": ["rots", "swtor"],
    "name": "NicJK Revenge of the Sith + SWTOR Force powers FFA",
    "requiresNicJK": true,
    "source": "server_nicjk_rots_swtor_FFA_bots_rots_swtor.cfg: Jedi Academy characters on the ROTS animation sets with the SWTOR Force powers, beside fighters under the ROTS rules, who keep their own Force powers",
@@ -743,6 +745,7 @@
   },
   {
    "id": "nicjk_basejka_expanded_swtor_ffa",
+   "needs": ["swtor"],
    "name": "NicJK Base JKA Expanded + SWTOR Force powers FFA",
    "requiresNicJK": true,
    "source": "server_nicjk_basejka_expanded_swtor_FFA_bots_tested.cfg: NicJK Base JKA Expanded FFA with the SWTOR Force powers",

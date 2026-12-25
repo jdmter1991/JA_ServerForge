@@ -204,6 +204,12 @@ public sealed class AppServices
         _evidence.TryRemove(inst.Id, out _);
     }
 
+    private static readonly ServerPresetFile BuiltIn = ServerPresetLibrary.Load();
+
+    /// <summary>Why a server made from a built-in preset can't be used: packages from other games are missing. null = it can.</summary>
+    public string? MissingPacks(ServerInstance s) =>
+        InstallationOf(s) is { } inst ? GamePacks.Hint(GamePacks.Missing(inst, GamePacks.NeededBy(s, BuiltIn))) : null;
+
     public GameFileSystem FileSystem(GameInstallation inst) => new(inst.SearchFolders, inst.AdapterId == NicJKAdapter.AdapterId);
 
     public Task<MapScanner.Result> Maps(GameInstallation inst) =>

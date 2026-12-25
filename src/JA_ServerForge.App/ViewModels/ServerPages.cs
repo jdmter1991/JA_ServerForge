@@ -39,6 +39,9 @@ public partial class ServerRowViewModel(ServerInstance server, AppServices servi
     public string Uptime => Proc is { } p && p.Uptime > TimeSpan.Zero ? $"{(int)p.Uptime.TotalHours:00}:{p.Uptime.Minutes:00}:{p.Uptime.Seconds:00}" : "-";
     public string Map => Proc?.CurrentMap ?? Server.MapCycle?.Entries.FirstOrDefault()?.Map ?? Server.StartMap ?? "-";
     public string? LastError => Proc?.LastError;
+    public string? MissingPacks => services.MissingPacks(Server);
+    public bool CanStart => MissingPacks == null;
+    public double Opacity => CanStart ? 1 : 0.5;
     public bool HasError => !string.IsNullOrEmpty(LastError);
 
     public void Tick()

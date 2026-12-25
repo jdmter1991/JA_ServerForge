@@ -18,7 +18,7 @@
                         <Border Classes="card" Width="420" Margin="0,0,12,12">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Text="{Binding Name}" Classes="h2" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Name}" Classes="h2" TextTrimming="CharacterEllipsis" Opacity="{Binding Opacity}" />
                                     <Border Grid.Column="1" Classes="badge accent" Padding="8,2"><TextBlock Text="{Binding StateText}" FontSize="12" /></Border>
                                 </Grid>
                                 <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
@@ -31,9 +31,10 @@
                                     <TextBlock Grid.Row="6" Text="Process" Classes="muted" /><TextBlock Grid.Row="6" Grid.Column="1"><Run Text="PID " /><Run Text="{Binding Pid}" /><Run Text=", up " /><Run Text="{Binding Uptime}" /></TextBlock>
                                     <TextBlock Grid.Row="7" Text="Profile" Classes="muted" /><TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding Profile}" />
                                 </Grid>
+                                <TextBlock Text="{Binding MissingPacks}" IsVisible="{Binding !CanStart}" TextWrapping="Wrap" FontSize="12" />
                                 <TextBlock Text="{Binding LastError}" IsVisible="{Binding HasError}" Foreground="{DynamicResource SfBad}" TextWrapping="Wrap" FontSize="12" />
                                 <WrapPanel>
-                                    <Button Content="Start" Classes="small primary" Margin="0,0,6,6" IsVisible="{Binding !IsRunning}"
+                                    <Button Content="Start" Classes="small primary" Margin="0,0,6,6" IsVisible="{Binding !IsRunning}" IsEnabled="{Binding CanStart}"
                                             Command="{Binding $parent[ItemsControl].((vm:DashboardViewModel)DataContext).StartCommand}" CommandParameter="{Binding}" />
                                     <Button Content="Stop" Classes="small" Margin="0,0,6,6" IsVisible="{Binding IsRunning}"
                                             Command="{Binding $parent[ItemsControl].((vm:DashboardViewModel)DataContext).StopCommand}" CommandParameter="{Binding}" />

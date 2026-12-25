@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using JA_ServerForge.App.Services;
+using JA_ServerForge.Assets;
 using JA_ServerForge.GameAdapters;
 using JA_ServerForge.MapManager;
 using JA_ServerForge.Metadata;
@@ -158,6 +159,13 @@ public partial class SetupViewModel : PageViewModel
     [ObservableProperty] private RuleRowViewModel? _swtorRow;
     [ObservableProperty] private bool _hasRots;
     [ObservableProperty] private bool _hasSwtor;
+    // the packs that NicJK's nicjk/tools makes from the player's own copies of the two games; without them the sections are grey
+    [ObservableProperty] private bool _rotsReady;
+    [ObservableProperty] private bool _swtorReady;
+    [ObservableProperty] private string? _rotsHint;
+    [ObservableProperty] private string? _swtorHint;
+    [ObservableProperty] private string? _packsHint;
+    [ObservableProperty] private bool _canStart = true;
     [ObservableProperty] private RuleRowViewModel? _blockingRow;
     [ObservableProperty] private RuleRowViewModel? _forceRow;
     [ObservableProperty] private RuleRowViewModel? _forceSidesRow;
@@ -230,6 +238,17 @@ public partial class SetupViewModel : PageViewModel
         _ => null,
     };
 
+    private void RefreshPacks()
+    {
+        var inst = HasServer ? Services.CurrentInstallation : null;
+        RotsHint = HasRots && inst != null ? GamePacks.Hint(GamePacks.Missing(inst, [GamePacks.Rots])) : null;
+        SwtorHint = HasSwtor && inst != null ? GamePacks.Hint(GamePacks.Missing(inst, [GamePacks.Swtor])) : null;
+        RotsReady = RotsHint == null;
+        SwtorReady = SwtorHint == null;
+        PacksHint = Server is { } s ? Services.MissingPacks(s) : null;
+        CanStart = PacksHint == null;
+    }
+
     public override void Refresh()
     {
         _loading = true;
@@ -239,6 +258,7 @@ public partial class SetupViewModel : PageViewModel
         IsNicJK = HasServer && NicJK.IsAvailable;
         HasRots = HasServer && Rots.IsAvailable;
         HasSwtor = HasServer && Swtor.IsAvailable;
+        RefreshPacks();
         Executables.Clear();
         Engine = "";
         if (Services.CurrentInstallation is { } game)

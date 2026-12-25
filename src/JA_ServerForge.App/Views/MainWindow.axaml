@@ -21,7 +21,7 @@
                     <TextBlock Text="Server" Classes="muted" VerticalAlignment="Center" />
                     <ComboBox ItemsSource="{Binding Servers}" SelectedItem="{Binding CurrentServer}" Width="280" PlaceholderText="No servers yet">
                         <ComboBox.ItemTemplate>
-                            <DataTemplate x:DataType="sm:ServerInstance"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                            <DataTemplate x:DataType="sm:ServerInstance"><TextBlock Text="{Binding Name}" Opacity="{Binding Converter={x:Static vm:Conv.ServerOpacity}}" ToolTip.Tip="{Binding Converter={x:Static vm:Conv.ServerHint}}" /></DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Button Content="New" Command="{Binding Setup.NewServerCommand}" />
@@ -31,7 +31,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,2">
                     <Button Content="Save cfg" Command="{Binding Setup.PreviewSaveCommand}" Classes="primary" />
                     <Button Content="Open cfg in Notepad" Command="{Binding Setup.OpenCfgCommand}" />
-                    <Button Content="Start" ToolTip.Tip="Start the server and open its console below" Command="{Binding Setup.StartCommand}" />
+                    <Button Content="Start" ToolTip.Tip="Start the server and open its console below" Command="{Binding Setup.StartCommand}" IsEnabled="{Binding Setup.CanStart}" />
                     <Button Content="Stop" Command="{Binding Setup.StopCommand}" />
                     <TextBlock Text="{Binding Setup.RunState}" Classes="muted" VerticalAlignment="Center" MinWidth="70" />
                     <Button Content="Tools ▾">
