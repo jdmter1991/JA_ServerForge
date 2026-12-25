@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:c="using:JA_ServerForge.App.Controls"
+             x:Class="JA_ServerForge.App.Views.SwtorView"
+             x:DataType="vm:SwtorViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="12">
+            <TextBlock TextWrapping="Wrap" Classes="muted" Text="More Force powers beside the game's own. A change to the balance or the profile counts from the next map. Fighters under the ROTS rules keep their own powers. Their looks and sounds need the SWTOR packs; without them the game's own effects are shown." />
+            <c:CvarGroupsView />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

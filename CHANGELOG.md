@@ -5,6 +5,7 @@
 - Three NicJK presets: Revenge of the Sith FFA (only the fighters of that game), Revenge of the Sith + SWTOR Force
   powers FFA, and Base JKA Expanded + SWTOR Force powers FFA. The matching server cfgs and bot lists are in
   `server-configs/nicjk`. New map rotation "NicJK Prequels FFA".
+- Server Setup has two new sections: **ROTS saber fighting** and **SWTOR Force powers**, each with a drop-down and its own settings.
 - Option list from NicJK with the Revenge of the Sith fighters and the expanded Force powers.
 - NicJK FFA now runs `ninpib_classic` between `mustafar_duel` and `kor2` in slot 21.
 

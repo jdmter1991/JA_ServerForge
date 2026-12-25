@@ -314,7 +314,8 @@ public partial class ForceViewModel(AppServices services) : CvarPageViewModel(se
 
     protected override IEnumerable<(string group, IEnumerable<CvarInfo> cvars)> Select(GameCatalog cat)
     {
-        yield return ($"Other {CategoryName.ToLowerInvariant()} settings", cat.Manifest.Cvars.Where(c => c.Category == CategoryName && c.Type != CvarType.Bitmask && !c.IsReadOnly).OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase));
+        // the ROTS fighters and the SWTOR Force powers have sections of their own
+        yield return ($"Other {CategoryName.ToLowerInvariant()} settings", cat.Manifest.Cvars.Where(c => c.Category == CategoryName && c.Type != CvarType.Bitmask && !c.IsReadOnly && !RotsViewModel.Owns(c) && !SwtorViewModel.Owns(c)).OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase));
     }
 
     protected override void AfterRefresh(GameCatalog cat, ServerInstance s)
@@ -332,4 +333,39 @@ public partial class WeaponsViewModel(AppServices services) : ForceViewModel(ser
     public override string Glyph => "✛";
     protected override string BitmaskKey => "weapons";
     protected override string CategoryName => Categorizer.Weapons;
+}
+
+/// <summary>The saber fighting of "Revenge of the Sith" (NicJK's g_rots* settings).</summary>
+public partial class RotsViewModel(AppServices services) : CvarPageViewModel(services)
+{
+    public static bool Owns(CvarInfo c) => c.Name.StartsWith("g_rots", StringComparison.OrdinalIgnoreCase);
+    public override string Title => "ROTS Saber Fighting";
+    public override string Glyph => "⚔";
+    public override bool IsAvailable => Catalog?.AvailableCvars.Any(Owns) ?? false;
+    public override string? UnavailableReason => "This game's build doesn't have the fighters of Revenge of the Sith.";
+
+    protected override IEnumerable<(string group, IEnumerable<CvarInfo> cvars)> Select(GameCatalog cat)
+    {
+        yield return ("Fighters of Revenge of the Sith", cat.Manifest.Cvars.Where(Owns).OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase));
+    }
+}
+
+/// <summary>The Force powers of The Old Republic (NicJK's g_expandedforcepowers* settings).</summary>
+public partial class SwtorViewModel(AppServices services) : CvarPageViewModel(services)
+{
+    private const string Main = "g_expandedforcepowers";
+    public static bool Owns(CvarInfo c) => c.Name.StartsWith(Main, StringComparison.OrdinalIgnoreCase);
+    public override string Title => "SWTOR Force Powers";
+    public override string Glyph => "✺";
+    public override bool IsAvailable => Catalog?.AvailableCvars.Any(Owns) ?? false;
+    public override string? UnavailableReason => "This game's build doesn't have the SWTOR Force powers.";
+
+    protected override IEnumerable<(string group, IEnumerable<CvarInfo> cvars)> Select(GameCatalog cat)
+    {
+        var all = cat.Manifest.Cvars.Where(Owns).OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        yield return ("Which powers, and who may use them", all.Where(c => !IsStrength(c)));
+        yield return ("Strength, cost and range", all.Where(IsStrength));
+    }
+
+    private static bool IsStrength(CvarInfo c) => c.Name.EndsWith("Scale", StringComparison.OrdinalIgnoreCase) || c.Name.EndsWith("Cooldown", StringComparison.OrdinalIgnoreCase);
 }

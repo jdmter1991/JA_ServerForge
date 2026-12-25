@@ -140,8 +140,10 @@ public partial class SetupViewModel : PageViewModel
     public GeneralSettingsViewModel General { get; }
     public NicJKConfigViewModel NicJK { get; }
     public SaberViewModel Saber { get; }
+    public RotsViewModel Rots { get; }
     public BlockViewModel Block { get; }
     public ForceViewModel Force { get; }
+    public SwtorViewModel Swtor { get; }
     public WeaponsViewModel Weapons { get; }
     public BotManagerViewModel Bots { get; }
     public MapCyclesViewModel MapCycles { get; }
@@ -152,6 +154,10 @@ public partial class SetupViewModel : PageViewModel
     [ObservableProperty] private RuleRowViewModel? _limitsRow;
     [ObservableProperty] private RuleRowViewModel? _lightningRow;
     [ObservableProperty] private RuleRowViewModel? _saberRow;
+    [ObservableProperty] private RuleRowViewModel? _rotsRow;
+    [ObservableProperty] private RuleRowViewModel? _swtorRow;
+    [ObservableProperty] private bool _hasRots;
+    [ObservableProperty] private bool _hasSwtor;
     [ObservableProperty] private RuleRowViewModel? _blockingRow;
     [ObservableProperty] private RuleRowViewModel? _forceRow;
     [ObservableProperty] private RuleRowViewModel? _forceSidesRow;
@@ -170,8 +176,10 @@ public partial class SetupViewModel : PageViewModel
         General = (GeneralSettingsViewModel)list.Single(x => x.GetType() == typeof(GeneralSettingsViewModel));
         NicJK = (NicJKConfigViewModel)list.Single(x => x.GetType() == typeof(NicJKConfigViewModel));
         Saber = (SaberViewModel)list.Single(x => x.GetType() == typeof(SaberViewModel));
+        Rots = (RotsViewModel)list.Single(x => x.GetType() == typeof(RotsViewModel));
         Block = (BlockViewModel)list.Single(x => x.GetType() == typeof(BlockViewModel));
         Force = (ForceViewModel)list.Single(x => x.GetType() == typeof(ForceViewModel));
+        Swtor = (SwtorViewModel)list.Single(x => x.GetType() == typeof(SwtorViewModel));
         Weapons = (WeaponsViewModel)list.Single(x => x.GetType() == typeof(WeaponsViewModel));
         Bots = (BotManagerViewModel)list.Single(x => x.GetType() == typeof(BotManagerViewModel));
         MapCycles = (MapCyclesViewModel)list.Single(x => x.GetType() == typeof(MapCyclesViewModel));
@@ -186,7 +194,7 @@ public partial class SetupViewModel : PageViewModel
                 _reloadQueued = false;
                 if (Server is { } s && Services.CurrentInstallation is { } i)
                     foreach (var r in Rules) if (!r.IsLoading) r.Load(s, n => Services.Catalog(i).Find(n)?.Default);
-                foreach (var page in new CvarPageViewModel[] { General, NicJK, Saber, Force, Weapons, Advanced })
+                foreach (var page in new CvarPageViewModel[] { General, NicJK, Saber, Rots, Force, Swtor, Weapons, Advanced })
                     foreach (var editor in page.Groups.SelectMany(g => g.Items)) editor.SyncValue();
                 Describe();
             }, Avalonia.Threading.DispatcherPriority.Background);
@@ -197,6 +205,8 @@ public partial class SetupViewModel : PageViewModel
     {
         nameof(GeneralSettingsViewModel) => "limits",
         nameof(SaberViewModel) => "saber",
+        nameof(RotsViewModel) => "rots",
+        nameof(SwtorViewModel) => "swtor",
         nameof(BlockViewModel) => "blocking",
         nameof(ForceViewModel) => "force",
         nameof(WeaponsViewModel) => "weapons",
@@ -211,6 +221,8 @@ public partial class SetupViewModel : PageViewModel
     {
         "limits" => General,
         "saber" => Saber,
+        "rots" => Rots,
+        "swtor" => Swtor,
         "blocking" => Block,
         "force" => Force,
         "weapons" => Weapons,
@@ -222,9 +234,11 @@ public partial class SetupViewModel : PageViewModel
     {
         _loading = true;
         Rules.Clear(); BotLists.Clear(); Cycles.Clear();
-        GameModeRow = LimitsRow = LightningRow = SaberRow = BlockingRow = ForceRow = ForceSidesRow = WeaponsRow = RulesRow = ServerRow = null;
+        GameModeRow = LimitsRow = LightningRow = SaberRow = RotsRow = SwtorRow = BlockingRow = ForceRow = ForceSidesRow = WeaponsRow = RulesRow = ServerRow = null;
         HasServer = Server != null && Services.CurrentInstallation != null;
         IsNicJK = HasServer && NicJK.IsAvailable;
+        HasRots = HasServer && Rots.IsAvailable;
+        HasSwtor = HasServer && Swtor.IsAvailable;
         Executables.Clear();
         Engine = "";
         if (Services.CurrentInstallation is { } game)
@@ -238,7 +252,7 @@ public partial class SetupViewModel : PageViewModel
             Executable = Executables.FirstOrDefault(x => x.Value == game.DedicatedExe);
             Engine = IsNicJK ? "NicJK" : "Base JKA settings";
         }
-        foreach (var p in new PageViewModel[] { General, NicJK, Saber, Block, Force, Weapons, Bots, MapCycles, Advanced })
+        foreach (var p in new PageViewModel[] { General, NicJK, Saber, Rots, Block, Force, Swtor, Weapons, Bots, MapCycles, Advanced })
         {
             if (!HasServer) break;
             try { p.Refresh(); }
@@ -271,6 +285,8 @@ public partial class SetupViewModel : PageViewModel
                     case "limits": LimitsRow = row; break;
                     case "lightning": LightningRow = row; break;
                     case "saber": SaberRow = row; break;
+                    case "rots": RotsRow = row; break;
+                    case "swtor": SwtorRow = row; break;
                     case "blocking": BlockingRow = row; break;
                     case "force": ForceRow = row; break;
                     case "forcesides": ForceSidesRow = row; break;
@@ -316,6 +332,8 @@ public partial class SetupViewModel : PageViewModel
     {
         "limits" => typeof(GeneralSettingsViewModel),
         "saber" => typeof(SaberViewModel),
+        "rots" => typeof(RotsViewModel),
+        "swtor" => typeof(SwtorViewModel),
         "blocking" => typeof(BlockViewModel),
         "force" => typeof(ForceViewModel),
         "weapons" => typeof(WeaponsViewModel),

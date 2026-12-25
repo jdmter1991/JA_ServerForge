@@ -21,9 +21,11 @@
                 <Button Content="Game mode" Classes="small" Command="{Binding JumpCommand}" CommandParameter="gamemode" Margin="0,0,6,0" />
                 <Button Content="Limits" Classes="small" Command="{Binding JumpCommand}" CommandParameter="limits" Margin="0,0,6,0" />
                 <Button Content="Saber" Classes="small" Command="{Binding JumpCommand}" CommandParameter="saber" Margin="0,0,6,0" IsVisible="{Binding SaberRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Button Content="ROTS sabers" Classes="small" Command="{Binding JumpCommand}" CommandParameter="rots" Margin="0,0,6,0" IsVisible="{Binding HasRots}" />
                 <Button Content="Blocking" Classes="small" Command="{Binding JumpCommand}" CommandParameter="blocking" Margin="0,0,6,0" IsVisible="{Binding BlockingRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <Button Content="Lightning" Classes="small" Command="{Binding JumpCommand}" CommandParameter="lightning" Margin="0,0,6,0" IsVisible="{Binding LightningRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <Button Content="Force" Classes="small" Command="{Binding JumpCommand}" CommandParameter="force" Margin="0,0,6,0" />
+                <Button Content="SWTOR powers" Classes="small" Command="{Binding JumpCommand}" CommandParameter="swtor" Margin="0,0,6,0" IsVisible="{Binding HasSwtor}" />
                 <Button Content="Weapons" Classes="small" Command="{Binding JumpCommand}" CommandParameter="weapons" Margin="0,0,6,0" />
                 <Button Content="Gameplay rules" Classes="small" Command="{Binding JumpCommand}" CommandParameter="rules" Margin="0,0,6,0" />
                 <Button Content="Bots" Classes="small" Command="{Binding JumpCommand}" CommandParameter="bots" Margin="0,0,6,0" />
@@ -141,6 +143,22 @@
                     </Expander.Header>
                     <ContentControl Content="{Binding Saber}" />
                 </Expander>
+                <Expander x:Name="sec_rots" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding HasRots}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="ROTS saber fighting" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding RotsRow.Modules}" SelectedItem="{Binding RotsRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding RotsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding RotsRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding RotsRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Rots}" />
+                </Expander>
                 <Expander x:Name="sec_blocking" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding BlockingRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Expander.Header>
                         <Grid ColumnDefinitions="200,Auto,*,Auto">
@@ -197,6 +215,22 @@
                         </Grid>
                         <ContentControl Content="{Binding Force}" />
                     </StackPanel>
+                </Expander>
+                <Expander x:Name="sec_swtor" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding HasSwtor}">
+                    <Expander.Header>
+                        <Grid ColumnDefinitions="200,Auto,*,Auto">
+                            <TextBlock Text="SWTOR Force powers" Classes="h2" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding SwtorRow.Modules}" SelectedItem="{Binding SwtorRow.Selected}" PlaceholderText="Custom (changed by hand)" Width="360" IsVisible="{Binding SwtorRow, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ComboBox.ItemTemplate><DataTemplate x:DataType="meta:RuleModule"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding SwtorRow.Description}" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding SwtorRow.Values}" Classes="mono muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <Button Grid.Column="3" Content="Edit in Notepad" Command="{Binding EditRulesCommand}" Classes="small" VerticalAlignment="Center" ToolTip.Tip="Opens the rule choices (rulesets.json) in Notepad" />
+                        </Grid>
+                    </Expander.Header>
+                    <ContentControl Content="{Binding Swtor}" />
                 </Expander>
                 <Expander x:Name="sec_weapons" HorizontalAlignment="Stretch" IsExpanded="False" IsVisible="{Binding WeaponsRow, Converter={x:Static ObjectConverters.IsNotNull}}">
                     <Expander.Header>

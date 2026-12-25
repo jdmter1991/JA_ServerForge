@@ -682,7 +682,9 @@
     "force": "all",
     "weapons": "sabers_melee",
     "rules": "basejka_enforce",
-    "server": "nicjk_public"
+    "server": "nicjk_public",
+    "rots": "on",
+    "swtor": "vanilla"
    },
    "bots": "bots_rots.cfg",
    "rotation": "NicJK Prequels FFA",
@@ -714,7 +716,9 @@
     "force": "all",
     "weapons": "sabers_melee",
     "rules": "basejka_enforce",
-    "server": "nicjk_public"
+    "server": "nicjk_public",
+    "rots": "on",
+    "swtor": "jka"
    },
    "bots": "bots_rots_swtor.cfg",
    "rotation": "NicJK Prequels FFA",
@@ -753,7 +757,9 @@
     "weapons": "sabers_melee",
     "rules": "nicjk_extended",
     "server": "nicjk_public",
-    "forcesides": "both"
+    "forcesides": "both",
+    "rots": "off",
+    "swtor": "jka"
    },
    "bots": "bots_tested.cfg",
    "rotation": "NicJK FFA",

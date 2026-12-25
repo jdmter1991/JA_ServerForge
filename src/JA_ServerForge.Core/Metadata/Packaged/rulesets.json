@@ -191,6 +191,56 @@
    "extraSource": "server_nicjk_jk2_102_FFA_*.cfg: JK2 1.02 timing assumes sv_fps 20"
   },
   {
+   "id": "rots",
+   "title": "ROTS saber fighting",
+   "modules": [
+    {
+     "id": "on",
+     "title": "On: original saber fighting",
+     "description": "Characters with the skeleton of Revenge of the Sith fight by the rules of that game, with its combat rating. Everybody else keeps the saber system chosen above.",
+     "source": "NicJK g_xcvar.h (g_rotsCombat, g_rotsRating)",
+     "set": [
+      {
+       "name": "g_rotsCombat",
+       "value": "1"
+      },
+      {
+       "name": "g_rotsRating",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "id": "on_norating",
+     "title": "On, without the combat rating",
+     "description": "The same, but hits don't fill the rating that breaks every block for 20 seconds.",
+     "source": "NicJK g_xcvar.h (g_rotsCombat, g_rotsRating)",
+     "set": [
+      {
+       "name": "g_rotsCombat",
+       "value": "1"
+      },
+      {
+       "name": "g_rotsRating",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "off",
+     "title": "Off",
+     "description": "These characters are shown as an ordinary character and fight by the saber system chosen above.",
+     "source": "NicJK g_xcvar.h (g_rotsCombat)",
+     "set": [
+      {
+       "name": "g_rotsCombat",
+       "value": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "blocking",
    "title": "Blocking",
    "modules": [
@@ -494,6 +544,76 @@
       {
        "name": "g_forceBothSides",
        "value": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "swtor",
+   "title": "SWTOR Force powers",
+   "modules": [
+    {
+     "id": "vanilla",
+     "title": "Off",
+     "description": "Only the game's own Force powers.",
+     "source": "NicJK g_xcvar.h (g_expandedforcepowers, g_expandedforcepowers_mode)",
+     "set": [
+      {
+       "name": "g_expandedforcepowers",
+       "value": "0"
+      },
+      {
+       "name": "g_expandedforcepowers_mode",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "jka",
+     "title": "On: balanced for Jedi Academy",
+     "description": "The Force powers of The Old Republic beside the game's own, as strong as Jedi Academy's.",
+     "source": "NicJK g_xcvar.h (g_expandedforcepowers, g_expandedforcepowers_mode)",
+     "set": [
+      {
+       "name": "g_expandedforcepowers",
+       "value": "1"
+      },
+      {
+       "name": "g_expandedforcepowers_mode",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "id": "source",
+     "title": "On: closer to SWTOR",
+     "description": "The same powers with values closer to The Old Republic.",
+     "source": "NicJK g_xcvar.h (g_expandedforcepowers, g_expandedforcepowers_mode)",
+     "set": [
+      {
+       "name": "g_expandedforcepowers",
+       "value": "1"
+      },
+      {
+       "name": "g_expandedforcepowers_mode",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "id": "profile",
+     "title": "On: the profile's own values",
+     "description": "The same powers with the values that the chosen profile sets.",
+     "source": "NicJK g_xcvar.h (g_expandedforcepowers, g_expandedforcepowers_mode)",
+     "set": [
+      {
+       "name": "g_expandedforcepowers",
+       "value": "1"
+      },
+      {
+       "name": "g_expandedforcepowers_mode",
+       "value": "2"
       }
      ]
     }

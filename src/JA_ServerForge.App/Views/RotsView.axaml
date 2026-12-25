@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JA_ServerForge.App.ViewModels"
+             xmlns:c="using:JA_ServerForge.App.Controls"
+             x:Class="JA_ServerForge.App.Views.RotsView"
+             x:DataType="vm:RotsViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="12">
+            <TextBlock TextWrapping="Wrap" Classes="muted" Text="Only characters whose model has the skeleton of that game (the rots_ models) fight by these rules. Everybody else keeps the saber system chosen above. The players and the server need the ROTS packs made with NicJK's tools/rots." />
+            <c:CvarGroupsView />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

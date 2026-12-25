@@ -66,10 +66,12 @@ public partial class MainViewModel : ViewModelBase
             new GeneralSettingsViewModel(services),
             new NicJKConfigViewModel(services),
             new SaberViewModel(services),
+            new RotsViewModel(services),
             new BlockViewModel(services),
             new BotManagerViewModel(services),
             new MapCyclesViewModel(services),
             new ForceViewModel(services),
+            new SwtorViewModel(services),
             new WeaponsViewModel(services),
             new AdvancedViewModel(services),
         };

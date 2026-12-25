@@ -219,11 +219,32 @@ public class ServerTests
     }
 
     [Fact]
+    public void RotsAndSwtorAreChosenSeparately()
+    {
+        var (_, cat) = NicJKInstall();
+        var lib = Metadata.RuleLibrary.Load(cat);
+        var rots = lib.Category("rots")!; var swtor = lib.Category("swtor")!; var saber = lib.Category("saber")!;
+        var s = new ServerInstance();
+        Metadata.RuleLibrary.Apply(s, saber, saber.Find("jk2_102")!);
+        Metadata.RuleLibrary.Apply(s, rots, rots.Find("on")!);
+        Metadata.RuleLibrary.Apply(s, swtor, swtor.Find("source")!);
+        Assert.Equal("1", s.Cvars["g_rotsCombat"]);
+        Assert.Equal(("1", "1"), (s.Cvars["g_expandedforcepowers"], s.Cvars["g_expandedforcepowers_mode"]));
+        Metadata.RuleLibrary.Apply(s, rots, rots.Find("off")!);
+        Assert.Equal("0", s.Cvars["g_rotsCombat"]);
+        Assert.Equal("1", s.Cvars["g_expandedforcepowers"]);
+        Metadata.RuleLibrary.Apply(s, swtor, swtor.Find("vanilla")!);
+        Assert.Equal("0", s.Cvars["g_expandedforcepowers"]);
+        Assert.Same(saber.Find("jk2_102"), Metadata.RuleLibrary.Matching(s, saber));
+        Assert.Same(rots.Find("off"), Metadata.RuleLibrary.Matching(s, rots, n => cat.Find(n)?.Default));
+    }
+
+    [Fact]
     public void RuleCategoriesCombineWithoutOverlap()
     {
         var (inst, cat) = NicJKInstall();
         var lib = Metadata.RuleLibrary.Load(cat);
-        Assert.Equal(["gamemode", "limits", "saber", "blocking", "lightning", "force", "forcesides", "weapons", "rules", "server"], lib.Categories.Select(c => c.Id));
+        Assert.Equal(["gamemode", "limits", "saber", "rots", "blocking", "lightning", "force", "forcesides", "swtor", "weapons", "rules", "server"], lib.Categories.Select(c => c.Id));
         // no setting belongs to two categories
         var all = lib.Categories.SelectMany(c => c.CvarNames).ToList();
         Assert.Equal(all.Count, all.Distinct(StringComparer.OrdinalIgnoreCase).Count());
