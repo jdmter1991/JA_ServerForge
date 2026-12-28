@@ -17,21 +17,21 @@ public sealed class ServerActions(AppServices services)
         catch (Exception) { return null; }
     }
 
-    public async Task<ConfigPlan?> PlanAsync(ServerInstance s)
+    public async Task<ConfigPlan?> PlanAsync(ServerInstance s, bool replaceExisting = false)
     {
         var inst = services.InstallationOf(s);
         if (inst == null) return null;
         var cat = services.Catalog(inst);
         var maps = await MapNamesAsync(inst);
-        return ServerConfigBuilder.Plan(s, inst, cat, n => services.Secret(s, n), maps, s.IsolatedHome ? services.Storage.InstanceHome(s) : null);
+        return ServerConfigBuilder.Plan(s, inst, cat, n => services.Secret(s, n), maps, s.IsolatedHome ? services.Storage.InstanceHome(s) : null, replaceExisting);
     }
 
     /// <summary>Shows the preview; when the user confirms, backs up the old file and writes the new one.</summary>
-    public async Task<bool> PreviewAndSaveAsync(ServerInstance s, Dialogs dialogs, bool confirmOnly = false)
+    public async Task<bool> PreviewAndSaveAsync(ServerInstance s, Dialogs dialogs, bool confirmOnly = false, bool replaceExisting = false)
     {
         var inst = services.InstallationOf(s);
         if (inst == null) { await dialogs.MessageAsync("No game", "Pick a game installation for this server first."); return false; }
-        var plan = await PlanAsync(s);
+        var plan = await PlanAsync(s, replaceExisting);
         if (plan == null) return false;
         bool ok = await ShowPreviewAsync(plan, dialogs, s);
         if (!ok) return false;
@@ -144,6 +144,12 @@ public sealed class ServerActions(AppServices services)
         if (!PortChecker.IsUdpPortFree(s.Port)) { await dialogs.MessageAsync("Port in use", $"Another program is using UDP port {s.Port}. Stop it or pick another port."); return false; }
 
         if (!await PreviewAndSaveAsync(s, dialogs)) return false;
+        // A second instance can have claimed the shared port while the preview was open.
+        if (!PortChecker.IsUdpPortFree(s.Port))
+        {
+            await dialogs.MessageAsync("Port in use", $"UDP {s.Port} became busy during the preview. Stop the other server and try again.");
+            return false;
+        }
         string? home = s.IsolatedHome ? services.Storage.InstanceHome(s) : null;
         if (home != null) Directory.CreateDirectory(home);
         var args = ServerConfigBuilder.LaunchArguments(s, inst, home);

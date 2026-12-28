@@ -19,7 +19,8 @@ public sealed class ServerInstance
     public string Name { get; set; } = "New server";
     public string InstallationId { get; set; } = "";
     public HostingMode Mode { get; set; } = HostingMode.Lan;
-    public int Port { get; set; } = 29070;
+    public const int DefaultPort = 29071;
+    public int Port { get; set; } = DefaultPort;
     /// <summary>The server cfg file name, run with +exec. Written into the folder below.</summary>
     public string ConfigFileName { get; set; } = "";
     /// <summary>"mod" (the mod folder), "base", or "home" (this server's own fs_homepath, so nothing is written

@@ -38,7 +38,8 @@ Point it at a Jedi Academy installation, set the server up in its windows, save,
   rotation as the standard `map X; set nextmap vstr Y` chain. It also imports the rotations in your existing
   cfgs.
 - **Servers**:
-  - Run several servers at once, each with its own port, cfg, bot list, rotation, own home folder and log.
+  - Switch presets on a shared UDP port (29071 by default). For simultaneous servers, assign distinct ports.
+  - **Reset to defaults** previews the selected preset and backs up the old CFG on save. Each server keeps its own name, home folder, passwords and log.
   - Start, stop and restart them, and see when each one is really up and which map it runs.
   - Select the dedicated executable on the setup screen. Start opens a local console inside ServerForge
     once the server is running. Local commands work without an RCON password or Windows elevation.

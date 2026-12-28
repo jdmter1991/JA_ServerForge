@@ -42,7 +42,10 @@
                             <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" ItemTemplate="{StaticResource ModeTemplate}" />
                             <TextBlock Grid.Row="3" Classes="lbl" Text="UDP port" />
                             <StackPanel Grid.Row="3" Grid.Column="1" Spacing="4">
-                                <NumericUpDown Value="{Binding Port}" Minimum="1024" Maximum="65535" Increment="1" FormatString="0" HorizontalAlignment="Left" Width="160" />
+                                <WrapPanel>
+                                    <NumericUpDown Value="{Binding Port}" Minimum="1024" Maximum="65535" Increment="1" FormatString="0" HorizontalAlignment="Left" Width="160" />
+                                    <Button Margin="8,0,0,0" Content="Use for all servers" Command="{Binding UsePortForAllCommand}" />
+                                </WrapPanel>
                                 <TextBlock Text="{Binding PortStatus}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
                             </StackPanel>
                             <TextBlock Grid.Row="4" Classes="lbl" Text="Start map (no rotation)" />

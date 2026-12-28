@@ -98,6 +98,7 @@ public sealed class AppServices
         if (State.Servers.Count == 0 && ServerPresets.PreferredForVanilla(State.Installations) is { } inst)
         {
             var s = ServerPresets.Vanilla(inst, Catalog(inst));
+            s.Port = State.SharedServerPort;
             State.Servers.Add(s);
             Log($"Created the default server \"{s.Name}\" with Base JKA's own settings.");
             _current = s;
@@ -117,15 +118,9 @@ public sealed class AppServices
         ServerPresetFile file;
         try { file = ServerPresetLibrary.Load(); }
         catch (Exception ex) when (ex is System.Text.Json.JsonException or InvalidOperationException) { Log("Couldn't read the built-in presets: " + ex.Message); return; }
-        var runnable = State.Installations.Where(i => !string.IsNullOrEmpty(i.DedicatedExe) && File.Exists(i.DedicatedExe)).ToList();
         foreach (var p in file.Presets.Where(p => !State.CreatedPresets.Contains(p.Id)))
         {
-            var inst = p.RequiresNicJK ? runnable.FirstOrDefault(i => i.AdapterId == NicJKAdapter.AdapterId)
-                                       : ServerPresets.PreferredForVanilla(runnable);
-            if (inst == null) continue;
-            var cat = Catalog(inst);
-            var s = ServerPresetLibrary.Create(p, file, inst, cat, RuleLibrary.Load(cat, UserRulesetsPath, out _));
-            s.Port = NextFreePort(29071);
+            if (NewFromPreset(file, p) is not { } s) continue;
             int afterNicJK = State.Servers.FindLastIndex(existing => existing.RequiresNicJK) + 1;
             if (p.RequiresNicJK && afterNicJK > 0) State.Servers.Insert(afterNicJK, s);
             else State.Servers.Add(s);
@@ -147,7 +142,7 @@ public sealed class AppServices
             if (!State.Servers.Contains(server))
             {
                 server.Name = $"Base JKA ({Path.GetFileName(installation.DedicatedExe)})";
-                server.Port = NextFreePort(29070);
+                server.Port = State.SharedServerPort;
                 State.Servers.Add(server);
             }
             Log($"Kept the NicJK preset and switched to {server.Name}.");
@@ -158,12 +153,21 @@ public sealed class AppServices
         return server;
     }
 
-    private int NextFreePort(int from)
+    // Opening a fresh preset must not reset a server that was seeded by an earlier release.
+    public GameInstallation? PresetInstallation(ServerPresetDef p)
     {
-        var used = State.Servers.Select(s => s.Port).ToHashSet();
-        int p = from;
-        while (used.Contains(p)) p++;
-        return p;
+        var runnable = State.Installations.Where(i => !string.IsNullOrEmpty(i.DedicatedExe) && File.Exists(i.DedicatedExe)).ToList();
+        return p.RequiresNicJK ? runnable.FirstOrDefault(i => i.AdapterId == NicJKAdapter.AdapterId)
+                                : ServerPresets.PreferredForVanilla(runnable);
+    }
+
+    public ServerInstance? NewFromPreset(ServerPresetFile file, ServerPresetDef p)
+    {
+        if (PresetInstallation(p) is not { } inst) return null;
+        var cat = Catalog(inst);
+        var s = ServerPresetLibrary.Create(p, file, inst, cat, RuleLibrary.Load(cat, UserRulesetsPath, out _));
+        s.Port = State.SharedServerPort;
+        return s;
     }
 
     /// <summary>Whether a server is offered: NicJK presets only while their game is NicJK.</summary>

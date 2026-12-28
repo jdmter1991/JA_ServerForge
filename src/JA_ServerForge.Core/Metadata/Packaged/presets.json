@@ -555,8 +555,10 @@
    "name": "NicJK Base JKA FFA",
    "requiresNicJK": true,
    "source": "server_nicjk_basejka_FFA_bots_tested.cfg",
-   "hostname": "NicJK Unlimited (Base JKA saber, bots_tested)",
+   "hostname": "NicJK Unlimited (Base JKA saber)",
    "rules": {
+    "rots": "off",
+    "swtor": "vanilla",
     "gamemode": "GT_FFA",
     "limits": "ffa",
     "saber": "jka",
@@ -567,7 +569,8 @@
     "rules": "basejka_enforce",
     "server": "nicjk_public"
    },
-   "bots": "bots_tested.cfg",
+   "bots": "bots_mixed.cfg",
+   "fallbackBots": "bots_tested.cfg",
    "rotation": "NicJK FFA",
    "mode": "Internet",
    "maxClients": "32"
@@ -577,8 +580,10 @@
    "name": "NicJK JK2 1.02 FFA",
    "requiresNicJK": true,
    "source": "server_nicjk_jk2_102_FFA_bots_tested.cfg",
-   "hostname": "NicJK Unlimited (JK2 1.02 saber system, bots_tested)",
+   "hostname": "NicJK Unlimited (JK2 1.02 saber system)",
    "rules": {
+    "rots": "off",
+    "swtor": "vanilla",
     "gamemode": "GT_FFA",
     "limits": "ffa",
     "saber": "jk2_102",
@@ -589,7 +594,8 @@
     "rules": "basejka_enforce",
     "server": "nicjk_public"
    },
-   "bots": "bots_tested.cfg",
+   "bots": "bots_mixed.cfg",
+   "fallbackBots": "bots_tested.cfg",
    "rotation": "NicJK FFA",
    "mode": "Internet",
    "maxClients": "32"
@@ -601,6 +607,8 @@
    "source": "serverjk2_1.02jka_EU_bots.cfg",
    "hostname": "Jedi Academy JK2 1.02 NicJK Unlimited Server Expanded Universe",
    "rules": {
+    "rots": "off",
+    "swtor": "vanilla",
     "gamemode": "GT_FFA",
     "limits": "ffa_jk2cfg",
     "saber": "jka_jk2_102",
@@ -611,7 +619,8 @@
     "rules": "jk2_cfg_rules",
     "server": "nicjk_public_25k"
    },
-   "bots": "bots_eu.cfg",
+   "bots": "bots_mixed.cfg",
+   "fallbackBots": "bots_eu.cfg",
    "rotation": "NicJK FFA",
    "mode": "Internet",
    "maxClients": "32"
@@ -623,6 +632,8 @@
    "source": "Base JKA FFA with NicJK expanded game settings and tuned automatic blocking",
    "hostname": "NicJK Base JKA Expanded FFA",
    "rules": {
+    "rots": "off",
+    "swtor": "vanilla",
     "gamemode": "GT_FFA",
     "limits": "ffa",
     "saber": "jka",
@@ -634,7 +645,8 @@
     "server": "nicjk_public",
     "forcesides": "both"
    },
-   "bots": "bots_tested.cfg",
+   "bots": "bots_mixed.cfg",
+   "fallbackBots": "bots_tested.cfg",
    "rotation": "NicJK FFA",
    "mode": "Internet",
    "maxClients": "32",
@@ -764,7 +776,8 @@
     "rots": "off",
     "swtor": "jka"
    },
-   "bots": "bots_tested.cfg",
+   "bots": "bots_mixed.cfg",
+   "fallbackBots": "bots_tested.cfg",
    "rotation": "NicJK FFA",
    "mode": "Internet",
    "maxClients": "32",

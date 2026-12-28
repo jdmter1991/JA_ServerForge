@@ -41,11 +41,11 @@ public static class ServerConfigBuilder
         return Path.Combine(folder, s.EffectiveConfigFileName);
     }
 
-    public static ConfigPlan Plan(ServerInstance s, GameInstallation inst, GameCatalog catalog, Func<string, string?> secret, ISet<string>? availableMaps = null, string? isolatedHome = null)
+    public static ConfigPlan Plan(ServerInstance s, GameInstallation inst, GameCatalog catalog, Func<string, string?> secret, ISet<string>? availableMaps = null, string? isolatedHome = null, bool replaceExisting = false)
     {
         string path = ConfigPath(s, inst, isolatedHome);
         CfgDocument? existing = File.Exists(path) ? CfgDocument.Load(path) : null;
-        var doc = existing != null ? CfgDocument.Parse(existing.ToString()) : NewDocument(s, inst, catalog);
+        var doc = existing != null && !replaceExisting ? CfgDocument.Parse(existing.ToString()) : NewDocument(s, inst, catalog);
         var warnings = new List<string>();
         var errors = new List<string>();
         Func<string, bool> known = n => catalog.Manifest.HasCvar(n);
@@ -56,6 +56,14 @@ public static class ServerConfigBuilder
         var values = new Dictionary<string, string>(s.Cvars, StringComparer.OrdinalIgnoreCase);
         foreach (var name in values.Keys.Where(ServerInstance.IsSecret).ToList())
             values.Remove(name);
+        if (replaceExisting && existing != null)
+        {
+            // A reset clears stale commands and assignments. A password set only in
+            // the old cfg still protects the server unless the secret store supersedes it.
+            foreach (var (key, value) in existing.EffectiveValues(known))
+                if (ServerInstance.IsSecret(key)) values[key] = value;
+            warnings.Add("Reset replaces the whole cfg, including hand-written settings. The old file will be backed up.");
+        }
         foreach (var name in ServerInstance.SecretNames)
             if (secret(name) is string v) values[name] = v;
         if (catalog.Adapter.Id is BaseJKAAdapter.AdapterId or OpenJKAdapter.AdapterId or GenericAdapter.AdapterId)

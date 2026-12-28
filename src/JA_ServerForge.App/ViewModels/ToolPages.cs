@@ -285,6 +285,11 @@ public partial class ConsoleViewModel : PageViewModel
     }
 }
 
+public sealed record BuiltInChoice(ServerPresetDef Preset)
+{
+    public string Name => Preset.Name;
+}
+
 /// <summary>Saved server profiles: whole server set-ups as portable JSON files.</summary>
 public partial class ProfilesViewModel(AppServices services, MainViewModel main) : PageViewModel(services)
 {
@@ -292,15 +297,41 @@ public partial class ProfilesViewModel(AppServices services, MainViewModel main)
     public override string Glyph => "❏";
     public ObservableCollection<ProfileItem> Profiles { get; } = [];
     [ObservableProperty] private ProfileItem? _selected;
+    private readonly ServerPresetFile _presets = ServerPresetLibrary.Load();
+    public ObservableCollection<BuiltInChoice> Defaults { get; } = [];
+    [ObservableProperty] private BuiltInChoice? _selectedDefault;
 
     public override void Refresh()
     {
+        var current = SelectedDefault?.Preset.Id ?? Services.CurrentServer?.PresetId;
+        Defaults.Clear();
+        foreach (var p in _presets.Presets)
+            if (Services.PresetInstallation(p) != null) Defaults.Add(new BuiltInChoice(p));
+        SelectedDefault = Defaults.FirstOrDefault(p => p.Preset.Id == current) ?? Defaults.FirstOrDefault();
         Profiles.Clear();
         foreach (var f in Services.Storage.ProfileFiles())
         {
             try { Profiles.Add(new ProfileItem(f, AppStorage.ReadProfile(f))); }
             catch (Exception ex) { Status = $"Skipped {Path.GetFileName(f)}: {ex.Message}"; }
         }
+    }
+
+    [RelayCommand]
+    private void CreateFromDefault()
+    {
+        if (SelectedDefault is not { } choice || Services.NewFromPreset(_presets, choice.Preset) is not { } s)
+        {
+            Status = "Add a compatible dedicated server in Game Installations first.";
+            return;
+        }
+        var label = s.Name;
+        for (int i = 2; Services.State.Servers.Any(old => string.Equals(old.Name, s.Name, StringComparison.OrdinalIgnoreCase)); i++)
+            s.Name = $"{label} ({i})";
+        Services.State.Servers.Add(s);
+        Services.Save();
+        main.ReloadServers();
+        main.CurrentServer = s;
+        Status = $"Created {s.Name} on port {s.Port} with {s.BotListFile ?? "no bot list"}.";
     }
 
     private string PathFor(string name) => Path.Combine(Services.Storage.ProfilesDir, ServerInstance.SafeFilePart(name) + ".json");
@@ -331,7 +362,7 @@ public partial class ProfilesViewModel(AppServices services, MainViewModel main)
         s.Name = p.Profile.Name;
         s.ProfileName = p.Profile.Name;
         s.ConfigFileName = "";
-        s.Port = DashboardViewModel.NextFreePort(Services, s.Port);
+        s.Port = Services.State.SharedServerPort;
         var inst = Services.State.Installations.FirstOrDefault(i => i.AdapterId == p.Profile.GameAdapterId && i.ModDir == p.Profile.ModDir)
                    ?? Services.State.Installations.FirstOrDefault(i => i.AdapterId == p.Profile.GameAdapterId)
                    ?? Services.State.Installations.FirstOrDefault();

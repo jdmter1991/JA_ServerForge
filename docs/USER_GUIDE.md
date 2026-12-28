@@ -24,6 +24,19 @@ The program remembers the server you used last (selected or started) and opens o
 settings. Your own setups stay optional: keep them as profiles (for example with **Make a profile from a server
 cfg**) and pick them when you create a server.
 
+## Restoring a built-in setup
+
+Stop the selected server and choose **Reset to defaults** in the top bar. A server created from a preset
+returns to that preset. Other servers return to Vanilla Base JKA. Review the changes and choose **Save**
+to replace the CFG, including custom commands, and back up the old file. Cancel leaves the server and file
+as they were. The server name, hostname, installation, CFG location, hosting mode, port and passwords stay
+with the instance. An ordinary **Save cfg** still keeps handwritten lines.
+
+For a separate copy, open **Tools → Profiles and Presets**, select a built-in setup and choose
+**Create from preset**. The first five NicJK gameplay presets that use a mixed roster look for
+`bots_mixed.cfg` in the game folders and fall back to their original list if installed. ROTS and
+ROTS + SWTOR keep their own rosters. Each named mode sets its own combat and Force switches.
+
 ## Selecting the dedicated server
 
 Choose **Dedicated server** on the main page or use **Browse** for another executable. The selected
@@ -88,7 +101,7 @@ A card for each server shows:
 - its profile.
 
 Buttons: **Start**, **Stop**, **Restart**, **Console**, **Preview cfg**, **Open folder**, **Duplicate**.
-The duplicate gets the next free port and its own cfg name.
+The duplicate uses the shared port and gets its own cfg name.
 
 A server counts as *Running* only once it answers the standard status query. Starting a process is not enough.
 *Failed to start* and *Crashed* show the reason when the console gave one. *Recent activity* lists what the
@@ -111,7 +124,7 @@ For the selected server:
 |---|---|
 | Game installation | Which game and build runs it. |
 | Hosting | LAN (`dedicated 1`) or Internet (`dedicated 2`). |
-| UDP port | `net_port`. The program warns when another server uses the same port or the port is taken. |
+| UDP port | `net_port`. New servers use the shared port, initially UDP 29071. Only one server can run on a given port at a time. |
 | Start map | The map when there is no rotation. |
 | Bot list file | A bot list cfg run after the map loads (`exec`). |
 | Cfg file name / folder | Where the server cfg is written: the mod folder, `base`, or **home** (the server's own home folder, so nothing goes into the game folder). |
@@ -142,6 +155,11 @@ You also see:
 **Discover options** starts the dedicated server once, briefly, to have it list its own cvars and commands; see
 [Configuration discovery](CONFIGURATION_DISCOVERY.md). **Import a cvar list...** does the same from a saved
 console log.
+
+To switch between setups on the same address, stop the running server first. In **Server Instances**,
+enter the UDP port and choose **Use for all servers**. This changes every saved instance and the default
+for future servers. To run two at once, give one a different port. The launcher passes the port before
+the game reads the CFG.
 
 ## General Server Settings
 

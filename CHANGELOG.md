@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-29)
+
+- Updated seven NicJK setups with explicit ROTS and SWTOR switches and local bot list fallback.
+- Added a preset picker and a preview of the full CFG replacement for **Reset to defaults**.
+  Saving backs up the old file and retains the server identity, network settings and credentials.
+- New and duplicated instances use a shared UDP port, initially 29071. **Use for all servers**
+  applies it to existing profiles. Starting a second server on an occupied port is blocked.
+- Detect the SWTOR effects included in the unified NicJK assets package.
 
 - Three NicJK presets: Revenge of the Sith FFA (only the fighters of that game), Revenge of the Sith + SWTOR Force
   powers FFA, and Base JKA Expanded + SWTOR Force powers FFA. The matching server cfgs and bot lists are in

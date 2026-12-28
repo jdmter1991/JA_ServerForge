@@ -108,7 +108,7 @@ public partial class DashboardViewModel : PageViewModel
         copy.Id = Guid.NewGuid().ToString("N");
         copy.Name = r.Server.Name + " (copy)";
         copy.ConfigFileName = "";
-        copy.Port = NextFreePort(Services, r.Server.Port + 1);
+        copy.Port = Services.State.SharedServerPort;
         Services.State.Servers.Add(copy);
         foreach (var (k, v) in Services.Storage.Secrets.AllFor(r.Server.Id)) Services.Storage.Secrets.Set(copy.Id, k, v);
         Services.Save();
@@ -125,7 +125,7 @@ public partial class DashboardViewModel : PageViewModel
         if (inst == null) { _main.Navigate<InstallationsViewModel>(); return; }
         var s = ServerPresets.Vanilla(inst, Services.Catalog(inst));
         s.Name = $"Server {Services.State.Servers.Count + 1}";
-        s.Port = NextFreePort(Services, 29070);
+        s.Port = Services.State.SharedServerPort;
         Services.State.Servers.Add(s);
         Services.Save();
         Services.Log($"Created \"{s.Name}\" with Base JKA's settings on port {s.Port}.");
@@ -134,12 +134,6 @@ public partial class DashboardViewModel : PageViewModel
         _main.Navigate<SetupViewModel>();
     }
 
-    public static int NextFreePort(AppServices services, int from)
-    {
-        var used = services.State.Servers.Select(s => s.Port).ToHashSet();
-        for (int p = Math.Max(1024, from); p < 65535; p++) if (!used.Contains(p) && PortChecker.IsUdpPortFree(p)) return p;
-        return from;
-    }
 }
 
 /// <summary>Where a new server's settings come from: base JKA defaults, the last used server or a saved profile.</summary>
@@ -161,7 +155,7 @@ public partial class ServersViewModel : PageViewModel
     [ObservableProperty] private GameInstallation? _selectedInstallation;
     [ObservableProperty] private string _name = "";
     [ObservableProperty] private HostingMode _mode = HostingMode.Lan;
-    [ObservableProperty] private decimal _port = 29070;
+    [ObservableProperty] private decimal _port = ServerInstance.DefaultPort;
     [ObservableProperty] private string _configFileName = "";
     [ObservableProperty] private string _configFolder = "home";
     [ObservableProperty] private bool _isolatedHome = true;
@@ -237,7 +231,8 @@ public partial class ServersViewModel : PageViewModel
         ConfigPath = ServerConfigBuilder.ConfigPath(s, inst, s.IsolatedHome ? Services.Storage.InstanceHome(s) : null);
         if (s.ConfigFolder == "home" && !s.IsolatedHome) ConfigPath += "  (\"home\" needs the own home folder option; using the mod folder)";
         bool running = Services.Processes.TryGetValue(s.Id, out var p) && p.State is ServerState.Running or ServerState.Starting;
-        var clash = Services.State.Servers.FirstOrDefault(o => o != s && o.Port == s.Port);
+        var clash = Services.State.Servers.FirstOrDefault(o => o != s && o.Port == s.Port &&
+            Services.Processes.TryGetValue(o.Id, out var other) && other.State is ServerState.Running or ServerState.Starting or ServerState.Stopping);
         PortStatus = !PortChecker.IsValidPort(s.Port) ? "Pick a port from 1024 to 65535."
             : clash != null ? $"Server \"{clash.Name}\" is also set to port {s.Port}; they can't run at the same time."
             : running ? "This server is using the port now."
@@ -247,6 +242,26 @@ public partial class ServersViewModel : PageViewModel
     partial void OnNameChanged(string value) => Apply(s => s.Name = value);
     partial void OnModeChanged(HostingMode value) => Apply(s => s.Mode = value);
     partial void OnPortChanged(decimal value) => Apply(s => s.Port = (int)value);
+
+    [RelayCommand]
+    private async Task UsePortForAll()
+    {
+        if (Selected is not { } s || !PortChecker.IsValidPort(s.Port)) return;
+        int port = s.Port;
+        if (Services.Processes.Values.Any(p => p.State is ServerState.Running or ServerState.Starting or ServerState.Stopping))
+        {
+            await Dialogs.MessageAsync("Shared UDP port", "Stop the running servers before changing all ports.");
+            return;
+        }
+        if (!await Dialogs.ConfirmAsync("Shared UDP port",
+            $"Use UDP {port} for all {Services.State.Servers.Count} saved servers and for new servers? Only one server can use this port at a time.",
+            "Use for all")) return;
+        Services.State.SetPortForAll(port);
+        Services.Save();
+        _main.Setup.Refresh();
+        Refresh();
+        Status = $"All servers now use UDP {port}.";
+    }
     partial void OnConfigFileNameChanged(string value) => Apply(s => s.ConfigFileName = SafeCfgName(value));
     partial void OnConfigFolderChanged(string value) => Apply(s => s.ConfigFolder = value);
     partial void OnIsolatedHomeChanged(bool value) => Apply(s => s.IsolatedHome = value);
@@ -361,7 +376,7 @@ public partial class ServersViewModel : PageViewModel
         s.Name = name;
         s.InstallationId = WizInstallation.Id;
         s.Mode = WizMode;
-        s.Port = DashboardViewModel.NextFreePort(Services, 29070);
+        s.Port = Services.State.SharedServerPort;
         s.StartMap = string.IsNullOrWhiteSpace(WizMap) ? null : WizMap;
         if (s.MapCycle?.Entries.FirstOrDefault()?.Map is { } first && !string.Equals(first, s.StartMap, StringComparison.OrdinalIgnoreCase)) s.MapCycle = null;
         s.ConfigFolder = "home";

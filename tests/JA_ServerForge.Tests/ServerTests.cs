@@ -333,7 +333,7 @@ public class ServerTests
     [Theory]
     [InlineData("nicjk_rots_ffa", "1", "0", "bots_rots.cfg")]
     [InlineData("nicjk_rots_swtor_ffa", "1", "1", "bots_rots_swtor.cfg")]
-    [InlineData("nicjk_basejka_expanded_swtor_ffa", "0", "1", "bots_tested.cfg")]
+    [InlineData("nicjk_basejka_expanded_swtor_ffa", "0", "1", "bots_mixed.cfg")]
     public void RotsAndSwtorPresetsSwitchTheirSystems(string id, string rots, string powers, string bots)
     {
         var file = ServerPresetLibrary.Load();
@@ -488,6 +488,125 @@ public class ServerTests
         Assert.Contains("set g_autoMapCycle \"1\"", ServerConfigBuilder.Plan(s, inst, cat, _ => null, maps).Document.ToString());
     }
 
+    [Theory]
+    [InlineData("nicjk_basejka_ffa", "0", "0", "40", "bots_mixed.cfg", "bots_tested.cfg")]
+    [InlineData("nicjk_jk2_102_ffa", "0", "0", "20", "bots_mixed.cfg", "bots_tested.cfg")]
+    [InlineData("nicjk_jka_jk2_102_ffa", "0", "0", "40", "bots_mixed.cfg", "bots_eu.cfg")]
+    [InlineData("nicjk_basejka_expanded_ffa", "0", "0", "40", "bots_mixed.cfg", "bots_tested.cfg")]
+    [InlineData("nicjk_basejka_expanded_swtor_ffa", "0", "1", "40", "bots_mixed.cfg", "bots_tested.cfg")]
+    [InlineData("nicjk_rots_ffa", "1", "0", "40", "bots_rots.cfg", null)]
+    [InlineData("nicjk_rots_swtor_ffa", "1", "1", "40", "bots_rots_swtor.cfg", null)]
+    public void PresetUsesInstalledRosterAndNamedModes(string id, string rots, string swtor, string fps, string bots, string? fallback)
+    {
+        var file = ServerPresetLibrary.Load();
+        var (inst, cat) = NicJKInstall();
+        try
+        {
+            var preset = file.Presets.Single(p => p.Id == id);
+            var rules = Metadata.RuleLibrary.Load(cat);
+            ServerInstance Build() => ServerPresetLibrary.Create(preset, file, inst, cat, rules);
+            Assert.Null(Build().BotListFile);
+            if (fallback != null)
+            {
+                File.WriteAllText(Path.Combine(inst.BasePath, fallback), "");
+                Assert.Equal(fallback, Build().BotListFile);
+            }
+            File.WriteAllText(Path.Combine(inst.BasePath, bots), "");
+            var generated = Build();
+            Assert.Equal(29071, generated.Port);
+            Assert.Equal(bots, generated.BotListFile);
+            var plan = ServerConfigBuilder.Plan(generated, inst, cat, _ => null);
+            Assert.Empty(plan.Errors);
+            var values = plan.Document.EffectiveValues();
+            Assert.Equal(rots, values["g_rotsCombat"]);
+            Assert.Equal(swtor, values["g_expandedforcepowers"]);
+            Assert.Equal(fps, values["sv_fps"]);
+            Assert.Equal("1", values["g_permodelanims"]);
+            Assert.Equal("524275", values["g_weaponDisable"]);
+            Assert.Contains($"exec \"{bots}\"", plan.Document.ToString());
+        }
+        finally { Directory.Delete(inst.RootPath, true); }
+    }
+
+    [Fact]
+    public void ResetIsAPreviewUntilSavedAndKeepsServerIdentityAndPasswords()
+    {
+        var (inst, cat) = NicJKInstall();
+        try
+        {
+            var file = ServerPresetLibrary.Load();
+            var rules = Metadata.RuleLibrary.Load(cat);
+            var current = ServerPresetLibrary.Create(file.Presets.Single(p => p.Id == "nicjk_basejka_expanded_swtor_ffa"), file, inst, cat, rules);
+            current.Mode = HostingMode.Lan;
+            current.Name = "Local";
+            current.Port = 29778;
+            current.ConfigFileName = "local.cfg";
+            current.ConfigFolder = "mod";
+            current.Cvars["sv_hostname"] = "Example";
+            current.Cvars["g_expandedforcepowers"] = "0";
+            current.Cvars["g_rotsCombat"] = "1";
+            current.ExtraLines.Add("echo manual");
+            string path = ServerConfigBuilder.ConfigPath(current, inst);
+            const string original = "set g_password fixture\nset rconpassword old\nset g_rotsCombat 1\nset stale_value 9\nexec old.cfg\n";
+            File.WriteAllText(path, original);
+            var fresh = ServerPresetLibrary.DefaultsFor(current, file, inst, cat, rules);
+            Assert.Equal(current.Id, fresh.Id);
+            Assert.Equal(current.Name, fresh.Name);
+            Assert.Equal(current.Mode, fresh.Mode);
+            Assert.Equal(current.Port, fresh.Port);
+            Assert.Equal(current.InstallationId, fresh.InstallationId);
+            Assert.Equal("Example", fresh.Cvars["sv_hostname"]);
+            Assert.Equal(path, ServerConfigBuilder.ConfigPath(fresh, inst));
+            Assert.Empty(fresh.ExtraLines);
+            Assert.Single(current.ExtraLines);
+            Assert.Equal("0", current.Cvars["g_expandedforcepowers"]);
+            var ordinary = ServerConfigBuilder.Plan(fresh, inst, cat, _ => null);
+            Assert.Contains("stale_value", ordinary.Document.ToString());
+            var plan = ServerConfigBuilder.Plan(fresh, inst, cat, key => key == "rconpassword" ? "updated" : null, replaceExisting: true);
+            Assert.Empty(plan.Errors);
+            var values = plan.Document.EffectiveValues();
+            Assert.Equal("0", values["g_rotsCombat"]);
+            Assert.Equal("1", values["g_expandedforcepowers"]);
+            Assert.Equal("fixture", values["g_password"]);
+            Assert.Equal("updated", values["rconpassword"]);
+            Assert.DoesNotContain("stale_value", values.Keys);
+            Assert.DoesNotContain("old.cfg", plan.Document.ToString());
+            Assert.DoesNotContain(fresh.Cvars.Keys, ServerInstance.IsSecret);
+            Assert.Equal(original, File.ReadAllText(path));
+            current.PresetId = "removed_preset";
+            Assert.Throws<InvalidOperationException>(() => ServerPresetLibrary.DefaultsFor(current, file, inst, cat, rules));
+            current.PresetId = null;
+            Assert.Equal("20", ServerPresetLibrary.DefaultsFor(current, file, inst, cat, rules).Cvars["fraglimit"]);
+        }
+        finally { Directory.Delete(inst.RootPath, true); }
+    }
+
+    [Fact]
+    public void SharedPortIsUsedForEveryLaunchAndSurvivesTemplateReset()
+    {
+        var (inst, cat) = NicJKInstall();
+        try
+        {
+            var file = ServerPresetLibrary.Load();
+            var rules = Metadata.RuleLibrary.Load(cat);
+            var state = new AppState();
+            Assert.Equal(29071, state.SharedServerPort);
+            state.Servers.Add(ServerPresets.Vanilla(inst, cat));
+            state.Servers.AddRange(file.Presets.Select(p => ServerPresetLibrary.Create(p, file, inst, cat, rules)));
+            Assert.All(state.Servers, s => Assert.Equal(29071, s.Port));
+            state.SetPortForAll(29978);
+            Assert.Throws<ArgumentOutOfRangeException>(() => state.SetPortForAll(0));
+            Assert.Equal(29978, state.SharedServerPort);
+            foreach (var s in state.Servers)
+            {
+                var defaults = ServerPresetLibrary.DefaultsFor(s, file, inst, cat, rules);
+                var args = ServerConfigBuilder.LaunchArguments(defaults, inst, null);
+                Assert.Equal("29978", args[args.IndexOf("net_port") + 1]);
+            }
+        }
+        finally { Directory.Delete(inst.RootPath, true); }
+    }
+
     [Fact]
     public void PresetsKnowWhichPacksOfOtherGamesTheyNeed()
     {
@@ -507,6 +626,14 @@ public class ServerTests
             Pack(Path.Combine(ja, "zz_rots_anims.pk3"), "ext_data/rots/rots.dat");
             Assert.True(Assets.GamePacks.Has(folders, "rots"));
             Assert.False(Assets.GamePacks.Has(folders, "swtor"));
+            var integrated = Path.Combine(nicjk, "japro-assets.pk3");
+            Pack(integrated, "models/players/rots_humanoid_test/_humanoid.gla");
+            Assert.False(Assets.GamePacks.Has([nicjk], "rots"));
+            Assert.False(Assets.GamePacks.Has([nicjk], "swtor"));
+            File.Delete(integrated);
+            Pack(integrated, "ext_data/swtorfx.cfg");
+            Assert.True(Assets.GamePacks.Has(folders, "swtor"));
+            File.Delete(integrated);
             Pack(Path.Combine(nicjk, "zz_swtorfx_all.pk3"), "ext_data/swtorfx.cfg");
             Assert.True(Assets.GamePacks.Has(folders, "swtor"));
         }

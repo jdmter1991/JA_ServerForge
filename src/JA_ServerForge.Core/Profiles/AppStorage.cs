@@ -25,6 +25,14 @@ public sealed class AppState
     public int SchemaVersion { get; set; } = CurrentSchema;
     public List<GameInstallation> Installations { get; set; } = [];
     public List<ServerInstance> Servers { get; set; } = [];
+    public int SharedServerPort { get; set; } = ServerInstance.DefaultPort;
+
+    public void SetPortForAll(int port)
+    {
+        if (!PortChecker.IsValidPort(port)) throw new ArgumentOutOfRangeException(nameof(port));
+        SharedServerPort = port;
+        foreach (var server in Servers) server.Port = port;
+    }
     public List<MapCycle> MapCycles { get; set; } = [];
     /// <summary>The server used last (selected or started). The program opens on it next time.</summary>
     public string? LastServerId { get; set; }

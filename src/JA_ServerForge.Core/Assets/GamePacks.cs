@@ -5,8 +5,8 @@ using JA_ServerForge.ServerManager;
 namespace JA_ServerForge.Assets;
 
 /// <summary>
-/// The packages that players make from their own copies of other games (NicJK's nicjk/tools). NicJK doesn't include
-/// them; without them the settings that need them are grey here, as they are in NicJK's own menus.
+/// Check the actual data markers in separate packs and the combined NicJK archive.
+/// JA-compatible humanoid animations alone do not provide the native ROTS combat runtime.
 /// </summary>
 public static class GamePacks
 {
@@ -28,12 +28,14 @@ public static class GamePacks
         foreach (var folder in folders.Where(Directory.Exists))
         {
             if (File.Exists(Path.Combine(folder, file))) return true;
-            foreach (var pk3 in GameFileSystem.PakFiles(folder, true).Where(p => Path.GetFileName(p).Contains(name, StringComparison.OrdinalIgnoreCase)))
+            foreach (var pk3 in GameFileSystem.PakFiles(folder, true).Where(p =>
+                         Path.GetFileName(p).Contains(name, StringComparison.OrdinalIgnoreCase) ||
+                         Path.GetFileName(p).Equals("japro-assets.pk3", StringComparison.OrdinalIgnoreCase)))
             {
                 try
                 {
                     using var zip = ZipFile.OpenRead(pk3);
-                    if (zip.Entries.Any(e => GameFileSystem.Normalize(e.FullName) == file)) return true;
+                    if (zip.GetEntry(file) != null || zip.Entries.Any(e => GameFileSystem.Normalize(e.FullName) == file)) return true;
                 }
                 catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException) { }
             }

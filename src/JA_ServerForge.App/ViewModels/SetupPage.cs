@@ -394,7 +394,7 @@ public partial class SetupViewModel : PageViewModel
         if (inst == null) { _main.Navigate<InstallationsViewModel>(); return; }
         var s = ServerPresets.Vanilla(inst, Services.Catalog(inst));
         s.Name = $"Server {Services.State.Servers.Count + 1}";
-        s.Port = DashboardViewModel.NextFreePort(Services, 29070);
+        s.Port = Services.State.SharedServerPort;
         Services.State.Servers.Add(s);
         Services.Save();
         Services.Log($"Created \"{s.Name}\" with Base JKA's settings on port {s.Port}.");
@@ -407,7 +407,7 @@ public partial class SetupViewModel : PageViewModel
     {
         if (Server is not { } src) return;
         var copy = ServerPresets.CopyOf(src, src.Name + " (copy)");
-        copy.Port = DashboardViewModel.NextFreePort(Services, src.Port + 1);
+        copy.Port = Services.State.SharedServerPort;
         Services.State.Servers.Add(copy);
         foreach (var (k, v) in Services.Storage.Secrets.AllFor(src.Id)) Services.Storage.Secrets.Set(copy.Id, k, v);
         Services.Save();
@@ -678,6 +678,46 @@ public partial class SetupViewModel : PageViewModel
 
     [RelayCommand] private void EditBots() => _main.Navigate<BotManagerViewModel>();
     [RelayCommand] private void EditCycle() => _main.Navigate<MapCyclesViewModel>();
+    [RelayCommand]
+    private async Task ResetDefaults()
+    {
+        if (Server is not { } current || Services.InstallationOf(current) is not { } inst) return;
+        if (Services.Processes.TryGetValue(current.Id, out var process) && process.Pid != null)
+        {
+            await Dialogs.MessageAsync("Reset to defaults", "Stop this server before resetting its settings.");
+            return;
+        }
+
+        var file = ServerPresetLibrary.Load();
+        var presetName = current.PresetId == null ? ServerPresets.VanillaName
+            : file.Presets.FirstOrDefault(p => p.Id == current.PresetId)?.Name;
+        var catalog = Services.Catalog(inst);
+        ServerInstance fresh;
+        try
+        {
+            fresh = ServerPresetLibrary.DefaultsFor(current, file, inst, catalog,
+                RuleLibrary.Load(catalog, Services.UserRulesetsPath, out _));
+        }
+        catch (InvalidOperationException ex)
+        {
+            await Dialogs.MessageAsync("Reset to defaults", ex.Message);
+            return;
+        }
+
+        if (!await Dialogs.ConfirmAsync("Reset to defaults",
+            $"Restore {presetName} on \"{current.Name}\"?\n\nSaving the preview replaces this server’s rules, bots, maps, custom commands and CFG. The old CFG is backed up. Its name, network mode, port, passwords and file location stay the same.",
+            "Preview reset")) return;
+        if (!await _actions.PreviewAndSaveAsync(fresh, Dialogs, replaceExisting: true)) return;
+
+        int index = Services.State.Servers.IndexOf(current);
+        if (index < 0) return;
+        Services.State.Servers[index] = fresh;
+        Services.Save();
+        _main.ReloadServers();
+        _main.CurrentServer = fresh;
+        Status = $"Restored {presetName} and wrote {fresh.EffectiveConfigFileName}.";
+    }
+
     [RelayCommand] private async Task PreviewSave() { if (Server is { } s) await _actions.PreviewAndSaveAsync(s, Dialogs); }
     [RelayCommand] private async Task Start() { if (Server is { } s) { await _actions.StartAsync(s, Dialogs); Describe(); } }
     [RelayCommand] private async Task Stop() { if (Server is { } s) { await _actions.StopAsync(s); Describe(); } }

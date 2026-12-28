@@ -6,7 +6,7 @@
     <Grid RowDefinitions="Auto,*,Auto" Margin="20">
         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
             <Button Content="New server" Command="{Binding NewServerCommand}" Classes="primary" />
-            <TextBlock Text="Servers you set up in JA_ServerForge. Each runs on its own port, with its own cfg, bot list, rotation and log." Classes="muted" VerticalAlignment="Center" Margin="8,0" />
+            <TextBlock Text="Servers can share a port when run one at a time. Each keeps its own cfg, bot list, rotation and log." Classes="muted" VerticalAlignment="Center" Margin="8,0" />
         </StackPanel>
         <ScrollViewer Grid.Row="1">
             <ItemsControl ItemsSource="{Binding Rows}">

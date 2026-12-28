@@ -22,6 +22,8 @@ public sealed class ServerPresetDef
     /// <summary>Packages from other games without which this preset makes no sense (GamePacks).</summary>
     public List<string> Needs { get; set; } = [];
     public string? Bots { get; set; }
+    /// <summary>Previous roster used on installations without the preferred list.</summary>
+    public string? FallbackBots { get; set; }
     public string? Rotation { get; set; }
 }
 
@@ -68,10 +70,40 @@ public static class ServerPresetLibrary
                 s.Cvars[name] = value;
             else
                 s.Cvars.Remove(name); // Runtime detection can supersede an earlier rule catalog.
-        if (p.Bots != null && inst.SearchFolders.Any(f => File.Exists(Path.Combine(f, p.Bots)))) s.BotListFile = p.Bots;
-        else s.BotListFile = null;
+        // Resolve the user's local roster at creation. Never import the bot names into a preset.
+        s.BotListFile = new[] { p.Bots, p.FallbackBots }.FirstOrDefault(name =>
+            !string.IsNullOrWhiteSpace(name) && inst.SearchFolders.Any(f => File.Exists(Path.Combine(f, name))));
         if (p.Rotation != null && file.Rotations.FirstOrDefault(r => r.Name == p.Rotation) is { } rot)
             s.MapCycle = Profiles.AppStorage.CloneServer(new ServerInstance { MapCycle = rot }).MapCycle;
         return s;
+    }
+
+    /// <summary>Build a candidate without mutating the open server. Keep the instance and its private
+    /// settings, but take gameplay, map rotation and bots from its current built-in preset.</summary>
+    public static ServerInstance DefaultsFor(ServerInstance current, ServerPresetFile file,
+        GameInstallation inst, GameCatalog catalog, RuleLibrary rules)
+    {
+        ServerInstance fresh;
+        if (current.PresetId == null)
+            fresh = ServerPresets.Vanilla(inst, catalog);
+        else
+        {
+            var preset = file.Presets.FirstOrDefault(p => p.Id == current.PresetId);
+            if (preset == null || !Fits(preset, inst))
+                throw new InvalidOperationException("The selected game has no matching built-in preset.");
+            fresh = Create(preset, file, inst, catalog, rules);
+        }
+        // The secret store and isolated home are keyed by this id. Never promote LAN to Internet.
+        fresh.Id = current.Id;
+        fresh.Name = current.Name;
+        fresh.InstallationId = current.InstallationId;
+        fresh.Port = current.Port;
+        fresh.Mode = current.Mode;
+        fresh.IsolatedHome = current.IsolatedHome;
+        fresh.ConfigFolder = current.ConfigFolder;
+        fresh.ConfigFileName = current.ConfigFileName;
+        fresh.UseRcon = current.UseRcon;
+        if (current.Cvars.TryGetValue("sv_hostname", out var host)) fresh.Cvars["sv_hostname"] = host;
+        return fresh;
     }
 }

@@ -47,7 +47,7 @@ public static class ServerPresets
     }
 
     /// <summary>A new server with the same settings as <paramref name="source"/>: new id, own cfg file name,
-    /// and the next free port. Passwords are copied by the caller (they live in the secret store).</summary>
+    /// and the source port. The caller applies the shared port and copies passwords from the secret store.</summary>
     public static ServerInstance CopyOf(ServerInstance source, string name)
     {
         var s = Profiles.AppStorage.CloneServer(source);

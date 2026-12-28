@@ -4,6 +4,22 @@
              x:Class="JA_ServerForge.App.Views.ProfilesView"
              x:DataType="vm:ProfilesViewModel">
     <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,22">
+            <TextBlock Text="Built-in presets" FontSize="18" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Defaults}"
+                          SelectedItem="{Binding SelectedDefault}" PlaceholderText="No compatible game installation">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BuiltInChoice">
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button Grid.Column="1" Content="Create from preset" Classes="primary" Command="{Binding CreateFromDefaultCommand}" />
+            </Grid>
+            <TextBlock Classes="muted" TextWrapping="Wrap" Text="Create a new server with the current defaults. Your saved settings stay unchanged." />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Saved profiles" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
             <Button Content="Save the selected server as a profile..." Command="{Binding SaveCurrentCommand}" Classes="primary" Margin="0,0,6,6" />
             <Button Content="Create a server from the profile" Command="{Binding CreateServerCommand}" Margin="0,0,6,6" />

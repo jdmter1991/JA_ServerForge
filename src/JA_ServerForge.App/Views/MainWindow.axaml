@@ -30,6 +30,8 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,2">
                     <Button Content="Save cfg" Command="{Binding Setup.PreviewSaveCommand}" Classes="primary" />
+                    <Button Content="Reset to defaults" Command="{Binding Setup.ResetDefaultsCommand}" IsEnabled="{Binding Setup.HasServer}"
+                            ToolTip.Tip="Preview and restore this server’s built-in preset, or Vanilla Base JKA for a custom server" />
                     <Button Content="Open cfg in Notepad" Command="{Binding Setup.OpenCfgCommand}" />
                     <Button Content="Start" ToolTip.Tip="Start the server and open its console below" Command="{Binding Setup.StartCommand}" IsEnabled="{Binding Setup.CanStart}" />
                     <Button Content="Stop" Command="{Binding Setup.StopCommand}" />

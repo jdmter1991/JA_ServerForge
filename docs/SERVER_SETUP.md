@@ -56,7 +56,7 @@ The engine sends heartbeats only for `dedicated 2` (`codemp/server/sv_main.cpp`)
 
 Choosing Internet does **not** make the server reachable by itself. For players outside your network:
 
-- forward **UDP** to the server's port (29070 by default) on your router to this computer;
+- forward **UDP** to the server's port (29071 by default) on your router to this computer;
 - allow the dedicated executable (or that UDP port) through the computer's firewall.
 
 JA_ServerForge never changes firewall or router settings. **General Server Settings, Check network** shows:
@@ -66,9 +66,11 @@ JA_ServerForge never changes firewall or router settings. **General Server Setti
 
 ## Several servers
 
-Each server has its own port, cfg file, bot list, rotation, home folder and log. Two servers can't share a port:
-the program refuses to start one whose port another running server, or another program, is using.
-**Duplicate** on the Dashboard copies a server to the next free port.
+Each server has its own cfg, bot list, rotation, home folder and log. New and duplicated servers use
+the same UDP port, initially 29071. Stop one server before starting another on that port. To change
+all saved servers and the default for new ones, stop all servers, set the UDP port in **Server Instances**
+and choose **Use for all servers**. For simultaneous servers, assign a separate port to each running
+instance. The launcher checks the port again after you approve the CFG preview.
 
 ## Stopping
 
