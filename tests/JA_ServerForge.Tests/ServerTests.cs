@@ -104,11 +104,36 @@ public class ServerTests
     [Fact]
     public void Secret_store_round_trips()
     {
-        string dir = Directory.CreateTempSubdirectory("jasf").FullName;
-        var store = new SecretStore(Path.Combine(dir, "s.dat"));
-        store.Set("srv", "rconpassword", "abc");
-        Assert.Equal("abc", store.Get("srv", "rconpassword"));
-        Assert.DoesNotContain("abc", File.ReadAllText(Path.Combine(dir, "s.dat")).Replace("\0", ""), StringComparison.Ordinal);
+        var dir = Directory.CreateTempSubdirectory("jasf");
+        string path = Path.Combine(dir.FullName, "s.dat");
+        try
+        {
+            const string sample = "serverforge-test-password-for-roundtrip";
+            var store = new SecretStore(path);
+            store.Set("srv", "rconpassword", sample);
+            Assert.Equal(sample, new SecretStore(path).Get("srv", "rconpassword"));
+            if (OperatingSystem.IsWindows())
+            {
+                Assert.DoesNotContain(sample, File.ReadAllText(path).Replace("\0", ""), StringComparison.Ordinal);
+            }
+            else
+            {
+                const UnixFileMode owner = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+                Assert.Equal(owner, File.GetUnixFileMode(path));
+                File.SetUnixFileMode(path, owner | UnixFileMode.GroupRead);
+                store.Set("srv", "rconpassword", "changed");
+                Assert.Equal(owner, File.GetUnixFileMode(path));
+                Assert.Equal("changed", new SecretStore(path).Get("srv", "rconpassword"));
+            }
+            store.RemoveServer("srv");
+            Assert.Null(new SecretStore(path).Get("srv", "rconpassword"));
+            Assert.Single(dir.GetFiles());
+        }
+        finally
+        {
+            File.Delete(path);
+            dir.Delete();
+        }
     }
 
     private static string Shell => RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? Path.Combine(Environment.SystemDirectory, "cmd.exe") : "/bin/sh";
@@ -216,6 +241,24 @@ public class ServerTests
         state.LastServerId = s.Id;
         storage.SaveState(state);
         Assert.Equal(s.Id, storage.LoadState().LastServerId);
+    }
+
+    [Fact]
+    public void VanillaAndEslDisableNativeCombatEvenOnNicJK()
+    {
+        var (inst, cat) = NicJKInstall();
+        var library = Metadata.RuleLibrary.Load(cat);
+        var file = ServerPresetLibrary.Load();
+        var defaults = file.Presets.Where(p => p.Id.StartsWith("esl_", StringComparison.Ordinal))
+            .Select(p => ServerPresetLibrary.Create(p, file, inst, cat, library))
+            .Prepend(ServerPresets.Vanilla(inst, cat)).ToList();
+        Assert.Equal(4, defaults.Count);
+        foreach (var server in defaults)
+        {
+            Assert.Equal("0", server.Cvars["g_rotsCombat"]);
+            Assert.Equal("0", server.Cvars["g_expandedforcepowers"]);
+            Assert.Equal("off", server.Rules["rots"]);
+        }
     }
 
     [Fact]

@@ -168,7 +168,7 @@ Hosting mode and port, plus **Check network**, which shows:
 - the computer's addresses;
 - firewall and port-forwarding advice.
 
-Below that: identity, access (passwords are stored encrypted), players, game rules, and network and performance
+Below that: identity, access (the password store uses Windows account encryption or an owner-only file on Linux), players, game rules, and network and performance
 settings. Each is shown only if the build has it.
 
 ## Setting rows

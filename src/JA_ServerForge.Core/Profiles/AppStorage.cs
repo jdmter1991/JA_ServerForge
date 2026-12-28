@@ -175,9 +175,36 @@ public sealed class SecretStore(string path)
     private void Save(Dictionary<string, string> d)
     {
         byte[] data = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(d));
-        if (OperatingSystem.IsWindows()) data = Protect(data);
-        File.WriteAllBytes(path, data);
-        if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+        if (OperatingSystem.IsWindows())
+        {
+            File.WriteAllBytes(path, Protect(data));
+            return;
+        }
+
+        // Restrict access before writing the first byte, even when replacing an older file.
+        const UnixFileMode owner = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+        string temp = path + "." + Path.GetRandomFileName();
+        var options = new FileStreamOptions
+        {
+            Access = FileAccess.Write, Mode = FileMode.CreateNew, Share = FileShare.None, UnixCreateMode = owner
+        };
+        bool created = false;
+        try
+        {
+            using (var stream = new FileStream(temp, options))
+            {
+                created = true;
+                File.SetUnixFileMode(stream.SafeFileHandle, owner);
+                stream.Write(data);
+                stream.Flush(flushToDisk: true);
+            }
+            File.Move(temp, path, overwrite: true);
+            created = false;
+        }
+        finally
+        {
+            if (created) File.Delete(temp);
+        }
     }
 
     private static string Key(string serverId, string name) => serverId + "/" + name.ToLowerInvariant();

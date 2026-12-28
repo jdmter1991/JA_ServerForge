@@ -42,7 +42,13 @@ public static class ServerPresets
             s.Cvars[name] = value;
         }
         s.Cvars["sv_hostname"] = "Jedi Academy server";
-        RuleLibrary.Load(catalog).ApplyVanilla(s);
+        var library = RuleLibrary.Load(catalog);
+        library.ApplyVanilla(s);
+        // NicJK enables native fighting for compatible characters by default.
+        // Vanilla and ESL must opt out even before a named preset is applied.
+        if (catalog?.Adapter.Id == NicJKAdapter.AdapterId &&
+            library.Category("rots") is { } rots && rots.Find("off") is { } disabled)
+            RuleLibrary.Apply(s, rots, disabled);
         return s;
     }
 
