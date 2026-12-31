@@ -2,7 +2,8 @@ using System.Text.Json;
 
 namespace JA_ServerForge.Configuration;
 
-public sealed record BackupEntry(string Id, string OriginalPath, string BackupPath, DateTime CreatedUtc, string Reason, string? ServerId = null);
+public sealed record BackupEntry(string Id, string OriginalPath, string BackupPath, DateTime CreatedUtc, string Reason,
+    string? ServerId = null, bool KeepByPath = false);
 
 /// <summary>
 /// Copies a file into the program's own backup folder before it is changed, and can put it back.
@@ -45,7 +46,31 @@ public sealed class BackupService(string backupRoot)
     /// <summary>Backs up <paramref name="path"/> if it exists. Returns null when there was nothing to back up.</summary>
     public BackupEntry? Backup(string path, string reason) => CreateBackup(path, reason, null);
 
-    private BackupEntry? CreateBackup(string path, string reason, string? serverId)
+    // Older versions only recorded the action. Recognize their bot/rotation entries on restore.
+    private static bool IsListBackup(BackupEntry entry) => entry.KeepByPath ||
+        (entry.ServerId == null && entry.Reason is "Before editing in Notepad" or "Saving bot list" or "Exporting rotation");
+
+    /// <summary>Snapshot a bot list or rotation before handing it to an external editor.</summary>
+    public BackupEntry? BackupForEdit(string path)
+    {
+        lock (_lock)
+        {
+            if (!File.Exists(path)) return null;
+            var fullPath = Path.GetFullPath(path);
+            var prior = ReadIndex().LastOrDefault(e => IsListBackup(e) && fullPath.Equals(e.OriginalPath, PathComparison));
+            if (prior != null && OwnsBackup(prior) && File.Exists(prior.BackupPath)
+                && File.ReadAllBytes(prior.BackupPath).AsSpan().SequenceEqual(File.ReadAllBytes(path)))
+            {
+                KeepLatest(prior);
+                return prior;
+            }
+            var entry = CreateBackup(path, "Before editing in Notepad", null, keepByPath: true);
+            if (entry != null) KeepLatest(entry);
+            return entry;
+        }
+    }
+
+    private BackupEntry? CreateBackup(string path, string reason, string? serverId, bool keepByPath = false)
     {
         if (!File.Exists(path)) return null;
         lock (_lock)
@@ -57,7 +82,7 @@ public sealed class BackupService(string backupRoot)
             Directory.CreateDirectory(dir);
             string dest = Path.Combine(dir, Path.GetFileName(path));
             File.Copy(path, dest, overwrite: false);
-            var entry = new BackupEntry(id, Path.GetFullPath(path), dest, now, reason, serverId);
+            var entry = new BackupEntry(id, Path.GetFullPath(path), dest, now, reason, serverId, keepByPath);
             list.Add(entry);
             WriteIndex(list);
             return entry;
@@ -71,21 +96,21 @@ public sealed class BackupService(string backupRoot)
         {
             if (!File.Exists(entry.BackupPath)) throw new FileNotFoundException("The backup copy is missing.", entry.BackupPath);
             Replace(entry.OriginalPath, File.ReadAllBytes(entry.BackupPath), $"Before restoring backup {entry.Id}",
-                entry.ServerId ?? serverId);
+                entry.ServerId ?? serverId, IsListBackup(entry));
         }
     }
 
     /// <summary>Writes text to a file, backing up the old version first. Writes go to a temporary file that
     /// replaces the target, so a crash can't leave a half-written cfg.</summary>
-    public BackupEntry? SafeWrite(string path, string content, string reason, string? serverId = null)
+    public BackupEntry? SafeWrite(string path, string content, string reason, string? serverId = null, bool keepByPath = false)
     {
-        lock (_lock) return Replace(path, System.Text.Encoding.UTF8.GetBytes(content), reason, serverId);
+        lock (_lock) return Replace(path, System.Text.Encoding.UTF8.GetBytes(content), reason, serverId, keepByPath);
     }
 
-    private BackupEntry? Replace(string path, byte[] content, string reason, string? serverId)
+    private BackupEntry? Replace(string path, byte[] content, string reason, string? serverId, bool keepByPath)
     {
         // Saving unchanged text must not evict the last useful rollback.
-        if (serverId != null && File.Exists(path) && File.ReadAllBytes(path).AsSpan().SequenceEqual(content))
+        if ((serverId != null || keepByPath) && File.Exists(path) && File.ReadAllBytes(path).AsSpan().SequenceEqual(content))
             return null;
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
@@ -94,25 +119,28 @@ public sealed class BackupService(string backupRoot)
         try
         {
             File.WriteAllBytes(tmp, content);
-            entry = CreateBackup(path, reason, serverId);
+            entry = CreateBackup(path, reason, serverId, keepByPath);
             File.Move(tmp, path, overwrite: true);
         }
         finally { File.Delete(tmp); }
 
         // The source of a restore must stay available until the replacement succeeds.
-        if (entry?.ServerId != null) KeepLatest(entry);
+        if (entry != null && (entry.ServerId != null || entry.KeepByPath)) KeepLatest(entry);
         return entry;
     }
+
+    private static readonly StringComparison PathComparison =
+        OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 
     private void KeepLatest(BackupEntry latest)
     {
         var entries = ReadIndex();
         if (!entries.Contains(latest) || !File.Exists(latest.BackupPath)) return;
-        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-        var retired = entries.Where(old => old.Id != latest.Id &&
-            (old.ServerId == latest.ServerId ||
-             (old.ServerId == null && latest.OriginalPath.Equals(old.OriginalPath, comparison))) &&
-            OwnsBackup(old)).ToList();
+        // Never group two unassigned server IDs together. List histories follow the exact file.
+        bool SameHistory(BackupEntry old) => latest.ServerId != null && old.ServerId != null
+            ? old.ServerId == latest.ServerId
+            : old.ServerId == null && latest.OriginalPath.Equals(old.OriginalPath, PathComparison);
+        var retired = entries.Where(old => old.Id != latest.Id && SameHistory(old) && OwnsBackup(old)).ToList();
         if (retired.Count == 0) return;
 
         entries.RemoveAll(retired.Contains);

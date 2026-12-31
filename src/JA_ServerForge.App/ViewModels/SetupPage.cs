@@ -626,7 +626,7 @@ public partial class SetupViewModel : PageViewModel
         if (BotList?.Value is not { } file || Services.CurrentInstallation is not { } inst) { Status = "Pick a bot list first."; return; }
         var path = inst.SearchFolders.Reverse().Select(f => Path.Combine(f, file)).FirstOrDefault(File.Exists);
         if (path == null) { Status = $"{file} wasn't found in the game folders."; return; }
-        Services.Storage.Backups.Backup(path, "Before editing in Notepad");
+        Services.Storage.Backups.BackupForEdit(path);
         Status = AppServices.OpenInEditor(path) ? $"Editing {path} (a backup was made first)." : "Couldn't open Notepad.";
     }
 
@@ -647,7 +647,10 @@ public partial class SetupViewModel : PageViewModel
             "// The vstr line at the end picks the first step.",
         };
         lines.AddRange(cycle.ToCfgLines());
-        File.WriteAllLines(path, lines);
+        var content = string.Join(Environment.NewLine, lines) + Environment.NewLine;
+        var backups = Services.Storage.Backups;
+        if (backups.SafeWrite(path, content, "Preparing rotation for editing", keepByPath: true) == null)
+            backups.BackupForEdit(path);
         string name = cycle.Name;
         Services.WatchFile(path, () =>
         {

@@ -69,6 +69,54 @@ public class ConfigurationTests
         Assert.Empty(Directory.GetFiles(dir, "*.jasf-tmp"));
     }
 
+    [Theory]
+    [InlineData("bots_mixed.cfg", "Saving bot list")]
+    [InlineData("rotation.cfg", "Exporting rotation")]
+    public void List_saves_and_restores_keep_one_undo_per_full_path(string name, string reason)
+    {
+        string dir = Directory.CreateTempSubdirectory("jasf").FullName;
+        var svc = new BackupService(Path.Combine(dir, "backups"));
+        string a = Path.Combine(dir, "one", name), b = Path.Combine(dir, "two", name);
+        string server = Path.Combine(dir, "server.cfg");
+        svc.SafeWrite(server, "one", "save", "profile");
+        var profile = svc.SafeWrite(server, "two", "save", "profile");
+        foreach (var path in new[] { a, b })
+        {
+            foreach (var value in new[] { "first", "second", "third" })
+                svc.SafeWrite(path, value, reason); // pre-upgrade history
+        }
+        var latest = svc.SafeWrite(a, "fourth", reason, keepByPath: true)!;
+        Assert.Null(svc.SafeWrite(a, "fourth", reason, keepByPath: true));
+        Assert.Equal("third", File.ReadAllText(latest.BackupPath));
+        svc.Restore(latest);
+        Assert.Equal("third", File.ReadAllText(a));
+        Assert.Equal("fourth", File.ReadAllText(Assert.Single(svc.List(), e => e.OriginalPath == a).BackupPath));
+        Assert.Equal(2, svc.List().Count(e => e.OriginalPath == b));
+        svc.Restore(svc.List().Last(e => e.OriginalPath == b));
+        Assert.Equal("second", File.ReadAllText(b));
+        Assert.Equal("third", File.ReadAllText(Assert.Single(svc.List(), e => e.OriginalPath == b).BackupPath));
+        Assert.Contains(profile, svc.List());
+        Assert.Equal(3, Directory.GetDirectories(Path.Combine(dir, "backups")).Length);
+    }
+
+    [Fact]
+    public void Editor_snapshots_share_the_list_history_and_skip_duplicate_opens()
+    {
+        string dir = Directory.CreateTempSubdirectory("jasf").FullName;
+        var svc = new BackupService(Path.Combine(dir, "backups"));
+        string path = Path.Combine(dir, "bots.cfg");
+        File.WriteAllText(path, "old");
+        var old = svc.Backup(path, "Before editing in Notepad")!;
+        File.WriteAllText(path, "current");
+        var snapshot = svc.BackupForEdit(path)!;
+        Assert.False(File.Exists(old.BackupPath));
+        Assert.Equal(snapshot, svc.BackupForEdit(path));
+        File.WriteAllText(path, "edited");
+        svc.SafeWrite(path, "new", "Saving bot list", keepByPath: true);
+        Assert.False(File.Exists(snapshot.BackupPath));
+        Assert.Equal("edited", File.ReadAllText(Assert.Single(svc.List()).BackupPath));
+    }
+
     private const string Sample = """
         // Server Identity
         seta sv_hostname "NicJK Unlimited (Base JKA saber)"

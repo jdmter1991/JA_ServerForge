@@ -250,7 +250,7 @@ public partial class BotManagerViewModel(AppServices services) : PageViewModel(s
         bool inSearchPath = inst != null && inst.SearchFolders.Any(f => string.Equals(Path.GetFullPath(Path.GetDirectoryName(path)!), Path.GetFullPath(f), StringComparison.OrdinalIgnoreCase));
         try
         {
-            Services.Storage.Backups.SafeWrite(path, _list.ToString(), "Saving bot list");
+            Services.Storage.Backups.SafeWrite(path, _list.ToString(), "Saving bot list", keepByPath: true);
             _list.FilePath = path;
             foreach (var i in _list.Items) { if (i.IsBot && i.Edited) { i.OriginalText = i.ToLine(); i.Edited = false; } }
             SelectedFile = null;
@@ -527,7 +527,7 @@ public partial class MapCyclesViewModel(AppServices services) : PageViewModel(se
         if (Services.CurrentServer?.MapCycle is not { } c) return;
         var path = await Dialogs.SaveFileAsync("Export the rotation", "rotation.cfg", Services.CurrentInstallation?.ModPath, ("Config files", ["*.cfg"]));
         if (path == null) return;
-        Services.Storage.Backups.SafeWrite(path, string.Join(Environment.NewLine, c.ToCfgLines()) + Environment.NewLine, "Exporting rotation");
+        Services.Storage.Backups.SafeWrite(path, string.Join(Environment.NewLine, c.ToCfgLines()) + Environment.NewLine, "Exporting rotation", keepByPath: true);
         Status = $"Exported to {path}.";
     }
 }

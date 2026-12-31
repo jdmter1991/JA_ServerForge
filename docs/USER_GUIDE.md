@@ -254,5 +254,6 @@ engine's log in the server's own home folder. Leave **Own home folder** on to se
 - Data folder and logs.
 - **Restore** lists available backups. Each server keeps its most recent CFG backup. Saving or
   resetting a changed CFG replaces the previous backup after the write succeeds. Restoring a CFG
-  keeps the version you just replaced, so you can undo the restore. Bot lists, rotations and other
-  files keep their separate backup history.
+  keeps the version you just replaced, so you can undo the restore. Each bot list and map rotation CFG also keeps
+  one backup per file path. Opening a list or rotation in Notepad takes a snapshot before editing.
+  Files in different folders have separate histories even when their names match.
