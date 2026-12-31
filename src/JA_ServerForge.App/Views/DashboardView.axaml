@@ -34,11 +34,11 @@
                                 <TextBlock Text="{Binding MissingPacks}" IsVisible="{Binding !CanStart}" TextWrapping="Wrap" FontSize="12" />
                                 <TextBlock Text="{Binding LastError}" IsVisible="{Binding HasError}" Foreground="{DynamicResource SfBad}" TextWrapping="Wrap" FontSize="12" />
                                 <WrapPanel>
-                                    <Button Content="Start" Classes="small primary" Margin="0,0,6,6" IsVisible="{Binding !IsRunning}" IsEnabled="{Binding CanStart}"
+                                    <Button Content="Start" ToolTip.Tip="Run the saved cfg. Save edits first to apply them." Classes="small primary" Margin="0,0,6,6" IsVisible="{Binding !IsRunning}" IsEnabled="{Binding CanStart}"
                                             Command="{Binding $parent[ItemsControl].((vm:DashboardViewModel)DataContext).StartCommand}" CommandParameter="{Binding}" />
                                     <Button Content="Stop" Classes="small" Margin="0,0,6,6" IsVisible="{Binding IsRunning}"
                                             Command="{Binding $parent[ItemsControl].((vm:DashboardViewModel)DataContext).StopCommand}" CommandParameter="{Binding}" />
-                                    <Button Content="Restart" Classes="small" Margin="0,0,6,6"
+                                    <Button Content="Restart" ToolTip.Tip="Restart with the saved cfg." Classes="small" Margin="0,0,6,6"
                                             Command="{Binding $parent[ItemsControl].((vm:DashboardViewModel)DataContext).RestartCommand}" CommandParameter="{Binding}" />
                                     <Button Content="Console" Classes="small" Margin="0,0,6,6"
                                             Command="{Binding $parent[ItemsControl].((vm:DashboardViewModel)DataContext).ViewConsoleCommand}" CommandParameter="{Binding}" />

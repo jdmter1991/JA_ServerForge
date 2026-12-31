@@ -9,8 +9,8 @@
    and start map.
 4. Adjust the rest in the sections on the left: saber system, blocking, Force and weapon rules, bots,
    rotation, and anything else in **Advanced Cvars**.
-5. **Dashboard, Start**. The preview shows the cfg; **Save** writes it, backing up any old version, and the
-   server starts.
+5. Use **Save cfg** to apply edits. **Dashboard, Start** runs the saved file directly.
+   If no cfg exists yet, confirm the save preview to create one and start the server.
 6. The card shows *Running* and the map once the server answers status queries. **Console** shows its output.
 
 ## What gets written and run

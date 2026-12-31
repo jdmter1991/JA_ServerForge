@@ -143,14 +143,15 @@ public sealed class ServerActions(AppServices services)
         if (clash != null) { await dialogs.MessageAsync("Port in use", $"Server \"{clash.Name}\" already uses port {s.Port}."); return false; }
         if (!PortChecker.IsUdpPortFree(s.Port)) { await dialogs.MessageAsync("Port in use", $"Another program is using UDP port {s.Port}. Stop it or pick another port."); return false; }
 
-        if (!await PreviewAndSaveAsync(s, dialogs)) return false;
+        string? home = s.IsolatedHome ? services.Storage.InstanceHome(s) : null;
+        if (!await ServerConfigBuilder.EnsureLaunchConfigAsync(s, inst, home,
+                () => PreviewAndSaveAsync(s, dialogs))) return false;
         // A second instance can have claimed the shared port while the preview was open.
         if (!PortChecker.IsUdpPortFree(s.Port))
         {
             await dialogs.MessageAsync("Port in use", $"UDP {s.Port} became busy during the preview. Stop the other server and try again.");
             return false;
         }
-        string? home = s.IsolatedHome ? services.Storage.InstanceHome(s) : null;
         if (home != null) Directory.CreateDirectory(home);
         var args = ServerConfigBuilder.LaunchArguments(s, inst, home);
         proc.Redactions.Clear();

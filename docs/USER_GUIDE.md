@@ -10,8 +10,9 @@ The window is one long page for the selected server.
   shows its choice drop-down in its header, so the whole server reads as a list of choices; open a section for
   its full editor (Force power and weapon checkboxes, saber system, blocking, every setting of that kind).
 
-Settings take effect when the cfg is saved (**Save cfg**) or when the server starts; starting always shows the
-preview first.
+**Start** and **Restart** run the selected server’s saved cfg without rewriting it or creating a backup.
+Use **Save cfg** first to apply changes to the file. If the file is missing, **Start** opens the save
+preview. Canceling the preview cancels startup.
 
 ## First start and the last used server
 
@@ -225,7 +226,7 @@ other Force and weapon settings follow below the bit lists.
 
 ## Server Console
 
-Press **Start** and confirm the configuration preview. After the server reports a running map,
+Press **Start**. Confirm the preview if the cfg is missing. After the server reports a running map,
 its console opens just below the top navigation row. Enter commands such as `status` there.
 Click **Dedicated server console** next to **All settings** to collapse it or show it again. The panel follows the selected
 running server, and closes when the server stops. Discovery and

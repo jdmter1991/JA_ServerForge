@@ -43,7 +43,7 @@ RCON fallback, check the password and restart after changing it.
 - Settings marked **map change** take effect at the next map.
 - **start-up only** settings take effect when the server starts.
 - **Restart** applies everything.
-- Settings are only in the cfg after **Save**; starting always saves first.
+- Use **Save cfg** before restarting to apply edits. **Start** reuses the saved file.
 - A NicJK saber system profile (jka_jk2_1.02) overrides some saber settings while it is on. They are marked on
   the Saber Combat page.
 

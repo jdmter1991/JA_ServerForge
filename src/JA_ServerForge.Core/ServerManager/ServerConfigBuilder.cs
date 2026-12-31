@@ -41,6 +41,15 @@ public static class ServerConfigBuilder
         return Path.Combine(folder, s.EffectiveConfigFileName);
     }
 
+    /// <summary>Start and restart use the selected file as saved. Only a missing cfg needs the save dialog.</summary>
+    public static async Task<bool> EnsureLaunchConfigAsync(ServerInstance server, GameInstallation installation,
+        string? home, Func<Task<bool>> previewAndSave)
+    {
+        string path = ConfigPath(server, installation, home);
+        if (File.Exists(path)) return true;
+        return await previewAndSave() && File.Exists(path);
+    }
+
     public static ConfigPlan Plan(ServerInstance s, GameInstallation inst, GameCatalog catalog, Func<string, string?> secret, ISet<string>? availableMaps = null, string? isolatedHome = null, bool replaceExisting = false)
     {
         string path = ConfigPath(s, inst, isolatedHome);

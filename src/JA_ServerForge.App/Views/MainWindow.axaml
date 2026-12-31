@@ -33,7 +33,7 @@
                     <Button Content="Reset to defaults" Command="{Binding Setup.ResetDefaultsCommand}" IsEnabled="{Binding Setup.HasServer}"
                             ToolTip.Tip="Preview and restore this server’s built-in preset, or Vanilla Base JKA for a custom server" />
                     <Button Content="Open cfg in Notepad" Command="{Binding Setup.OpenCfgCommand}" />
-                    <Button Content="Start" ToolTip.Tip="Start the server and open its console below" Command="{Binding Setup.StartCommand}" IsEnabled="{Binding Setup.CanStart}" />
+                    <Button Content="Start" ToolTip.Tip="Start with the saved cfg. Use Save cfg first to apply edits." Command="{Binding Setup.StartCommand}" IsEnabled="{Binding Setup.CanStart}" />
                     <Button Content="Stop" Command="{Binding Setup.StopCommand}" />
                     <TextBlock Text="{Binding Setup.RunState}" Classes="muted" VerticalAlignment="Center" MinWidth="70" />
                     <Button Content="Tools ▾">

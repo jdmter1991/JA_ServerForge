@@ -19,6 +19,56 @@ public class ServerTests
         return (inst, cat);
     }
 
+    [Theory]
+    [InlineData("home")]
+    [InlineData("base")]
+    [InlineData("mod")]
+    public async Task Repeated_launch_uses_the_selected_file_without_saving(string folder)
+    {
+        var (inst, _) = NicJKInstall();
+        var storage = new AppStorage(Path.Combine(inst.RootPath, "data"));
+        var server = new ServerInstance { ConfigFolder = folder, ConfigFileName = "chosen.cfg" };
+        var home = storage.InstanceHome(server);
+        var path = ServerConfigBuilder.ConfigPath(server, inst, home);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        const string saved = "// manual launch settings\nset fraglimit 25\nmap mp/ffa1\n";
+        File.WriteAllText(path, saved);
+        var stamp = File.GetLastWriteTimeUtc(path);
+        server.Cvars["fraglimit"] = "99";
+        for (int i = 0; i < 3; i++)
+        {
+            Assert.True(await ServerConfigBuilder.EnsureLaunchConfigAsync(server, inst, home,
+                () => throw new InvalidOperationException("Unexpected save")));
+            Assert.Equal(new[] { "+exec", "chosen.cfg" }, ServerConfigBuilder.LaunchArguments(server, inst, home).TakeLast(2));
+        }
+        Assert.Equal(saved, File.ReadAllText(path));
+        Assert.Equal(stamp, File.GetLastWriteTimeUtc(path));
+        Assert.Empty(Directory.GetFiles(storage.BackupsDir, "*", SearchOption.AllDirectories));
+    }
+
+    [Fact]
+    public async Task Missing_cfg_requires_one_successful_save_in_the_selected_home()
+    {
+        var (inst, _) = NicJKInstall();
+        var server = new ServerInstance();
+        var home = Path.Combine(inst.RootPath, "separate");
+        File.WriteAllText(Path.Combine(inst.ModPath!, server.EffectiveConfigFileName), "map mp/ffa2");
+        var path = ServerConfigBuilder.ConfigPath(server, inst, home);
+        Assert.False(await ServerConfigBuilder.EnsureLaunchConfigAsync(server, inst, home, () => Task.FromResult(false)));
+        Assert.False(await ServerConfigBuilder.EnsureLaunchConfigAsync(server, inst, home, () => Task.FromResult(true)));
+        int saves = 0;
+        Task<bool> Save()
+        {
+            saves++;
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, "map mp/ffa1");
+            return Task.FromResult(true);
+        }
+        Assert.True(await ServerConfigBuilder.EnsureLaunchConfigAsync(server, inst, home, Save));
+        Assert.True(await ServerConfigBuilder.EnsureLaunchConfigAsync(server, inst, home, Save));
+        Assert.Equal(1, saves);
+    }
+
     [Fact]
     public void Generated_cfg_has_settings_rotation_and_bots_and_no_launch_only_cvars()
     {
