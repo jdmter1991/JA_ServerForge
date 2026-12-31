@@ -252,4 +252,7 @@ engine's log in the server's own home folder. Leave **Own home folder** on to se
 - Theme.
 - Version information and the metadata versions.
 - Data folder and logs.
-- The list of backups, with **Restore**. A restore backs up the current file first.
+- **Restore** lists available backups. Each server keeps its most recent CFG backup. Saving or
+  resetting a changed CFG replaces the previous backup after the write succeeds. Restoring a CFG
+  keeps the version you just replaced, so you can undo the restore. Bot lists, rotations and other
+  files keep their separate backup history.

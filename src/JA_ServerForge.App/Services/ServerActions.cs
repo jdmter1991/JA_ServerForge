@@ -38,7 +38,7 @@ public sealed class ServerActions(AppServices services)
         if (plan.Errors.Count > 0) return false;
         try
         {
-            var backup = services.Storage.Backups.SafeWrite(plan.Path, plan.Document.ToString(), $"Saving server \"{s.Name}\"");
+            var backup = services.Storage.Backups.SafeWrite(plan.Path, plan.Document.ToString(), $"Saving server \"{s.Name}\"", s.Id);
             services.Log($"Saved {plan.Path}" + (backup != null ? $" (the old version is backed up as {backup.Id})." : "."));
             return true;
         }

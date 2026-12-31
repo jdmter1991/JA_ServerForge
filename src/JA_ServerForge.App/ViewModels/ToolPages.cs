@@ -148,7 +148,7 @@ public partial class AdvancedViewModel : CvarPageViewModel
         var path = await Dialogs.SaveFileAsync("Export the server cfg", s.EffectiveConfigFileName, null, ("Config files", ["*.cfg"]));
         if (path == null) return;
         if (Services.Storage.Secrets.AllFor(s.Id).Count > 0 && !await Dialogs.ConfirmAsync("Passwords", "The exported file contains this server's passwords in plain text. Export anyway?", "Export")) return;
-        Services.Storage.Backups.SafeWrite(path, plan.Document.ToString(), "Exporting server cfg");
+        Services.Storage.Backups.SafeWrite(path, plan.Document.ToString(), "Exporting server cfg", Services.ServerIdForConfig(path));
         Status = $"Exported to {path}.";
     }
 
@@ -517,7 +517,7 @@ public partial class SettingsViewModel(AppServices services) : PageViewModel(ser
     {
         if (SelectedBackup is not { } b) return;
         if (!await Dialogs.ConfirmAsync("Restore backup", $"Put this backup back in place?\n\n{b.OriginalPath}\nfrom {b.CreatedUtc.ToLocalTime():yyyy-MM-dd HH:mm}\n\nThe current file is backed up first.", "Restore")) return;
-        try { Services.Storage.Backups.Restore(b); Status = "Restored."; }
+        try { Services.Storage.Backups.Restore(b, Services.ServerIdForConfig(b.OriginalPath)); Status = "Restored."; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Status = "Couldn't restore: " + ex.Message; }
         Refresh();
     }

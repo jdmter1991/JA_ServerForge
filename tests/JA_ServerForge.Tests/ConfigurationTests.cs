@@ -4,6 +4,71 @@ namespace JA_ServerForge.Tests;
 
 public class ConfigurationTests
 {
+    [Fact]
+    public void Managed_cfg_retains_one_previous_version_across_saves_and_restore()
+    {
+        string dir = Directory.CreateTempSubdirectory("jasf").FullName;
+        var svc = new BackupService(Path.Combine(dir, "backups"));
+        string path = Path.Combine(dir, "custom.cfg");
+        Assert.Null(svc.SafeWrite(path, "first", "new", "one"));
+        var first = svc.SafeWrite(path, "second", "save", "one")!;
+        var last = svc.SafeWrite(path, "third", "reset", "one")!;
+        Assert.False(Directory.Exists(Path.GetDirectoryName(first.BackupPath)));
+        Assert.Null(svc.SafeWrite(path, "third", "unchanged", "one"));
+        Assert.Equal(last, Assert.Single(svc.List()));
+        Assert.Equal("second", File.ReadAllText(last.BackupPath));
+        svc.Restore(last);
+        Assert.Equal("second", File.ReadAllText(path));
+        var undo = Assert.Single(svc.List());
+        Assert.False(File.Exists(last.BackupPath));
+        Assert.Equal("third", File.ReadAllText(undo.BackupPath));
+        svc.Restore(undo);
+        Assert.Equal("third", File.ReadAllText(path));
+        Assert.Single(Directory.GetFiles(Path.Combine(dir, "backups"), "*.cfg", SearchOption.AllDirectories));
+    }
+
+    [Fact]
+    public void Legacy_cfgs_match_by_full_path_and_profiles_by_id_without_pruning_bot_lists()
+    {
+        string dir = Directory.CreateTempSubdirectory("jasf").FullName;
+        var svc = new BackupService(Path.Combine(dir, "backups"));
+        string a = Path.Combine(dir, "one", "server.cfg");
+        string b = Path.Combine(dir, "two", "server.cfg");
+        string bots = Path.Combine(dir, "bots.cfg");
+        foreach (var path in new[] { a, b, bots })
+            foreach (var text in new[] { "v1", "v2", "v3" }) svc.SafeWrite(path, text, "legacy");
+
+        svc.SafeWrite(a, "v4", "save", "one");
+        Assert.Single(svc.List(), e => e.OriginalPath == a);
+        var previous = svc.List().Last(e => e.OriginalPath == b);
+        svc.Restore(previous, "two");
+        Assert.Equal("v2", File.ReadAllText(b));
+        Assert.Equal("v3", File.ReadAllText(Assert.Single(svc.List(), e => e.ServerId == "two").BackupPath));
+        string renamed = Path.Combine(dir, "new-name.cfg");
+        File.Move(a, renamed);
+        svc.SafeWrite(renamed, "v5", "save", "one");
+        Assert.Equal(renamed, Assert.Single(svc.List(), e => e.ServerId == "one").OriginalPath);
+        Assert.Equal(2, svc.List().Count(e => e.OriginalPath == bots));
+        Assert.Equal(4, svc.List().Count);
+        Assert.All(svc.List(), e => Assert.True(File.Exists(e.BackupPath)));
+    }
+
+    [Fact]
+    public void Corrupt_index_does_not_destroy_the_cfg_or_previous_copy()
+    {
+        string dir = Directory.CreateTempSubdirectory("jasf").FullName;
+        string root = Path.Combine(dir, "backups");
+        var svc = new BackupService(root);
+        string file = Path.Combine(dir, "server.cfg");
+        File.WriteAllText(file, "first");
+        var old = svc.SafeWrite(file, "second", "save", "one")!;
+        File.WriteAllText(Path.Combine(root, "index.json"), "{");
+        Assert.Throws<IOException>(() => svc.SafeWrite(file, "third", "save", "one"));
+        Assert.Equal("second", File.ReadAllText(file));
+        Assert.Equal("first", File.ReadAllText(old.BackupPath));
+        Assert.Empty(Directory.GetFiles(dir, "*.jasf-tmp"));
+    }
+
     private const string Sample = """
         // Server Identity
         seta sv_hostname "NicJK Unlimited (Base JKA saber)"

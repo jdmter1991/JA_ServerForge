@@ -174,6 +174,20 @@ public sealed class AppServices
     public bool IsOffered(ServerInstance s) => !s.RequiresNicJK || InstallationOf(s)?.AdapterId == NicJKAdapter.AdapterId;
 
     public GameInstallation? InstallationOf(ServerInstance? s) => s == null ? null : State.Installations.FirstOrDefault(i => i.Id == s.InstallationId);
+    // Older indexes predate profile IDs. Only associate a path with its exact managed cfg.
+    public string? ServerIdForConfig(string path)
+    {
+        foreach (var s in State.Servers)
+        {
+            if (InstallationOf(s) is not { } inst) continue;
+            var cfg = ServerConfigBuilder.ConfigPath(s, inst, s.IsolatedHome ? Storage.InstanceHome(s) : null);
+            if (Path.GetFullPath(cfg).Equals(Path.GetFullPath(path),
+                    OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
+                return s.Id;
+        }
+        return null;
+    }
+
     public GameInstallation? CurrentInstallation => InstallationOf(CurrentServer);
 
     public void Save()
