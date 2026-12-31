@@ -22,7 +22,7 @@ This writes `artifacts/JA_ServerForge-<version>-setup.exe`. The installer:
 - leaves the data folder alone on uninstall.
 
 `.github/workflows/build.yml` does all of this on GitHub: tests on Windows and Linux, both zips, and the
-installer. When a `v*` tag is pushed it attaches them to a release.
+installer. Successful builds of the current main branch update the **latest-build** release and its stable download links. When a `v*` tag is pushed it attaches them to a release.
 
 ## Before publishing
 

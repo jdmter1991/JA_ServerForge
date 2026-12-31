@@ -52,9 +52,9 @@ Point it at a Jedi Academy installation, set the server up in its windows, save,
 
 ## Download
 
-Get the zip for your system from the releases page:
-- `JA_ServerForge-<version>-win-x64.zip` (or the installer) for Windows;
-- `JA_ServerForge-<version>-linux-x64.zip` for Linux.
+[Windows x64 ZIP](https://github.com/jdmter1991/JA_ServerForge/releases/download/latest-build/JA_ServerForge-win-x64.zip) · [Windows installer](https://github.com/jdmter1991/JA_ServerForge/releases/download/latest-build/JA_ServerForge-setup.exe) · [Linux x64 ZIP](https://github.com/jdmter1991/JA_ServerForge/releases/download/latest-build/JA_ServerForge-linux-x64.zip) · [SHA-256 checksums](https://github.com/jdmter1991/JA_ServerForge/releases/download/latest-build/SHA256SUMS.txt)
+
+These links update after a successful build of the current main branch.
 
 Unpack it and run `JA_ServerForge`. See [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
